@@ -156,18 +156,18 @@
   .lightbox img { max-height: 94vh; width: auto; border-radius: 4px; box-shadow: 0 30px 80px rgba(0,0,0,.5); }
 
   /* contents */
-  .toc { padding: 110px 0; }
+  .toc { padding: 90px 0; }
   .toc .wrap { display: grid; grid-template-columns: .8fr 1.2fr; gap: 70px; align-items: start; }
   .toc .left { position: sticky; top: 40px; }
   .toc .left p { color: #3d3a35; max-width: 400px; }
   .toc .polaroid { margin-top: 38px; max-width: 340px; transform: rotate(-3deg); }
   .toc .polaroid img { aspect-ratio: 4/5; object-position: center 40%; }
-  .part { display: grid; grid-template-columns: 70px 1fr; gap: 6px 18px; padding: 26px 0; border-top: 1px solid var(--line); }
+  .part { display: grid; grid-template-columns: 64px 1fr; gap: 2px 16px; padding: 16px 0; border-top: 1px solid var(--line); }
   .part:last-child { border-bottom: 1px solid var(--line); }
-  .part .num { font-family: var(--serif); font-size: 40px; line-height: 1; color: var(--rust); }
-  .part h3 { font-size: 26px; color: var(--navy); line-height: 1.15; }
-  .part ul { grid-column: 2; list-style: none; margin: 12px 0 0; padding: 0; display: grid; grid-template-columns: 1fr; gap: 10px; }
-  .part li { font-size: 16.5px; color: #3d3a35; padding-left: 16px; position: relative; }
+  .part .num { font-family: var(--serif); font-size: 32px; line-height: 1; color: var(--rust); }
+  .part h3 { font-size: 22px; color: var(--navy); line-height: 1.15; }
+  .part ul { grid-column: 2; list-style: none; margin: 6px 0 0; padding: 0; display: grid; grid-template-columns: 1fr; gap: 3px; }
+  .part li { font-size: 15.5px; color: #3d3a35; padding-left: 16px; position: relative; }
   .part li::before { content: ''; position: absolute; left: 0; top: .72em; width: 7px; height: 2px; background: var(--rust); }
 
   /* milestones: chapter 11's stages as a flight path, then logbook entries */
@@ -194,7 +194,7 @@
   .log h3 { font-size: 25px; color: var(--navy); line-height: 1.1; margin-bottom: 10px; }
   .log .q { font-family: var(--hand); font-size: 22px; line-height: 1.25; color: var(--rust); margin: 0; }
   .log .meta { margin-top: 12px; font-size: 13px; color: var(--muted); }
-  .toc .ch-note { display: block; font-family: var(--hand); font-size: 19px; color: var(--rust); padding-left: 0; margin-top: 2px; line-height: 1.25; }
+  .toc .ch-note { display: block; font-family: var(--hand); font-size: 17px; color: var(--rust); padding-left: 0; margin-top: 2px; line-height: 1.25; }
   .toc .part li.has-note::before { top: .72em; }
   @media (max-width: 960px) {
     .route { grid-template-columns: 1fr; padding-top: 0; margin-bottom: 44px; gap: 14px; }
@@ -240,6 +240,7 @@
   .final .perk { color: rgba(255,255,255,.65); }
   .final .perk .tag { background: var(--rust); }
   .final .cover { width: min(300px, 100%); transform: rotate(-4deg); }
+  .final .cover-col { display: flex; justify-content: center; }
   .final .hand { color: #F7B79A; font-size: 28px; display: block; margin-bottom: 6px; }
 
   footer { background: var(--navy-2); color: rgba(255,255,255,.5); padding: 40px 0 46px; font-size: 12.5px; line-height: 1.7; }
@@ -272,14 +273,33 @@
   }
   @media (max-width: 600px) {
     .wrap { padding: 0 20px; }
+    .story { padding: 70px 0; }
+    .story .polaroid { max-width: 230px; padding: 10px 10px 42px; }
+    .story .polaroid figcaption { font-size: 21px; bottom: 8px; }
+    .toc .polaroid { max-width: 200px; padding: 10px 10px 40px; margin-top: 26px; }
+    .toc .polaroid figcaption { font-size: 18px; bottom: 8px; }
+    .route { gap: 8px; }
+    .stop .dot { width: 22px; height: 22px; font-size: 10px; }
+    .stop.big .dot { width: 28px; height: 28px; }
+    .stop .t { font-size: 13.5px; }
+    .journey, .for, .faq, .final, .peek { padding-top: 70px; padding-bottom: 70px; }
+    .numbers { padding: 56px 0; }
+    .stat { padding-top: 18px; padding-bottom: 14px; }
+    .stat .n { font-size: 44px; }
+    summary { font-size: 19px; }
+    details { padding: 16px 0; }
+    .log h3 { font-size: 22px; }
+    .log .q { font-size: 20px; }
     .nav .by { display: none; }
     .pages { gap: 14px; }
     .page { width: 48%; }
     .form .btn { width: 100%; }
     .stats { grid-template-columns: 1fr; }
     .part { grid-template-columns: 48px 1fr; }
-    .part .num { font-size: 30px; }
-    .part h3 { font-size: 22px; }
+    .part .num { font-size: 26px; }
+    .part h3 { font-size: 19px; }
+    .part li { font-size: 14.5px; }
+    .toc { padding: 70px 0; }
   }
 </style>
 </head>
@@ -501,7 +521,7 @@
       <div class="form"><a href="#" data-buy class="btn">Buy the guide · £<span class="todo">[price]</span> <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a></div>
       <div class="perk"><span class="tag">Launch price</span>for the first 100 buyers. PDF straight to your inbox. <span class="todo">[Zahra: price, checkout not wired]</span></div>
     </div>
-    <div class="cover-col" style="display:flex;justify-content:center">
+    <div class="cover-col">
       <img class="cover" src="img/cover.jpg" alt="" loading="lazy"/>
     </div>
   </div>
