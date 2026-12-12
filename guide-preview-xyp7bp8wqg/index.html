@@ -290,6 +290,52 @@
 
   .todo { color: #d9261f !important; font-weight: 900; }
 
+
+  /* recycled from The Flight (12 Dec): passenger manifest, contents route, milestone fill */
+  .manifest { display: grid; grid-template-columns: 1fr 1fr; column-gap: 40px; }
+  .manifest .row { display: grid; grid-template-columns: 52px 1fr; gap: 16px; padding: 18px 0; border-top: 1px dashed rgba(19,40,74,.22);
+    opacity: 0; transform: translateX(-18px); transition: opacity .55s ease, transform .55s cubic-bezier(.2,.9,.3,1.25); }
+  .manifest .row:nth-child(n+3) { border-bottom: 1px dashed rgba(19,40,74,.22); }
+  .manifest.in .row { opacity: 1; transform: none; }
+  .manifest.in .row:nth-child(2) { transition-delay: .12s; } .manifest.in .row:nth-child(3) { transition-delay: .24s; } .manifest.in .row:nth-child(4) { transition-delay: .36s; }
+  .manifest .seat { font-weight: 900; font-size: 15px; letter-spacing: .04em; color: #fff; background: var(--navy); border-radius: 11px; height: 52px; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; line-height: 1; }
+  .manifest .seat small { font-size: 7.5px; letter-spacing: .16em; color: rgba(255,255,255,.6); margin-bottom: 4px; }
+  .manifest h3 { font-family: var(--hand); font-size: 27px; color: var(--rust); line-height: 1; margin-bottom: 6px; font-weight: 600; }
+  .manifest p { margin: 0; font-size: 15.5px; color: #3d3a35; line-height: 1.55; }
+
+  .legs { position: relative; padding-left: 34px; }
+  .legs::before { content: ''; position: absolute; left: 10px; top: 18px; bottom: 18px; width: 2px; background: repeating-linear-gradient(to bottom, rgba(19,40,74,.22) 0 6px, transparent 6px 12px); }
+  .legs .drawn { position: absolute; left: 10px; top: 18px; width: 2px; height: calc((100% - 36px) * var(--p, 0)); background: var(--rust); }
+  .legs .jet { position: absolute; left: -1px; top: calc(6px + (100% - 36px) * var(--p, 0)); width: 24px; height: 24px; color: var(--rust); transform: rotate(180deg); }
+  .legs .part { position: relative; }
+  .legs .part::before { content: ''; position: absolute; left: -29px; top: 25px; width: 10px; height: 10px; border-radius: 2px; transform: rotate(45deg); background: var(--paper);
+    border: 2px solid rgba(19,40,74,.4); transition: background .3s, border-color .3s; }
+  .legs .part.on::before { background: var(--rust); border-color: var(--rust); }
+
+  .route .fill { position: absolute; left: 5%; top: 42px; height: 2.5px; width: calc(90% * var(--p, 0)); background: var(--rust); border-radius: 2px; }
+  .route .plane { right: auto; left: calc(5% + 90% * var(--p, 0) - 17px); }
+  .stop .dot { transition: background .3s, border-color .3s, color .3s; }
+  .stop.on:not(.big) .dot { border-color: var(--rust); color: var(--rust); }
+  .zc path.on { stroke: var(--rust); stroke-dasharray: none; }
+  .zstep .zn { transition: background .3s, border-color .3s, color .3s; }
+  .zstep.on:not(.big) .zn { background: var(--rust); border-color: var(--rust); color: #fff; }
+  @media (max-width: 960px) {
+    .route .fill { left: 17px; top: 6px; width: 2.5px; height: calc((100% - 12px) * var(--p, 0)); }
+  }
+  @media (max-width: 600px) {
+    .manifest { grid-template-columns: 1fr; }
+    .manifest .row { grid-template-columns: 46px 1fr; gap: 12px; padding: 14px 0; border-bottom: 0 !important; }
+    .manifest .row:last-child { border-bottom: 1px dashed rgba(19,40,74,.22) !important; }
+    .manifest .seat { height: 46px; font-size: 13px; border-radius: 10px; }
+    .manifest h3 { font-size: 24px; margin-bottom: 4px; }
+    .manifest p { font-size: 14.5px; line-height: 1.5; }
+    .legs { padding-left: 30px; }
+    .legs .part { grid-template-columns: 46px 1fr; }
+    .legs .part::before { left: -25px; top: 23px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .manifest .row { opacity: 1; transform: none; transition: none; } }
+
   /* reveal on scroll */
   .rv { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s ease; }
   .rv.in { opacity: 1; transform: none; }
@@ -505,15 +551,15 @@
 <section class="for">
   <div class="wrap">
     <div class="head rv">
-      <div class="kicker">Who it's for</div>
+      <div class="kicker">Passenger manifest · who it's for</div>
       <div class="rule"></div>
       <h2>Written for anyone who has ever <i>looked up at a plane.</i></h2>
     </div>
-    <div class="notes four rv">
-      <div class="notecard"><span class="h">Just curious</span><p>You love aviation and want to know what it's really like to go through a pilot licence. This is the inside story, start to finish.</p></div>
-      <div class="notecard"><span class="h">Maybe one day...</span><p>You think you might want to fly one day. You'll know what it takes, what it costs, and where to start.</p></div>
-      <div class="notecard"><span class="h">Student pilots</span><p>You're in the middle of it right now. Get the honest version of every stage, and the mistakes you can skip.</p></div>
-      <div class="notecard"><span class="h">Already flying</span><p>You did your PPL years ago, maybe you fly commercially now. Look back and relive it: the first solo, the nerves, the skills test.</p></div>
+    <div class="manifest" id="manifest">
+      <div class="row"><div class="seat"><small>SEAT</small>1A</div><div><h3>Just curious</h3><p>You love aviation and want to know what it's really like to go through a pilot licence. This is the inside story, start to finish.</p></div></div>
+      <div class="row"><div class="seat"><small>SEAT</small>1B</div><div><h3>Maybe one day...</h3><p>You think you might want to fly one day. You'll know what it takes, what it costs, and where to start.</p></div></div>
+      <div class="row"><div class="seat"><small>SEAT</small>2A</div><div><h3>Student pilots</h3><p>You're in the middle of it right now. Get the honest version of every stage, and the mistakes you can skip.</p></div></div>
+      <div class="row"><div class="seat"><small>SEAT</small>2B</div><div><h3>Already flying</h3><p>You did your PPL years ago, maybe you fly commercially now. Look back and relive it: the first solo, the nerves, the skills test.</p></div></div>
     </div>
   </div>
 </section>
@@ -532,7 +578,9 @@
         <figcaption>the licence finally arrived!</figcaption>
       </figure>
     </div>
-    <div class="rv">
+    <div class="legs" id="legs">
+      <div class="drawn"></div>
+      <svg class="jet" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg>
       <div class="part"><div class="num">✦</div><h3>Introduction</h3>
         <ul><li>Why I wrote this</li><li>Why I decided I wanted to become a pilot</li><li>The turning point</li></ul></div>
       <div class="part"><div class="num">01</div><h3>Part One: Before You Start</h3>
@@ -556,7 +604,8 @@
       <h2>Every milestone,<br/><i>exactly how it went.</i></h2>
       <p style="margin-top:18px">The first solo, the first landaways, the flight that nearly made me quit, and the skills test. All ten stages of learning to fly, with the honest version of each.</p>
     </div>
-    <div class="route rv" aria-label="The ten stages in chapter 11">
+    <div class="route rv" id="route" aria-label="The ten stages in chapter 11">
+      <div class="fill" aria-hidden="true"></div>
       <div class="stop"><div class="dot">1</div><div class="t">Handling the plane</div></div>
       <div class="stop"><div class="dot">2</div><div class="t">Slow flight and stalls</div></div>
       <div class="stop"><div class="dot">3</div><div class="t">Circuits</div></div>
@@ -569,25 +618,25 @@
       <div class="stop big"><div class="dot">10</div><div class="t">Skills test</div></div>
       <svg class="plane" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg>
     </div>
-    <div class="zig" aria-label="The ten stages in chapter 11">
+    <div class="zig" id="zig" aria-label="The ten stages in chapter 11">
       <div class="zstep l"><span class="zn">1</span>Handling the plane</div>
-      <svg class="zc" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path d="M26 0 C26 24, 74 16, 74 40"/></svg>
+      <svg class="zc" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><defs><clipPath id="zcc1"><rect x="-10" y="0" width="120" height="0"/></clipPath></defs><path d="M26 0 C26 24, 74 16, 74 40"/><path class="on" clip-path="url(#zcc1)" d="M26 0 C26 24, 74 16, 74 40"/></svg>
       <div class="zstep r"><span class="zn">2</span>Slow flight and stalls</div>
-      <svg class="zc" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path d="M74 0 C74 24, 26 16, 26 40"/></svg>
+      <svg class="zc" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><defs><clipPath id="zcc2"><rect x="-10" y="0" width="120" height="0"/></clipPath></defs><path d="M74 0 C74 24, 26 16, 26 40"/><path class="on" clip-path="url(#zcc2)" d="M74 0 C74 24, 26 16, 26 40"/></svg>
       <div class="zstep l"><span class="zn">3</span>Circuits</div>
-      <svg class="zc" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path d="M26 0 C26 24, 74 16, 74 40"/></svg>
+      <svg class="zc" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><defs><clipPath id="zcc3"><rect x="-10" y="0" width="120" height="0"/></clipPath></defs><path d="M26 0 C26 24, 74 16, 74 40"/><path class="on" clip-path="url(#zcc3)" d="M26 0 C26 24, 74 16, 74 40"/></svg>
       <article class="zstep big r"><div class="strip"><span><b class="zn">4</b>Stage 4</span><b>Headcorn · C152</b></div><div class="body"><h3>My first solo</h3><p class="q">"It was the first time in the whole process that I actually felt like a pilot."</p><div class="meta">August, a good summer's day, in G-FLIP.</div></div></article>
-      <svg class="zc" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path d="M74 0 C74 24, 26 16, 26 40"/></svg>
+      <svg class="zc" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><defs><clipPath id="zcc4"><rect x="-10" y="0" width="120" height="0"/></clipPath></defs><path d="M74 0 C74 24, 26 16, 26 40"/><path class="on" clip-path="url(#zcc4)" d="M74 0 C74 24, 26 16, 26 40"/></svg>
       <div class="zstep l"><span class="zn">5</span>Emergencies</div>
-      <svg class="zc" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path d="M26 0 C26 24, 74 16, 74 40"/></svg>
+      <svg class="zc" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><defs><clipPath id="zcc5"><rect x="-10" y="0" width="120" height="0"/></clipPath></defs><path d="M26 0 C26 24, 74 16, 74 40"/><path class="on" clip-path="url(#zcc5)" d="M26 0 C26 24, 74 16, 74 40"/></svg>
       <div class="zstep r"><span class="zn">6</span>Navigation</div>
-      <svg class="zc" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path d="M74 0 C74 24, 26 16, 26 40"/></svg>
+      <svg class="zc" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><defs><clipPath id="zcc6"><rect x="-10" y="0" width="120" height="0"/></clipPath></defs><path d="M74 0 C74 24, 26 16, 26 40"/><path class="on" clip-path="url(#zcc6)" d="M74 0 C74 24, 26 16, 26 40"/></svg>
       <article class="zstep big l"><div class="strip"><span><b class="zn">7</b>Stage 7</span><b>Solo nav</b></div><div class="body"><h3>The flight that nearly made me quit</h3><p class="q">"After my first solo navigation, I was about to quit flying."</p><div class="meta">The part most pilots don't talk about.</div></div></article>
-      <svg class="zc" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path d="M26 0 C26 24, 74 16, 74 40"/></svg>
+      <svg class="zc" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><defs><clipPath id="zcc7"><rect x="-10" y="0" width="120" height="0"/></clipPath></defs><path d="M26 0 C26 24, 74 16, 74 40"/><path class="on" clip-path="url(#zcc7)" d="M26 0 C26 24, 74 16, 74 40"/></svg>
       <article class="zstep big r"><div class="strip"><span><b class="zn">8</b>Stage 8</span><b>150 nm solo</b></div><div class="body"><h3>Qualifying cross-country and first landaways</h3><p class="q">"I was not scared. I was ready."</p><div class="meta">Lydd, Shoreham, Lee-on-Solent and back.</div></div></article>
-      <svg class="zc" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path d="M74 0 C74 24, 26 16, 26 40"/></svg>
+      <svg class="zc" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><defs><clipPath id="zcc8"><rect x="-10" y="0" width="120" height="0"/></clipPath></defs><path d="M74 0 C74 24, 26 16, 26 40"/><path class="on" clip-path="url(#zcc8)" d="M74 0 C74 24, 26 16, 26 40"/></svg>
       <article class="zstep big l"><div class="strip"><span><b class="zn">9</b>Stage 9</span><b>Two mocks</b></div><div class="body"><h3>My mock tests</h3><p class="q">"My PLOG had no headings on it at all. I only noticed at the hold point."</p><div class="meta">Straight from my notes.</div></div></article>
-      <svg class="zc" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path d="M26 0 C26 24, 74 16, 74 40"/></svg>
+      <svg class="zc" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><defs><clipPath id="zcc9"><rect x="-10" y="0" width="120" height="0"/></clipPath></defs><path d="M26 0 C26 24, 74 16, 74 40"/><path class="on" clip-path="url(#zcc9)" d="M26 0 C26 24, 74 16, 74 40"/></svg>
       <article class="zstep big r"><div class="strip"><span><b class="zn">10</b>Stage 10</span><b>The checkride</b></div><div class="body"><h3>My skills test</h3><p class="q">"Probably the longest flight you've had in one go during your entire PPL."</p><div class="meta">What the examiner actually tests.</div></div></article>
       <div class="zend">licence ✈</div>
     </div>
@@ -674,8 +723,48 @@
 <script>
   // Reveal on scroll
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0, rootMargin: '0px 0px -40px 0px' });
-  document.querySelectorAll('.rv').forEach(el => io.observe(el));
+  document.querySelectorAll('.rv, .manifest').forEach(el => io.observe(el));
   setTimeout(() => document.querySelectorAll('.rv').forEach(el => { if (el.getBoundingClientRect().top < window.innerHeight) el.classList.add('in') }), 4000);
+
+
+  // Scroll-linked lines: contents route, milestone route (desktop) and zigzag (phone)
+  (() => {
+    const legs = document.getElementById('legs'), route = document.getElementById('route'), zig = document.getElementById('zig');
+    const prog = (el, at) => { const r = el.getBoundingClientRect(); return Math.min(1, Math.max(0, (innerHeight * at - r.top) / r.height)); };
+    function frame() {
+      const vh = innerHeight;
+      if (legs && legs.offsetParent) {
+        legs.style.setProperty('--p', prog(legs, .6).toFixed(3));
+        legs.querySelectorAll('.part').forEach(p => p.classList.toggle('on', p.getBoundingClientRect().top + 26 < vh * .6));
+      }
+      if (route && route.offsetParent) {
+        const wide = innerWidth > 960;
+        const stops = [...route.querySelectorAll('.stop')];
+        if (wide) {
+          // horizontal: fills as the row travels up the screen, then each stop lights in turn
+          const r = route.getBoundingClientRect();
+          const p = Math.min(1, Math.max(0, (vh * .85 - r.top) / (vh * .45)));
+          route.style.setProperty('--p', p.toFixed(3));
+          stops.forEach((s, i) => s.classList.toggle('on', p >= (i + .5) / stops.length));
+        } else {
+          route.style.setProperty('--p', prog(route, .6).toFixed(3));
+          stops.forEach(s => s.classList.toggle('on', s.getBoundingClientRect().top + 13 < vh * .6));
+        }
+      }
+      if (zig && zig.offsetParent) {
+        const line = vh * .6;
+        zig.querySelectorAll('.zc').forEach(svg => {
+          const r = svg.getBoundingClientRect();
+          const p = Math.min(1, Math.max(0, (line - r.top) / r.height));
+          svg.querySelector('rect').setAttribute('height', (p * 40).toFixed(2));
+        });
+        zig.querySelectorAll('.zstep').forEach(z => z.classList.toggle('on', z.getBoundingClientRect().top + 18 < line));
+      }
+    }
+    let t = false;
+    addEventListener('scroll', () => { if (!t) { t = true; requestAnimationFrame(() => { frame(); t = false; }); } }, { passive: true });
+    addEventListener('resize', frame); addEventListener('load', frame); frame();
+  })();
 
   // Page lightbox
   const lb = document.getElementById('lb');
