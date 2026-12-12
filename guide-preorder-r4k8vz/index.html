@@ -492,12 +492,12 @@
         <div class="price"><span class="now" data-price-now>&nbsp;</span><span class="then" data-price-then></span></div>
         <div class="countdown" data-countdown>Pre-order price ends in <b data-cd>&nbsp;</b></div>
         <label class="supply"><input type="checkbox" data-ack/><span data-ack-text></span></label>
-        <button type="button" class="btn buybtn" data-buybtn><span class="l1" data-btn-l1>Pre-order now</span><span class="l2" data-btn-l2>Lands in your inbox on 22 December</span></button>
+        <button type="button" class="btn buybtn" data-buybtn><span class="l1" data-btn-l1>Pre-order now</span><span class="l2" data-btn-l2>Lands in your inbox on 23 December</span></button>
         <span class="err" role="alert"></span>
       </div>
     </div>
     <div class="cover-stage">
-      <div class="sticker" data-sticker><b>22</b>December<br/>launch</div>
+      <div class="sticker" data-sticker><b>23</b>December<br/>launch</div>
       <div class="book3d">
         <img class="cover" src="img/cover.jpg" alt="The cover of How I Became a Pilot While Working a 9 to 5, by Zahra Alubudi" width="1405" height="1988"/>
         <div class="spine"></div>
@@ -718,7 +718,7 @@
         <div class="price"><span class="now" data-price-now>&nbsp;</span><span class="then" data-price-then></span></div>
         <div class="countdown" data-countdown>Pre-order price ends in <b data-cd>&nbsp;</b></div>
         <label class="supply"><input type="checkbox" data-ack/><span data-ack-text></span></label>
-        <button type="button" class="btn buybtn" data-buybtn><span class="l1" data-btn-l1>Pre-order now</span><span class="l2" data-btn-l2>Lands in your inbox on 22 December</span></button>
+        <button type="button" class="btn buybtn" data-buybtn><span class="l1" data-btn-l1>Pre-order now</span><span class="l2" data-btn-l2>Lands in your inbox on 23 December</span></button>
         <span class="err" role="alert"></span>
       </div>
     </div>
@@ -798,7 +798,7 @@
   // then can ?state=preorder|launch preview either state.
   const qs = new URLSearchParams(location.search);
   const TEST = qs.get('test') === '1';
-  const PREVIEW = TEST && /^(preorder|launch)$/.test(qs.get('state') || '') ? qs.get('state') : undefined;
+  const PREVIEW = TEST && /^(soon|preorder|launch)$/.test(qs.get('state') || '') ? qs.get('state') : undefined;
   const LOCAL = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
   const FN = LOCAL && qs.get('emu') === '1'
     ? 'http://127.0.0.1:62030/pilot-prep-hub-dev/europe-west4/'
@@ -809,41 +809,48 @@
     if (!r.ok || j.error) throw new Error((j.error && j.error.message) || 'Something went wrong. Please try again in a minute.');
     return j.result;
   }
-  let launchAt = Date.parse('2026-12-22T00:00:00Z');
-  let info = { phase: PREVIEW || (Date.now() < launchAt ? 'preorder' : 'launch'), preorder: null, full: null };
+  // 00:00 UK (GMT in December): pre-orders open 17 Dec, launch 23 Dec.
+  let opensAt = Date.parse('2026-12-17T00:00:00Z');
+  let launchAt = Date.parse('2026-12-23T00:00:00Z');
+  const clockPhase = () => Date.now() < opensAt ? 'soon' : Date.now() < launchAt ? 'preorder' : 'launch';
+  let info = { phase: PREVIEW || clockPhase(), preorder: null, full: null };
   const P = '<span class="todo">[price]</span>';
   const pre = () => info.preorder ? info.preorder.label : P;
   const full = () => info.full ? info.full.label : P;
   const $all = sel => document.querySelectorAll(sel);
   const set = (sel, html) => $all(sel).forEach(el => el.innerHTML = html);
   function render() {
-    const preorder = info.phase === 'preorder';
-    document.documentElement.dataset.phase = info.phase;
-    set('[data-kicker-state]', preorder ? 'Pre-order open' : 'Out now');
-    set('[data-sticker]', preorder ? '<b>22</b>December<br/>launch' : '<b>Out</b>now');
-    set('[data-price-now]', preorder ? pre() : full());
-    set('[data-price-then]', preorder ? `pre-order price, then ${full()} from 22 December` : 'one payment, yours to keep');
-    $all('[data-countdown]').forEach(el => el.style.display = preorder ? '' : 'none');
-    set('[data-btn-l1]', preorder ? 'Pre-order now' : 'Get the guide');
-    set('[data-btn-l2]', preorder ? 'Lands in your inbox on 22 December' : '');
-    set('[data-ack-text]', preorder
-      ? "I'd like my guide delivered on 22 December, and I understand the 14-day cancellation period ends once it's ready to download."
-      : "I'd like my download straight away, and I understand the 14-day cancellation period doesn't apply once it's ready.");
-    set('[data-faq-when]', preorder
-      ? 'On 22 December. Pre-order now and your guide lands in your inbox at midnight (UK time) as it goes live. From 22 December, it arrives as soon as you buy.'
-      : 'Straight away. Your download link appears as soon as you pay, and we email it to you too.');
-    set('[data-faq-price]', preorder
-      ? `${pre()} if you pre-order before midnight on 21 December (UK time). From 22 December it's ${full()}. One payment, yours to keep.`
-      : `${full()}, one payment. Yours to keep.`);
-    set('[data-final-p]', preorder
-      ? 'Pre-order now at the pre-order price, and it lands in your inbox on 22 December.'
+    const ph = info.phase, preorder = ph === 'preorder', soon = ph === 'soon', launch = ph === 'launch';
+    document.documentElement.dataset.phase = ph;
+    set('[data-kicker-state]', soon ? 'Pre-orders open 17 December' : preorder ? 'Pre-order open' : 'Out now');
+    set('[data-sticker]', launch ? '<b>Out</b>now' : '<b>23</b>December<br/>launch');
+    set('[data-price-now]', launch ? full() : pre());
+    set('[data-price-then]', launch ? 'one payment, yours to keep' : `pre-order price, then ${full()} from 23 December`);
+    $all('[data-countdown]').forEach(el => el.style.display = launch ? 'none' : '');
+    $all('[data-countdown]').forEach(el => el.firstChild.textContent = soon ? 'Pre-orders open in ' : 'Pre-order price ends in ');
+    set('[data-btn-l1]', soon ? 'Pre-orders open 17 December' : preorder ? 'Pre-order now' : 'Get the guide');
+    set('[data-btn-l2]', preorder ? 'Lands in your inbox on 23 December' : '');
+    $all('[data-buybtn]').forEach(b => { b.disabled = soon; b.style.opacity = soon ? .55 : 1; });
+    $all('.buy .supply').forEach(l => l.style.display = soon ? 'none' : '');
+    set('[data-ack-text]', launch
+      ? "I'd like my download straight away, and I understand the 14-day cancellation period doesn't apply once it's ready."
+      : "I'd like my guide delivered on 23 December, and I understand the 14-day cancellation period ends once it's ready to download.");
+    set('[data-faq-when]', launch
+      ? 'Straight away. Your download link appears as soon as you pay, and we email it to you too.'
+      : 'On 23 December. Pre-orders open on 17 December, and every pre-order lands in your inbox at midnight (UK time) as the guide goes live. From 23 December, it arrives as soon as you buy.');
+    set('[data-faq-price]', launch
+      ? `${full()}, one payment. Yours to keep.`
+      : `${pre()} if you pre-order between 17 and 22 December. From 23 December it's ${full()}. One payment, yours to keep.`);
+    set('[data-final-p]', soon
+      ? 'Pre-orders open on 17 December at the pre-order price, and it lands in your inbox on 23 December.'
+      : preorder ? 'Pre-order now at the pre-order price, and it lands in your inbox on 23 December.'
       : 'Get it now and start reading in a minute.');
     tick();
   }
   function tick() {
-    if (info.phase !== 'preorder') return;
-    let ms = launchAt - Date.now();
-    if (ms <= 0 && !PREVIEW) { info.phase = 'launch'; render(); return; }
+    if (info.phase === 'launch') return;
+    let ms = (info.phase === 'soon' ? opensAt : launchAt) - Date.now();
+    if (ms <= 0 && !PREVIEW) { info.phase = clockPhase(); render(); return; }
     ms = Math.max(0, ms);
     const d = Math.floor(ms / 864e5), h = Math.floor(ms / 36e5) % 24, m = Math.floor(ms / 6e4) % 60, s = Math.floor(ms / 1e3) % 60;
     const pad = n => String(n).padStart(2, '0');
@@ -852,7 +859,7 @@
   setInterval(tick, 1000);
   render();
   call('guideInfo', { testMode: TEST, preview: PREVIEW })
-    .then(r => { info = r; launchAt = Date.parse(r.launchAt); render(); })
+    .then(r => { info = r; launchAt = Date.parse(r.launchAt); opensAt = Date.parse(r.opensAt); render(); })
     .catch(() => {});
 
   const utm = {};
@@ -861,6 +868,7 @@
     const btn = box.querySelector('[data-buybtn]'), ack = box.querySelector('[data-ack]'), err = box.querySelector('.err');
     btn.addEventListener('click', async () => {
       err.style.display = 'none';
+      if (info.phase === 'soon') return;
       if (!ack.checked) {
         const l = box.querySelector('.supply'); l.classList.remove('nudge'); void l.offsetWidth; l.classList.add('nudge');
         err.textContent = 'Please tick the box first.'; err.style.display = 'block';
