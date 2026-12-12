@@ -389,6 +389,19 @@
   @media (max-width: 600px) { .hero .buy { order: 4; max-width: none; } .buy .now { font-size: 36px; } }
   .vault .pages { cursor: zoom-in; }
 
+
+  /* bottom banner after unlocking: nudge to pre-order */
+  .pobar { position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 150; max-width: 560px; margin: 0 auto; background: var(--navy); color: #fff;
+    border-radius: 16px; padding: 10px 10px 10px 12px; display: flex; align-items: center; gap: 12px; box-shadow: 0 20px 40px -12px rgba(13,29,55,.6);
+    transform: translateY(140%); transition: transform .5s cubic-bezier(.2,.9,.3,1.15); }
+  .pobar.on { transform: none; }
+  .pobar img { width: 38px; border-radius: 2px 4px 4px 2px; transform: rotate(-4deg); flex: none; }
+  .pobar .t { flex: 1; min-width: 0; line-height: 1.25; }
+  .pobar .t b { display: block; font-size: 14.5px; }
+  .pobar .t span { display: block; font-size: 12.5px; color: rgba(255,255,255,.7); }
+  .pobar .btn { height: 44px; padding: 0 18px; font-size: 14.5px; flex: none; width: auto; }
+  .pobar .x { background: none; border: 0; color: rgba(255,255,255,.55); font-size: 15px; padding: 6px; cursor: pointer; flex: none; }
+
   /* reveal on scroll */
   .rv { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s ease; }
   .rv.in { opacity: 1; transform: none; }
@@ -488,7 +501,7 @@
         <span class="big">9 to 5</span>
       </h1>
       <p class="sub">For anyone with a dream that feels out of reach. I got my pilot licence while working full time, and I'll show you exactly how, <b>mistakes included.</b></p>
-<div class="buy" data-buy>
+<div class="buy" data-buy id="top-buy">
         <div class="price"><span class="now" data-price-now>&nbsp;</span><span class="then" data-price-then></span></div>
         <div class="countdown" data-countdown>Pre-order price ends in <b data-cd>&nbsp;</b></div>
         <label class="supply"><input type="checkbox" data-ack/><span data-ack-text></span></label>
@@ -549,10 +562,23 @@
     <div class="head rv">
       <div class="kicker">Sneak peek</div>
       <div class="rule"></div>
-      <h2>Read the first <i>two pages.</i></h2>
-      <p style="margin-top:18px" data-peek-sub>Straight from the book. Tap a page to read it full size.</p>
+      <h2>Unlock the first <i>two pages.</i></h2>
+      <p style="margin-top:18px" data-peek-sub>Straight from the book. Pop in your email and they're yours to read, right here.</p>
     </div>
-    <div class="vault rv" id="vault">
+    <div class="vault locked rv" id="vault">
+    <div class="lockcard">
+      <div class="lock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2.5"/><path d="M8 11V7.5a4 4 0 0 1 8 0V11"/></svg></div>
+      <h3>Read them <i>now.</i></h3>
+      <p>Join the waitlist and the first two pages unlock straight away.</p>
+      <form class="form" data-unlock>
+        <input type="text" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0" aria-hidden="true"/>
+        <input type="email" name="email" placeholder="you@example.com" required aria-label="Email address"/>
+        <label class="consent"><input type="checkbox" name="newsletter" value="1" required/><span>I agree to join the Aviari newsletter and get emails about the guide and Aviari. Unsubscribe anytime. <a href="https://aviari.co/privacy" target="_blank" rel="noopener">Privacy policy</a></span></label>
+        <button type="submit" class="btn">Unlock the pages <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M4 10h12M11 5l5 5-5 5"/></svg></button>
+        <span class="ok"></span>
+      </form>
+      <span class="hand">no spam, pinky promise</span>
+    </div>
     <div class="pages">
       <button class="page" data-full="img/page-1.jpg" aria-label="Open page 1"><img src="img/page-1.jpg" alt="Page 1 of the guide: Introduction" loading="lazy" width="1240" height="1754"/></button>
       <button class="page" data-full="img/page-2.jpg" aria-label="Open page 2"><img src="img/page-2.jpg" alt="Page 2 of the guide: Why I decided I wanted to become a pilot" loading="lazy" width="1240" height="1754"/></button>
@@ -728,6 +754,13 @@
   </div>
 </section>
 
+<div class="pobar" id="pobar" role="region" aria-label="Pre-order">
+  <img src="img/cover.jpg" alt=""/>
+  <div class="t"><b data-bar-title>Enjoyed those pages?</b><span data-bar-sub></span></div>
+  <a href="#top-buy" class="btn" data-bar-btn>Pre-order</a>
+  <button type="button" class="x" aria-label="Close">✕</button>
+</div>
+
 <footer>
   <div class="wrap">
     <div class="k">Disclaimer</div>
@@ -792,6 +825,78 @@
   lb.addEventListener('click', () => lb.classList.remove('on'));
   document.addEventListener('keydown', e => { if (e.key === 'Escape') lb.classList.remove('on'); });
 
+  // Locked sneak peek: any waitlist signup on the page unlocks the two pages,
+  // and they stay unlocked on this device.
+  const vault = document.getElementById('vault');
+  const KEY = 'aviari-guide-unlocked';
+  function confetti() {
+    const colours = ['#C8471E', '#13284A', '#F7B79A', '#E9C9B8', '#F4F0E8'];
+    const r = vault.getBoundingClientRect();
+    for (let i = 0; i < 90; i++) {
+      const c = document.createElement('div');
+      c.className = 'confetti';
+      c.style.background = colours[i % colours.length];
+      document.body.appendChild(c);
+      const x0 = r.left + r.width / 2, y0 = r.top + r.height / 2;
+      const ang = Math.random() * Math.PI * 2, dist = 160 + Math.random() * 320;
+      c.animate([
+        { transform: `translate(${x0}px, ${y0}px) rotate(0deg)`, opacity: 1 },
+        { transform: `translate(${x0 + Math.cos(ang) * dist}px, ${y0 + Math.sin(ang) * dist + 260}px) rotate(${Math.random() * 720}deg)`, opacity: 0 },
+      ], { duration: 1300 + Math.random() * 900, easing: 'cubic-bezier(.2,.7,.3,1)' }).onfinish = () => c.remove();
+    }
+  }
+  function unlock(animate) {
+    if (!vault.classList.contains('locked')) return;
+    try { localStorage.setItem(KEY, '1'); } catch (e) {}
+    const sub = document.querySelector('[data-peek-sub]');
+    if (sub) sub.textContent = "Unlocked. Tap a page to read it full size.";
+    if (!animate) { vault.classList.remove('locked'); return; }
+    vault.classList.add('opening');
+    setTimeout(() => {
+      vault.classList.remove('locked', 'opening');
+      vault.classList.add('just-opened');
+      confetti();
+      setTimeout(() => vault.classList.remove('just-opened'), 1400);
+    }, 450);
+  }
+  try { if (localStorage.getItem(KEY)) unlock(false); } catch (e) {}
+  // Unlock form → aviari.co/api/guide-waitlist (Resend segment "Guide 9-to-5
+  // waitlist", plus Newsletter when ticked). PRACTICE: saves nothing yet,
+  // because that endpoint is not deployed.
+  const PRACTICE = true;
+  const API = 'https://aviari.co/api/guide-waitlist';
+  const pobar = document.getElementById('pobar');
+  function showBar() {
+    try { if (sessionStorage.getItem('aviari-guide-bar-closed')) return; } catch (e) {}
+    setTimeout(() => pobar.classList.add('on'), 900);
+  }
+  pobar.querySelector('.x').addEventListener('click', () => { pobar.classList.remove('on'); try { sessionStorage.setItem('aviari-guide-bar-closed', '1'); } catch (e) {} });
+  pobar.querySelector('[data-bar-btn]').addEventListener('click', e => {
+    e.preventDefault(); pobar.classList.remove('on');
+    document.getElementById('top-buy').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  });
+  document.querySelectorAll('[data-unlock]').forEach(form => {
+    form.addEventListener('submit', async e => {
+      e.preventDefault();
+      const data = Object.fromEntries(new FormData(form).entries());
+      const btn = form.querySelector('button'), ok = form.querySelector('.ok');
+      btn.disabled = true; btn.style.opacity = .6;
+      try {
+        const res = PRACTICE ? (await new Promise(r => setTimeout(r, 500)), { ok: true }) : await fetch(API, {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email: data.email, website: data.website || '', newsletter: data.newsletter === '1', utm: { source: new URLSearchParams(location.search).get('utm_source') || 'guide-page', campaign: 'guide-9to5' } }),
+        });
+        if (!res.ok) { const j = await res.json().catch(() => ({})); throw new Error(j.error || 'Something went wrong. Please try again in a minute.'); }
+        if (window.plausible) plausible('Guide pages unlocked');
+        unlock(true);
+        showBar();
+      } catch (err) {
+        ok.textContent = err.message; ok.style.color = '#d9461f'; ok.style.display = 'block';
+        btn.disabled = false; btn.style.opacity = 1;
+      }
+    });
+  });
+
   // ---------- buying: pre-order until 00:00 UK on 22 Dec, then launch ----------
   // The page only shows the state. The server (guideInfo / guideCheckout)
   // decides the state and the price. ?test=1 uses Stripe test mode, and only
@@ -842,6 +947,8 @@
     set('[data-faq-price]', launch
       ? `${full()}, one payment. Yours to keep.`
       : `${pre()} if you pre-order between 17 and 22 December. From 23 December it's ${full()}. One payment, yours to keep.`);
+    set('[data-bar-sub]', soon ? 'Pre-orders open 17 December' : preorder ? `${pre()} until 22 December` : `${full()}, download straight away`);
+    set('[data-bar-btn]', soon ? 'See details' : preorder ? 'Pre-order' : 'Get it');
     set('[data-final-p]', soon
       ? 'Pre-orders open on 17 December at the pre-order price, and it lands in your inbox on 23 December.'
       : preorder ? 'Pre-order now at the pre-order price, and it lands in your inbox on 23 December.'
