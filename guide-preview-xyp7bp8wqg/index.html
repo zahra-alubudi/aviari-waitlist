@@ -481,7 +481,7 @@
 <section class="hero">
   <div class="wrap">
     <div class="hero-copy">
-      <div class="kicker">A memoir, of sorts · PDF, about 50 pages · <span data-kicker-state>Pre-order open</span></div>
+      <div class="kicker"><span data-kicker-state>Pre-order on 17 December</span></div>
       <h1>
         How I became<br/>a pilot
         <span class="l2">while working a</span>
@@ -823,7 +823,7 @@
   function render() {
     const ph = info.phase, preorder = ph === 'preorder', soon = ph === 'soon', launch = ph === 'launch';
     document.documentElement.dataset.phase = ph;
-    set('[data-kicker-state]', soon ? 'Pre-orders open 17 December' : preorder ? 'Pre-order open' : 'Out now');
+    set('[data-kicker-state]', soon ? 'Pre-order on 17 December' : preorder ? 'Pre-order now · out 23 December' : 'Out now');
     set('[data-sticker]', launch ? '<b>Out</b>now' : '<b>23</b>December<br/>launch');
     set('[data-price-now]', launch ? full() : pre());
     set('[data-price-then]', launch ? 'one payment, yours to keep' : `pre-order price, then ${full()} from 23 December`);
