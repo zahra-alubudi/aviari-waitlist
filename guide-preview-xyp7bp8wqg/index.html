@@ -364,6 +364,31 @@
   }
   @media (prefers-reduced-motion: reduce) { .manifest .row { opacity: 1; transform: none; transition: none; } }
 
+
+  /* ---------- buying (pre-order, then launch) ---------- */
+  .buy { max-width: 460px; }
+  .buy .price { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-bottom: 6px; }
+  .buy .now { font-family: var(--serif); font-size: 40px; line-height: 1; color: var(--navy); }
+  .buy .then { font-size: 14px; color: var(--muted); }
+  .buy .countdown { font-size: 14px; color: var(--rust); font-weight: 700; margin-bottom: 14px; font-variant-numeric: tabular-nums; }
+  .buy .countdown b { font-weight: 900; }
+  .buybtn { width: 100%; height: auto; min-height: 60px; padding: 10px 22px; flex-direction: column; gap: 2px; line-height: 1.15; }
+  .buybtn .l1 { font-size: 18px; font-weight: 900; }
+  .buybtn .l2 { font-size: 12.5px; font-weight: 700; opacity: .85; }
+  .buybtn .l2:empty { display: none; }
+  .buy .supply { display: flex; gap: 10px; align-items: flex-start; margin: 0 0 12px; font-size: 12px; line-height: 1.5; color: var(--muted); cursor: pointer; }
+  .buy .supply input { width: 18px; height: 18px; margin: 1px 0 0; flex: none; accent-color: var(--rust); }
+  .buy .supply.nudge { animation: nudge .4s; }
+  @keyframes nudge { 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+  .buy .err { display: none; margin-top: 8px; font-size: 13.5px; font-weight: 700; color: #d9461f; }
+  .buy .todo { color: #d9261f; }
+  .final .buy .now { color: #fff; }
+  .final .buy .then, .final .buy .supply { color: rgba(255,255,255,.65); }
+  .final .buy .countdown { color: #F7B79A; }
+  .final .buy .err { color: #F7B79A; }
+  @media (max-width: 600px) { .hero .buy { order: 4; max-width: none; } .buy .now { font-size: 36px; } }
+  .vault .pages { cursor: zoom-in; }
+
   /* reveal on scroll */
   .rv { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s ease; }
   .rv.in { opacity: 1; transform: none; }
@@ -456,22 +481,23 @@
 <section class="hero">
   <div class="wrap">
     <div class="hero-copy">
-      <div class="kicker">A memoir, of sorts · PDF, about 50 pages · Waitlist open</div>
+      <div class="kicker">A memoir, of sorts · PDF, about 50 pages · <span data-kicker-state>Pre-order open</span></div>
       <h1>
         How I became<br/>a pilot
         <span class="l2">while working a</span>
         <span class="big">9 to 5</span>
       </h1>
       <p class="sub">For anyone with a dream that feels out of reach. I got my pilot licence while working full time, and I'll show you exactly how, <b>mistakes included.</b></p>
-      <form class="form" data-wl>
-        <input type="text" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0" aria-hidden="true"/>
-        <input type="email" name="email" placeholder="you@example.com" required aria-label="Email address"/>
-        <button type="submit" class="btn">Join the waitlist <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M4 10h12M11 5l5 5-5 5"/></svg></button>
-        <span class="ok"></span>
-      </form>
+<div class="buy" data-buy>
+        <div class="price"><span class="now" data-price-now>&nbsp;</span><span class="then" data-price-then></span></div>
+        <div class="countdown" data-countdown>Pre-order price ends in <b data-cd>&nbsp;</b></div>
+        <label class="supply"><input type="checkbox" data-ack/><span data-ack-text></span></label>
+        <button type="button" class="btn buybtn" data-buybtn><span class="l1" data-btn-l1>Pre-order now</span><span class="l2" data-btn-l2>Lands in your inbox on 23 December</span></button>
+        <span class="err" role="alert"></span>
+      </div>
     </div>
     <div class="cover-stage">
-      <div class="sticker"><b>23</b>December<br/>launch</div>
+      <div class="sticker" data-sticker><b>23</b>December<br/>launch</div>
       <div class="book3d">
         <img class="cover" src="img/cover.jpg" alt="The cover of How I Became a Pilot While Working a 9 to 5, by Zahra Alubudi" width="1405" height="1988"/>
         <div class="spine"></div>
@@ -523,23 +549,10 @@
     <div class="head rv">
       <div class="kicker">Sneak peek</div>
       <div class="rule"></div>
-      <h2>Unlock the first <i>two pages.</i></h2>
-      <p style="margin-top:18px" data-peek-sub>Straight from the book. Join the waitlist and they're yours to read, right here.</p>
+      <h2>Read the first <i>two pages.</i></h2>
+      <p style="margin-top:18px" data-peek-sub>Straight from the book. Tap a page to read it full size.</p>
     </div>
-    <div class="vault locked rv" id="vault">
-    <div class="lockcard">
-      <div class="lock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2.5"/><path d="M8 11V7.5a4 4 0 0 1 8 0V11"/></svg></div>
-      <h3>Read them <i>now.</i></h3>
-      <p>Join the waitlist and the first two pages unlock straight away.</p>
-      <form class="form" data-wl>
-        <input type="text" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0" aria-hidden="true"/>
-        <input type="email" name="email" placeholder="you@example.com" required aria-label="Email address"/>
-        <label class="consent"><input type="checkbox" name="newsletter" value="1" required/><span>I agree to join the Aviari newsletter and get emails about the guide and Aviari. Unsubscribe anytime. <a href="https://aviari.co/privacy" target="_blank" rel="noopener">Privacy policy</a></span></label>
-        <button type="submit" class="btn">Unlock the pages <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M4 10h12M11 5l5 5-5 5"/></svg></button>
-        <span class="ok"></span>
-      </form>
-      <span class="hand">no spam, pinky promise</span>
-    </div>
+    <div class="vault rv" id="vault">
     <div class="pages">
       <button class="page" data-full="img/page-1.jpg" aria-label="Open page 1"><img src="img/page-1.jpg" alt="Page 1 of the guide: Introduction" loading="lazy" width="1240" height="1754"/></button>
       <button class="page" data-full="img/page-2.jpg" aria-label="Open page 2"><img src="img/page-2.jpg" alt="Page 2 of the guide: Why I decided I wanted to become a pilot" loading="lazy" width="1240" height="1754"/></button>
@@ -686,9 +699,9 @@
     <div class="rule"></div>
     <h2 class="rv" style="margin-bottom:34px">Good to know.</h2>
     <details><summary>Do I need to be a pilot to read it?</summary><div class="a">Not at all. It's for anyone, anywhere in the world, who loves aviation, dreams of flying one day, or is chasing a big goal around a busy life. No flying experience needed.</div></details>
-    <details><summary>When does it come out?</summary><div class="a">Very soon. Everyone on the waitlist hears by email first, before anyone else.</div></details>
-    <details><summary>How much is it?</summary><div class="a">You'll see the price on launch day. Joining the waitlist is free and you don't have to buy.</div></details>
-    <details><summary>What format is it?</summary><div class="a">A PDF of about 50 pages. It opens on any phone, tablet or laptop.</div></details>
+    <details><summary>When do I get it?</summary><div class="a" data-faq-when></div></details>
+    <details><summary>How much is it?</summary><div class="a" data-faq-price></div></details>
+    <details><summary>What format is it?</summary><div class="a">A PDF of about 50 pages. It opens on any phone, tablet or laptop, and it's yours to keep. Your copy has your name in it, so please don't share it.</div></details>
     <details><summary>I'm not in the UK. Is it still for me?</summary><div class="a">Yes. I trained in the UK, so that's where my story happens, but the book isn't a UK rulebook. It's about the mindset, the money, finding the time and the lessons I learned the hard way, which apply wherever you are in the world.</div></details>
     <details><summary>Is this the same as the Aviari course?</summary><div class="a">No. The Aviari course teaches the theory for your nine exams. This guide is my story and the whole journey, flying and theory, around a full-time job.</div></details>
   </div>
@@ -700,13 +713,14 @@
     <div>
       <span class="hand">your turn</span>
       <h2>Your licence fits around your job. <i>I'll show you how.</i></h2>
-      <p>Join the waitlist and you'll hear the day it's out.</p>
-      <form class="form" data-wl>
-        <input type="text" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0" aria-hidden="true"/>
-        <input type="email" name="email" placeholder="you@example.com" required aria-label="Email address"/>
-        <button type="submit" class="btn">Join the waitlist <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M4 10h12M11 5l5 5-5 5"/></svg></button>
-        <span class="ok"></span>
-      </form>
+      <p data-final-p></p>
+<div class="buy" data-buy>
+        <div class="price"><span class="now" data-price-now>&nbsp;</span><span class="then" data-price-then></span></div>
+        <div class="countdown" data-countdown>Pre-order price ends in <b data-cd>&nbsp;</b></div>
+        <label class="supply"><input type="checkbox" data-ack/><span data-ack-text></span></label>
+        <button type="button" class="btn buybtn" data-buybtn><span class="l1" data-btn-l1>Pre-order now</span><span class="l2" data-btn-l2>Lands in your inbox on 23 December</span></button>
+        <span class="err" role="alert"></span>
+      </div>
     </div>
     <div class="cover-col">
       <img class="cover" src="img/cover.jpg" alt="" loading="lazy"/>
@@ -778,89 +792,100 @@
   lb.addEventListener('click', () => lb.classList.remove('on'));
   document.addEventListener('keydown', e => { if (e.key === 'Escape') lb.classList.remove('on'); });
 
-  // Locked sneak peek: any waitlist signup on the page unlocks the two pages,
-  // and they stay unlocked on this device.
-  const vault = document.getElementById('vault');
-  const KEY = 'aviari-guide-unlocked';
-  function confetti() {
-    const colours = ['#C8471E', '#13284A', '#F7B79A', '#E9C9B8', '#F4F0E8'];
-    const r = vault.getBoundingClientRect();
-    for (let i = 0; i < 90; i++) {
-      const c = document.createElement('div');
-      c.className = 'confetti';
-      c.style.background = colours[i % colours.length];
-      document.body.appendChild(c);
-      const x0 = r.left + r.width / 2, y0 = r.top + r.height / 2;
-      const ang = Math.random() * Math.PI * 2, dist = 160 + Math.random() * 320;
-      c.animate([
-        { transform: `translate(${x0}px, ${y0}px) rotate(0deg)`, opacity: 1 },
-        { transform: `translate(${x0 + Math.cos(ang) * dist}px, ${y0 + Math.sin(ang) * dist + 260}px) rotate(${Math.random() * 720}deg)`, opacity: 0 },
-      ], { duration: 1300 + Math.random() * 900, easing: 'cubic-bezier(.2,.7,.3,1)' }).onfinish = () => c.remove();
-    }
+  // ---------- buying: pre-order until 00:00 UK on 22 Dec, then launch ----------
+  // The page only shows the state. The server (guideInfo / guideCheckout)
+  // decides the state and the price. ?test=1 uses Stripe test mode, and only
+  // then can ?state=preorder|launch preview either state.
+  const qs = new URLSearchParams(location.search);
+  const TEST = qs.get('test') === '1';
+  const PREVIEW = TEST && /^(soon|preorder|launch)$/.test(qs.get('state') || '') ? qs.get('state') : undefined;
+  const LOCAL = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+  const FN = LOCAL && qs.get('emu') === '1'
+    ? 'http://127.0.0.1:62030/pilot-prep-hub-dev/europe-west4/'
+    : 'https://europe-west4-aviari-prod.cloudfunctions.net/';
+  async function call(name, data) {
+    const r = await fetch(FN + name, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ data }) });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok || j.error) throw new Error((j.error && j.error.message) || 'Something went wrong. Please try again in a minute.');
+    return j.result;
   }
-  function unlock(animate) {
-    if (!vault.classList.contains('locked')) return;
-    try { localStorage.setItem(KEY, '1'); } catch (e) {}
-    const sub = document.querySelector('[data-peek-sub]');
-    if (sub) sub.textContent = "Unlocked. Tap a page to read it full size.";
-    if (!animate) { vault.classList.remove('locked'); return; }
-    vault.classList.add('opening');
-    setTimeout(() => {
-      vault.classList.remove('locked', 'opening');
-      vault.classList.add('just-opened');
-      confetti();
-      setTimeout(() => vault.classList.remove('just-opened'), 1400);
-    }, 450);
+  // 00:00 UK (GMT in December): pre-orders open 17 Dec, launch 23 Dec.
+  let opensAt = Date.parse('2026-12-17T00:00:00Z');
+  let launchAt = Date.parse('2026-12-23T00:00:00Z');
+  const clockPhase = () => Date.now() < opensAt ? 'soon' : Date.now() < launchAt ? 'preorder' : 'launch';
+  // Zahra's prices (12 Dec). The live Stripe prices replace these once guideInfo answers.
+  let info = { phase: PREVIEW || clockPhase(), preorder: { label: '£25' }, full: { label: '£39' } };
+  const P = '<span class="todo">[price]</span>';
+  const pre = () => info.preorder ? info.preorder.label : P;
+  const full = () => info.full ? info.full.label : P;
+  const $all = sel => document.querySelectorAll(sel);
+  const set = (sel, html) => $all(sel).forEach(el => el.innerHTML = html);
+  function render() {
+    const ph = info.phase, preorder = ph === 'preorder', soon = ph === 'soon', launch = ph === 'launch';
+    document.documentElement.dataset.phase = ph;
+    set('[data-kicker-state]', soon ? 'Pre-orders open 17 December' : preorder ? 'Pre-order open' : 'Out now');
+    set('[data-sticker]', launch ? '<b>Out</b>now' : '<b>23</b>December<br/>launch');
+    set('[data-price-now]', launch ? full() : pre());
+    set('[data-price-then]', launch ? 'one payment, yours to keep' : `pre-order price, then ${full()} from 23 December`);
+    $all('[data-countdown]').forEach(el => el.style.display = launch ? 'none' : '');
+    $all('[data-countdown]').forEach(el => el.firstChild.textContent = soon ? 'Pre-orders open in ' : 'Pre-order price ends in ');
+    set('[data-btn-l1]', soon ? 'Pre-orders open 17 December' : preorder ? 'Pre-order now' : 'Get the guide');
+    set('[data-btn-l2]', preorder ? 'Lands in your inbox on 23 December' : '');
+    $all('[data-buybtn]').forEach(b => { b.disabled = soon; b.style.opacity = soon ? .55 : 1; });
+    $all('.buy .supply').forEach(l => l.style.display = soon ? 'none' : '');
+    set('[data-ack-text]', launch
+      ? "I'd like my download straight away, and I understand the 14-day cancellation period doesn't apply once it's ready."
+      : "I'd like my guide delivered on 23 December, and I understand the 14-day cancellation period ends once it's ready to download.");
+    set('[data-faq-when]', launch
+      ? 'Straight away. Your download link appears as soon as you pay, and we email it to you too.'
+      : 'On 23 December. Pre-orders open on 17 December, and every pre-order lands in your inbox at midnight (UK time) as the guide goes live. From 23 December, it arrives as soon as you buy.');
+    set('[data-faq-price]', launch
+      ? `${full()}, one payment. Yours to keep.`
+      : `${pre()} if you pre-order between 17 and 22 December. From 23 December it's ${full()}. One payment, yours to keep.`);
+    set('[data-final-p]', soon
+      ? 'Pre-orders open on 17 December at the pre-order price, and it lands in your inbox on 23 December.'
+      : preorder ? 'Pre-order now at the pre-order price, and it lands in your inbox on 23 December.'
+      : 'Get it now and start reading in a minute.');
+    tick();
   }
-  try { if (localStorage.getItem(KEY)) unlock(false); } catch (e) {}
-  // Waitlist form → aviari.co/api/guide-waitlist (Resend segment "Guide 9-to-5 waitlist").
-  // Preview link for friends: forms pretend to work and save nothing.
-  const PRACTICE = true;
-  const API = /^(localhost|127\.0\.0\.1)$/.test(location.hostname)
-    ? 'http://localhost:62043/api/guide-waitlist'
-    : 'https://aviari.co/api/guide-waitlist';
-  const here = new URLSearchParams(location.search);
-  const utm = {
-    source: here.get('utm_source') || 'guide-page',
-    medium: here.get('utm_medium') || undefined,
-    campaign: here.get('utm_campaign') || 'guide-9to5',
-    content: here.get('utm_content') || undefined,
-  };
-  document.querySelectorAll('[data-wl]').forEach(form => {
-    form.addEventListener('submit', async e => {
-      e.preventDefault();
-      const data = Object.fromEntries(new FormData(form).entries());
-      const btn = form.querySelector('button');
-      const ok = form.querySelector('.ok');
-      btn.disabled = true; btn.style.opacity = 0.6;
+  function tick() {
+    if (info.phase === 'launch') return;
+    let ms = (info.phase === 'soon' ? opensAt : launchAt) - Date.now();
+    if (ms <= 0 && !PREVIEW) { info.phase = clockPhase(); render(); return; }
+    ms = Math.max(0, ms);
+    const d = Math.floor(ms / 864e5), h = Math.floor(ms / 36e5) % 24, m = Math.floor(ms / 6e4) % 60, s = Math.floor(ms / 1e3) % 60;
+    const pad = n => String(n).padStart(2, '0');
+    set('[data-cd]', `${d}d ${pad(h)}h ${pad(m)}m ${pad(s)}s`);
+  }
+  setInterval(tick, 1000);
+  render();
+  call('guideInfo', { testMode: TEST, preview: PREVIEW })
+    .then(r => { info = { ...r, preorder: r.preorder || info.preorder, full: r.full || info.full }; launchAt = Date.parse(r.launchAt); opensAt = Date.parse(r.opensAt); render(); })
+    .catch(() => {});
+
+  const utm = {};
+  ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'].forEach(k => { if (qs.get(k)) utm[k] = qs.get(k); });
+  $all('[data-buy]').forEach(box => {
+    const btn = box.querySelector('[data-buybtn]'), ack = box.querySelector('[data-ack]'), err = box.querySelector('.err');
+    btn.addEventListener('click', async () => {
+      err.style.display = 'none';
+      if (info.phase === 'soon') return;
+      if (!ack.checked) {
+        const l = box.querySelector('.supply'); l.classList.remove('nudge'); void l.offsetWidth; l.classList.add('nudge');
+        err.textContent = 'Please tick the box first.'; err.style.display = 'block';
+        return;
+      }
+      btn.disabled = true; btn.style.opacity = .6;
       try {
-        if (PRACTICE) { await new Promise(r => setTimeout(r, 600)); }
-        const res = PRACTICE ? { ok: true } : await fetch(API, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ email: data.email, website: data.website || '', newsletter: data.newsletter === '1', utm }),
-        });
-        if (!res.ok) {
-          const j = await res.json().catch(() => ({}));
-          throw new Error(j.error || 'Something went wrong. Please try again in a minute.');
-        }
-        form.querySelectorAll('input[type=email], button').forEach(el => el.style.display = 'none');
-        ok.innerHTML = vault.contains(form)
-          ? "✓ You're on the list. Enjoy the read!"
-          : "✓ You're on the list. <a href='#peek' style='color:inherit'>Your first two pages are unlocked ↓</a>";
-        ok.style.color = ''; ok.style.display = 'block';
-        if (window.plausible) plausible('Guide waitlist');
-        // Signed up from the lock card: open the pages there. From anywhere
-        // else: unlock too, then glide down so they see what they got.
-        if (vault.contains(form)) unlock(true);
-        else { unlock(false); vault.classList.add('just-opened'); setTimeout(() => vault.classList.remove('just-opened'), 1400); }
-      } catch (err) {
-        ok.textContent = err.message; ok.style.color = '#d9461f'; ok.style.display = 'block';
+        const r = await call('guideCheckout', { testMode: TEST, preview: PREVIEW, acknowledgedSupply: true, returnUrl: location.href, attribution: utm });
+        if (window.plausible) plausible(info.phase === 'preorder' ? 'Guide pre-order click' : 'Guide buy click');
+        location.href = r.url;
+      } catch (e) {
+        err.textContent = e.message; err.style.display = 'block';
         btn.disabled = false; btn.style.opacity = 1;
       }
     });
   });
-
 </script>
 </body>
 </html>
