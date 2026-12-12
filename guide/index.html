@@ -100,7 +100,10 @@
   .cover { width: min(400px, 100%); border-radius: 4px 10px 10px 4px; transform: rotate(3deg);
     box-shadow: -2px 0 0 rgba(0,0,0,.05) inset, 0 2px 4px rgba(0,0,0,.08), 0 40px 70px -24px rgba(19,40,74,.55), 0 18px 30px -18px rgba(0,0,0,.35);
     transition: transform .4s ease; position: relative; }
-  .cover-stage:hover .cover { transform: rotate(1deg) translateY(-6px); }
+  /* cover and spine shine sit in one wrapper so they tilt and lift together */
+  .book3d { position: relative; width: min(400px, 100%); transform: rotate(3deg); transition: transform .45s cubic-bezier(.2,.7,.3,1); will-change: transform; }
+  .book3d .cover { width: 100%; transform: none; transition: box-shadow .45s ease; }
+  .cover-stage:hover .book3d { transform: rotate(1deg) translateY(-8px); }
   .cover-stage .spine { position: absolute; inset: 0; border-radius: 4px 10px 10px 4px; background: linear-gradient(90deg, rgba(0,0,0,.14), rgba(255,255,255,.18) 2.2%, transparent 5%); pointer-events: none; }
   .sticker { position: absolute; right: -6px; bottom: 70px; width: 128px; height: 128px; border-radius: 50%; background: var(--navy); color: #fff;
     display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; transform: rotate(12deg); z-index: 2;
@@ -154,18 +157,23 @@
   .vault .page img { transition: filter 1.1s ease, transform 1.1s ease; }
   .vault.locked .page { pointer-events: none; }
   .vault.locked .page img { filter: blur(7px) saturate(.7); }
-  .lockcard { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 5; width: min(470px, 92%);
-    background: #fff; border-radius: 22px; padding: 30px 28px 26px; text-align: center;
+  .lockcard { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 5; width: min(370px, 88%);
+    background: #fff; border-radius: 20px; padding: 24px 20px 18px; text-align: center;
     box-shadow: 0 40px 80px -30px rgba(13,29,55,.55), 0 0 0 1px rgba(19,40,74,.06); transition: opacity .5s ease, transform .5s ease; }
   .lockcard .lock { width: 58px; height: 58px; border-radius: 50%; background: var(--paper); margin: -60px auto 14px; display: flex; align-items: center; justify-content: center;
     box-shadow: 0 10px 24px -10px rgba(0,0,0,.3); border: 4px solid #fff; }
   .lockcard .lock svg { width: 24px; height: 24px; color: var(--rust); transition: transform .4s ease; }
-  .lockcard h3 { font-size: 30px; color: var(--navy); line-height: 1.1; }
+  .lockcard h3 { font-size: 26px; color: var(--navy); line-height: 1.1; }
   .lockcard h3 i { color: var(--rust); }
-  .lockcard p { color: var(--muted); font-size: 15px; margin: 10px 0 18px; }
+  .lockcard p { color: var(--muted); font-size: 14px; line-height: 1.5; margin: 8px 0 14px; }
+  .lockcard .form { gap: 8px; }
+  .lockcard .form input[type=email], .lockcard .btn { height: 48px; font-size: 15px; }
+  .consent { flex-basis: 100%; display: flex; gap: 9px; align-items: flex-start; text-align: left; font-size: 12.5px; line-height: 1.45; color: var(--muted); margin: 4px 2px 6px; cursor: pointer; }
+  .consent input { margin: 2px 0 0; width: 17px; height: 17px; flex: none; accent-color: var(--rust); cursor: pointer; }
+  .consent a { color: var(--navy); }
   .lockcard .form { margin: 0 auto; }
   .lockcard .form .btn { width: 100%; }
-  .lockcard .hand { font-size: 21px; display: block; margin-top: 12px; }
+  .lockcard .hand { font-size: 19px; display: block; margin-top: 8px; }
   .vault.opening .lockcard { opacity: 0; transform: translate(-50%, -40%) scale(.92); pointer-events: none; }
   .vault.opening .lock svg { transform: rotate(-20deg) translateY(-4px); }
   .vault:not(.locked) .lockcard { display: none; }
@@ -175,8 +183,10 @@
   @keyframes pop2 { 0% { transform: rotate(2deg) scale(.96); } 60% { transform: rotate(4deg) translateY(-14px) scale(1.03); } 100% { transform: rotate(2deg); } }
   .confetti { position: fixed; top: 0; left: 0; width: 10px; height: 14px; z-index: 300; pointer-events: none; border-radius: 2px; }
   @media (max-width: 600px) {
-    .lockcard { padding: 24px 18px 20px; }
-    .lockcard h3 { font-size: 24px; }
+    .vault { display: flex; flex-direction: column; }
+    .lockcard { order: 2; position: relative; left: auto; top: auto; transform: none; width: 100%; margin: -110px auto 0; padding: 22px 16px 16px; }
+    .vault.opening .lockcard { transform: translateY(16px) scale(.94); }
+    .lockcard h3 { font-size: 22px; }
     .vault.locked .page img { filter: blur(5px) saturate(.7); }
   }
   .lightbox { position: fixed; inset: 0; background: rgba(13,29,55,.88); display: none; align-items: center; justify-content: center; z-index: 200; padding: 24px; cursor: zoom-out; }
@@ -247,7 +257,8 @@
     .hero { padding: 100px 0 60px; }
     .hero .wrap, .story .wrap, .toc .wrap, .final .wrap { grid-template-columns: 1fr; gap: 44px; }
     .cover-stage { order: -1; }
-    .cover { width: min(300px, 78%); }
+    .book3d { width: min(300px, 78%); }
+    .final .cover { width: min(300px, 78%); }
     .sticker { width: 100px; height: 100px; right: 4%; font-size: 10px; }
     .sticker b { font-size: 32px; }
     .note-50 { display: none; }
@@ -305,9 +316,9 @@
     </div>
     <div class="cover-stage">
       <div class="sticker"><b>100</b>launch<br/>price</div>
-      <div style="position:relative">
+      <div class="book3d">
         <img class="cover" src="img/cover.jpg" alt="The cover of How I Became a Pilot While Working a 9 to 5, by Zahra Alubudi" width="1405" height="1988"/>
-        <div class="spine" style="transform: rotate(3deg)"></div>
+        <div class="spine"></div>
       </div>
     </div>
   </div>
@@ -369,6 +380,7 @@
       <form class="form" data-wl>
         <input type="text" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0" aria-hidden="true"/>
         <input type="email" name="email" placeholder="you@example.com" required aria-label="Email address"/>
+        <label class="consent"><input type="checkbox" name="newsletter" value="1" required/><span>I agree to join the Aviari newsletter and get emails about the guide and Aviari. Unsubscribe anytime. <a href="https://aviari.co/privacy" target="_blank" rel="noopener">Privacy policy</a></span></label>
         <button type="submit" class="btn">Unlock the pages <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M4 10h12M11 5l5 5-5 5"/></svg></button>
         <span class="ok"></span>
       </form>
@@ -543,7 +555,7 @@
         const res = await fetch(API, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ email: data.email, website: data.website || '', utm }),
+          body: JSON.stringify({ email: data.email, website: data.website || '', newsletter: data.newsletter === '1', utm }),
         });
         if (!res.ok) {
           const j = await res.json().catch(() => ({}));

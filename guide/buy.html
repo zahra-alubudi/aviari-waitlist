@@ -100,7 +100,10 @@
   .cover { width: min(400px, 100%); border-radius: 4px 10px 10px 4px; transform: rotate(3deg);
     box-shadow: -2px 0 0 rgba(0,0,0,.05) inset, 0 2px 4px rgba(0,0,0,.08), 0 40px 70px -24px rgba(19,40,74,.55), 0 18px 30px -18px rgba(0,0,0,.35);
     transition: transform .4s ease; position: relative; }
-  .cover-stage:hover .cover { transform: rotate(1deg) translateY(-6px); }
+  /* cover and spine shine sit in one wrapper so they tilt and lift together */
+  .book3d { position: relative; width: min(400px, 100%); transform: rotate(3deg); transition: transform .45s cubic-bezier(.2,.7,.3,1); will-change: transform; }
+  .book3d .cover { width: 100%; transform: none; transition: box-shadow .45s ease; }
+  .cover-stage:hover .book3d { transform: rotate(1deg) translateY(-8px); }
   .cover-stage .spine { position: absolute; inset: 0; border-radius: 4px 10px 10px 4px; background: linear-gradient(90deg, rgba(0,0,0,.14), rgba(255,255,255,.18) 2.2%, transparent 5%); pointer-events: none; }
   .sticker { position: absolute; right: -6px; bottom: 70px; width: 128px; height: 128px; border-radius: 50%; background: var(--navy); color: #fff;
     display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; transform: rotate(12deg); z-index: 2;
@@ -216,7 +219,8 @@
     .hero { padding: 100px 0 60px; }
     .hero .wrap, .story .wrap, .toc .wrap, .final .wrap { grid-template-columns: 1fr; gap: 44px; }
     .cover-stage { order: -1; }
-    .cover { width: min(300px, 78%); }
+    .book3d { width: min(300px, 78%); }
+    .final .cover { width: min(300px, 78%); }
     .sticker { width: 100px; height: 100px; right: 4%; font-size: 10px; }
     .sticker b { font-size: 32px; }
     .note-50 { display: none; }
@@ -269,9 +273,9 @@
     </div>
     <div class="cover-stage">
       <div class="sticker"><b>New</b>out<br/>now</div>
-      <div style="position:relative">
+      <div class="book3d">
         <img class="cover" src="img/cover.jpg" alt="The cover of How I Became a Pilot While Working a 9 to 5, by Zahra Alubudi" width="1405" height="1988"/>
-        <div class="spine" style="transform: rotate(3deg)"></div>
+        <div class="spine"></div>
       </div>
     </div>
   </div>
