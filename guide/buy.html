@@ -207,6 +207,7 @@
     .log, .log:nth-child(4) { grid-column: auto; }
   }
 
+  .zig { display: none; }
   /* who it's for */
   .for { padding: 100px 0; background: #fff; }
   .for .head { max-width: 720px; margin-bottom: 46px; }
@@ -214,7 +215,8 @@
   .notecard { background: var(--paper); border-radius: 14px; padding: 26px 26px 24px; position: relative; border: 1px solid var(--line); }
   .notecard .h { font-family: var(--hand); font-size: 28px; color: var(--rust); line-height: 1; margin-bottom: 10px; display: block; }
   .notecard p { margin: 0; color: #3d3a35; font-size: 16px; }
-  .notcard-wide { grid-column: span 3; }
+  .notes.four { grid-template-columns: repeat(4, 1fr); }
+  @media (max-width: 1100px) and (min-width: 601px) { .notes.four { grid-template-columns: 1fr 1fr; } }
 
   /* faq */
   .faq { padding: 100px 0; }
@@ -273,6 +275,51 @@
   }
   @media (max-width: 600px) {
     .wrap { padding: 0 20px; }
+    /* --- phone, mobile first (Zahra, 12 Dec) --- */
+    .hero { padding: 92px 0 50px; }
+    .hero .wrap { gap: 0; }
+    .hero-copy { display: contents; }
+    .hero .kicker { order: 1; text-align: center; font-size: 10.5px; letter-spacing: .22em; line-height: 1.7; }
+    .cover-stage { order: 2; padding: 22px 0 30px; }
+    .hero h1 { display: none; }
+    .hero .sub { order: 3; font-size: 17px; margin: 0 0 18px; }
+    .hero .perk { order: 4; margin: 0 0 12px; font-size: 14px; }
+    .hero .form { order: 5; }
+    .numbers .head { margin-bottom: 26px; }
+    .stat { display: grid; grid-template-columns: 118px 1fr; column-gap: 16px; align-items: center; padding: 16px 0 !important; }
+    .stat .n { grid-row: span 2; font-size: 42px !important; white-space: nowrap; }
+    .stat .n s { display: block; font-size: .42em; margin: 0 0 2px; }
+    .stat .l { margin-top: 0; font-size: 14.5px; align-self: end; }
+    .stat .h { margin-top: 2px; font-size: 19px; align-self: start; }
+    .journey .head { margin-bottom: 30px; }
+    .route, .logs { display: none; }
+    .zig { display: flex; flex-direction: column; }
+    .zstep { align-self: flex-start; }
+    .zstep.r { align-self: flex-end; }
+    .zstep:not(.big) { display: inline-flex; align-items: center; gap: 10px; background: #fff; border: 1px solid var(--line); border-radius: 999px;
+      padding: 7px 16px 7px 7px; font-size: 14.5px; font-weight: 700; color: var(--navy); box-shadow: 0 8px 18px -14px rgba(19,40,74,.5); }
+    .zstep .zn { width: 26px; height: 26px; border-radius: 50%; background: var(--paper-2); border: 2px solid rgba(19,40,74,.3); display: inline-flex; align-items: center; justify-content: center;
+      font-size: 11px; font-weight: 900; color: var(--navy); flex: none; }
+    .zstep.big { width: 86%; background: #fff; border-radius: 14px; overflow: hidden; border: 1px solid var(--line); box-shadow: 0 20px 36px -26px rgba(19,40,74,.55); }
+    .zstep.big.l { transform: rotate(-1.2deg); }
+    .zstep.big.r { transform: rotate(1.2deg); }
+    .zstep.big .strip { background: var(--navy); color: rgba(255,255,255,.75); font-size: 10px; font-weight: 900; letter-spacing: .2em; text-transform: uppercase;
+      padding: 8px 14px 8px 8px; display: flex; justify-content: space-between; align-items: center; }
+    .zstep.big .strip span { display: inline-flex; align-items: center; gap: 8px; }
+    .zstep.big .strip > b { color: #F7B79A; font-weight: 900; }
+    .zstep.big .strip .zn { background: var(--rust); border-color: var(--rust); color: #fff; width: 24px; height: 24px; letter-spacing: 0; }
+    .zstep.big .body { padding: 14px 16px 16px; }
+    .zstep.big h3 { font-size: 21px; color: var(--navy); line-height: 1.12; margin-bottom: 6px; }
+    .zstep.big .q { font-family: var(--hand); font-size: 19px; line-height: 1.25; color: var(--rust); margin: 0; }
+    .zstep.big .meta { margin-top: 8px; font-size: 12.5px; color: var(--muted); }
+    .zc { width: 100%; height: 38px; display: block; overflow: visible; }
+    .zc path { fill: none; stroke: rgba(19,40,74,.35); stroke-width: 2.5; stroke-dasharray: 6 6; vector-effect: non-scaling-stroke; }
+    .zend { align-self: center; margin-top: 12px; font-family: var(--hand); font-size: 26px; color: var(--rust); }
+    .for .head { margin-bottom: 24px; }
+    .notes, .notes.four { grid-template-columns: 1fr; gap: 12px; }
+    .notecard { padding: 16px 18px; border-radius: 12px; }
+    .notecard .h { font-size: 23px; margin-bottom: 6px; }
+    .notecard p { font-size: 14.5px; }
     .story { padding: 70px 0; }
     .story .polaroid { max-width: 230px; padding: 10px 10px 42px; }
     .story .polaroid figcaption { font-size: 21px; bottom: 8px; }
@@ -317,7 +364,7 @@
 <!-- HERO -->
 <section class="hero">
   <div class="wrap">
-    <div>
+    <div class="hero-copy">
       <div class="kicker">A memoir, of sorts · PDF, about 50 pages · Out now</div>
       <h1>
         How I became<br/>a pilot
@@ -430,7 +477,7 @@
     <div class="head rv">
       <div class="kicker">Chapter 11 · From first lesson to skills test</div>
       <div class="rule"></div>
-      <h2>Every milestone, <i>exactly how it went.</i></h2>
+      <h2>Every milestone,<br/><i>exactly how it went.</i></h2>
       <p style="margin-top:18px">The first solo, the first landaways, the flight that nearly made me quit, and the skills test. All ten stages of learning to fly, with the honest version of each.</p>
     </div>
     <div class="route rv" aria-label="The ten stages in chapter 11">
@@ -445,6 +492,28 @@
       <div class="stop big"><div class="dot">9</div><div class="t">Mock test</div></div>
       <div class="stop big"><div class="dot">10</div><div class="t">Skills test</div></div>
       <svg class="plane" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg>
+    </div>
+    <div class="zig" aria-label="The ten stages in chapter 11">
+      <div class="zstep l"><span class="zn">1</span>Handling the plane</div>
+      <svg class="zc" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path d="M26 0 C26 24, 74 16, 74 40"/></svg>
+      <div class="zstep r"><span class="zn">2</span>Slow flight and stalls</div>
+      <svg class="zc" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path d="M74 0 C74 24, 26 16, 26 40"/></svg>
+      <div class="zstep l"><span class="zn">3</span>Circuits</div>
+      <svg class="zc" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path d="M26 0 C26 24, 74 16, 74 40"/></svg>
+      <article class="zstep big r"><div class="strip"><span><b class="zn">4</b>Stage 4</span><b>Headcorn · C152</b></div><div class="body"><h3>My first solo</h3><p class="q">"It was the first time in the whole process that I actually felt like a pilot."</p><div class="meta">August, a good summer's day, in G-FLIP.</div></div></article>
+      <svg class="zc" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path d="M74 0 C74 24, 26 16, 26 40"/></svg>
+      <div class="zstep l"><span class="zn">5</span>Emergencies</div>
+      <svg class="zc" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path d="M26 0 C26 24, 74 16, 74 40"/></svg>
+      <div class="zstep r"><span class="zn">6</span>Navigation</div>
+      <svg class="zc" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path d="M74 0 C74 24, 26 16, 26 40"/></svg>
+      <article class="zstep big l"><div class="strip"><span><b class="zn">7</b>Stage 7</span><b>Solo nav</b></div><div class="body"><h3>The flight that nearly made me quit</h3><p class="q">"After my first solo navigation, I was about to quit flying."</p><div class="meta">The part most pilots don't talk about.</div></div></article>
+      <svg class="zc" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path d="M26 0 C26 24, 74 16, 74 40"/></svg>
+      <article class="zstep big r"><div class="strip"><span><b class="zn">8</b>Stage 8</span><b>150 nm solo</b></div><div class="body"><h3>Qualifying cross-country and first landaways</h3><p class="q">"I was not scared. I was ready."</p><div class="meta">Lydd, Shoreham, Lee-on-Solent and back.</div></div></article>
+      <svg class="zc" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path d="M74 0 C74 24, 26 16, 26 40"/></svg>
+      <article class="zstep big l"><div class="strip"><span><b class="zn">9</b>Stage 9</span><b>Two mocks</b></div><div class="body"><h3>My mock tests</h3><p class="q">"My PLOG had no headings on it at all. I only noticed at the hold point."</p><div class="meta">Straight from my notes.</div></div></article>
+      <svg class="zc" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path d="M26 0 C26 24, 74 16, 74 40"/></svg>
+      <article class="zstep big r"><div class="strip"><span><b class="zn">10</b>Stage 10</span><b>The checkride</b></div><div class="body"><h3>My skills test</h3><p class="q">"Probably the longest flight you've had in one go during your entire PPL."</p><div class="meta">What the examiner actually tests.</div></div></article>
+      <div class="zend">licence ✈</div>
     </div>
     <div class="logs rv">
       <article class="log">
@@ -487,12 +556,13 @@
     <div class="head rv">
       <div class="kicker">Who it's for</div>
       <div class="rule"></div>
-      <h2>For people with a job, <i>and a dream that doesn't fit in it.</i></h2>
+      <h2>Written for anyone who has ever <i>looked up at a plane.</i></h2>
     </div>
-    <div class="notes rv">
-      <div class="notecard"><span class="h">"When would I even study?"</span><p>You work full time and your evenings are already gone. Part Two shows how I fitted nine exams around 10-hour days.</p></div>
-      <div class="notecard"><span class="h">"Can I afford this?"</span><p>You want to know what it really costs before you start, not halfway through. Part One covers paying for it.</p></div>
-      <div class="notecard"><span class="h">"I'm not the type."</span><p>Nobody in your life has done it, and your grades weren't perfect. Same here. You need a plan, not a pedigree.</p></div>
+    <div class="notes four rv">
+      <div class="notecard"><span class="h">Just curious</span><p>You love aviation and want to know what it's really like to go through a pilot licence. This is the inside story, start to finish.</p></div>
+      <div class="notecard"><span class="h">Maybe one day...</span><p>You think you might want to fly one day. You'll know what it takes, what it costs, and where to start.</p></div>
+      <div class="notecard"><span class="h">Student pilots</span><p>You're in the middle of it right now. Get the honest version of every stage, and the mistakes you can skip.</p></div>
+      <div class="notecard"><span class="h">Already flying</span><p>You did your PPL years ago, maybe you fly commercially now. Look back and relive it: the first solo, the nerves, the skills test.</p></div>
     </div>
   </div>
 </section>
