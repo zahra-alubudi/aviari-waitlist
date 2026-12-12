@@ -117,6 +117,7 @@
   .numbers { background: var(--navy); color: #fff; padding: 74px 0; position: relative; }
   .numbers .head { display: flex; justify-content: space-between; align-items: end; gap: 30px; flex-wrap: wrap; margin-bottom: 44px; }
   .numbers h2 { color: #fff; max-width: 620px; }
+  @media (min-width: 961px) { .numbers h2 { max-width: none; font-size: clamp(36px, 3.4vw, 46px); white-space: nowrap; } }
   .numbers .head p { max-width: 360px; color: rgba(255,255,255,.7); margin: 0; }
   .stats { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid rgba(255,255,255,.18); }
   .stat { padding: 28px 24px 4px 0; border-right: 1px solid rgba(255,255,255,.12); padding-left: 24px; }
