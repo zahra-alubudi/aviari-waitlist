@@ -1,0 +1,497 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8"/>
+<meta name="robots" content="noindex, nofollow"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="theme-color" content="#E4D8C3"/>
+<title>How I Became a Pilot While Working a 9 to 5 · Zahra Alubudi</title>
+<meta name="description" content="A memoir, of sorts. How I got my private pilot licence while working full time, the mistakes that cost me, and everything I'd do differently."/>
+<meta property="og:title" content="How I Became a Pilot While Working a 9 to 5"/>
+<meta property="og:image" content="https://waitlist.aviari.co/guide-v-logbook/img/og.jpg"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Caveat:wght@500;600;700&family=Lato:wght@400;700;900&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --desk: #E4D8C3; --paper: #FBF8F1; --rule: rgba(60,110,170,.16); --margin: rgba(200,71,30,.35);
+    --ink: #1B1B1B; --pen: #1F3A68; --navy: #13284A; --rust: #C8471E; --peach: #F7B79A; --muted: #6B6459; --line: rgba(27,27,27,.12);
+    --serif: 'DM Serif Display', Georgia, serif; --sans: 'Lato', system-ui, sans-serif; --hand: 'Caveat', cursive; --mono: 'JetBrains Mono', ui-monospace, monospace;
+  }
+  * { box-sizing: border-box; }
+  html, body { overflow-x: clip; max-width: 100%; }
+  body { margin: 0; font-family: var(--sans); color: var(--ink); font-size: 16.5px; line-height: 1.6; -webkit-font-smoothing: antialiased; padding-bottom: 76px;
+    background: var(--desk) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .35 0 0 0 0 .2 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+  img { max-width: 100%; height: auto; display: block; }
+  h1, h2, h3 { font-family: var(--serif); font-weight: 400; margin: 0; letter-spacing: -.01em; }
+  .wrap { width: min(600px, 100%); margin: 0 auto; padding: 0 16px; position: relative; }
+
+  /* ---------- a logbook page ---------- */
+  .sheet { position: relative; background: var(--paper); border-radius: 3px; padding: 30px 20px 30px 42px; margin: 0 0 40px;
+    background-image: linear-gradient(90deg, transparent 30px, var(--margin) 30px, var(--margin) 31.5px, transparent 31.5px), repeating-linear-gradient(transparent 0 27px, var(--rule) 27px 28px);
+    box-shadow: 0 1px 0 rgba(0,0,0,.04), 0 24px 40px -26px rgba(60,40,10,.45); }
+  .sheet.tilt-l { transform: rotate(-.6deg); } .sheet.tilt-r { transform: rotate(.6deg); }
+  .sheet .holes { position: absolute; left: 10px; top: 0; bottom: 0; width: 12px; background: radial-gradient(circle at 6px 50%, var(--desk) 5px, transparent 5.5px) 0 0 / 12px 90px repeat-y; opacity: .9; }
+  .head { display: flex; justify-content: space-between; align-items: baseline; font-family: var(--mono); font-size: 10.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); border-bottom: 1.5px solid var(--navy); padding-bottom: 6px; margin-bottom: 14px; }
+  .head b { color: var(--rust); }
+  .sheet h2 { font-size: 34px; line-height: 1.05; color: var(--navy); margin: 4px 0 14px; }
+  .sheet h2 i { color: var(--rust); }
+  .pen { font-family: var(--hand); color: var(--pen); font-weight: 600; }
+
+  /* handwriting that writes itself in */
+  .write { clip-path: inset(0 100% 0 0); transition: clip-path 1.6s cubic-bezier(.4,.1,.3,1); }
+  .write.in { clip-path: inset(0 0 0 0); }
+
+  /* rubber stamps */
+  .stamp { display: inline-flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; font-family: var(--mono); font-weight: 800; text-transform: uppercase; letter-spacing: .06em;
+    color: var(--rust); border: 3px solid currentColor; border-radius: 8px; padding: 8px 12px; line-height: 1.05; mix-blend-mode: multiply;
+    opacity: 0; transform: scale(2.4) rotate(var(--r, -8deg)); transition: opacity .25s ease, transform .35s cubic-bezier(.3,1.6,.5,1);
+    -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.4' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -2.2 1.9'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.4' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -2.2 1.9'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+  .stamp.in { opacity: .9; transform: scale(1) rotate(var(--r, -8deg)); }
+  .stamp.navy { color: var(--navy); }
+  .stamp.round { border-radius: 50%; width: 118px; height: 118px; border-width: 3px; box-shadow: inset 0 0 0 4px var(--paper), inset 0 0 0 6px currentColor; }
+
+  /* ---------- totals bar (bottom) ---------- */
+  .totals { position: fixed; left: 50%; bottom: max(10px, env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 60; width: min(560px, calc(100% - 20px));
+    display: grid; grid-template-columns: 1fr 1fr auto; align-items: center; gap: 10px; background: var(--navy); color: #fff; border-radius: 14px; padding: 9px 12px;
+    box-shadow: 0 14px 30px -12px rgba(13,29,55,.6); font-family: var(--mono); }
+  .totals small { display: block; font-size: 9px; letter-spacing: .14em; color: rgba(255,255,255,.55); text-transform: uppercase; }
+  .totals b { font-size: 18px; font-weight: 700; letter-spacing: .02em; font-variant-numeric: tabular-nums; }
+  .totals .h b { color: var(--peach); }
+  .totals .badge { font-size: 9.5px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; padding: 6px 8px; border-radius: 7px; background: rgba(255,255,255,.1); color: rgba(255,255,255,.7); white-space: nowrap; transition: background .3s, color .3s; }
+  .totals .badge.on { background: var(--rust); color: #fff; }
+  .totals .bar { position: absolute; left: 12px; right: 12px; bottom: 3px; height: 2px; background: rgba(255,255,255,.1); }
+  .totals .bar i { display: block; height: 100%; width: var(--p, 0%); background: var(--peach); }
+
+  /* ---------- hero: the book on the desk ---------- */
+  .hero { padding: 26px 0 10px; }
+  .top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; }
+  .brand { display: flex; align-items: center; gap: 7px; text-decoration: none; color: var(--navy); font-weight: 900; font-size: 16px; }
+  .brand svg { width: 24px; height: 24px; }
+  .top .by { font-family: var(--mono); font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+  .desk { position: relative; height: 430px; margin-bottom: 6px; }
+  .desk .cover { position: absolute; left: 50%; top: 14px; width: 250px; margin-left: -125px; border-radius: 3px 8px 8px 3px; transform: rotate(-4deg);
+    box-shadow: 0 2px 3px rgba(0,0,0,.1), 0 34px 50px -24px rgba(60,40,10,.6); }
+  .desk .sticky { position: absolute; right: 2%; top: 250px; width: 128px; padding: 12px 12px 14px; background: #FFE680; transform: rotate(7deg); box-shadow: 0 12px 20px -12px rgba(0,0,0,.4);
+    font-family: var(--hand); font-size: 21px; line-height: 1.05; color: var(--pen); z-index: 2; }
+  .desk .sticky::before { content: ''; position: absolute; top: -8px; left: 50%; width: 52px; height: 16px; margin-left: -26px; background: rgba(255,255,255,.55); transform: rotate(-3deg); }
+  .desk .clip { position: absolute; left: 22%; top: 0; width: 22px; height: 64px; border: 3px solid #9aa3ad; border-radius: 12px; z-index: 3; }
+  .desk .stamp { position: absolute; left: 4%; top: 300px; --r: -12deg; font-size: 13px; z-index: 2; background: transparent; }
+  .lead { font-size: 17px; color: #3d3a35; margin: 0 0 16px; }
+  .lead b { color: var(--ink); }
+
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; width: 100%; height: 54px; border: 0; border-radius: 12px; cursor: pointer;
+    background: var(--rust); color: #fff; font-family: var(--sans); font-weight: 900; font-size: 16px; box-shadow: 0 12px 24px -12px rgba(200,71,30,.8); }
+  .btn svg { width: 16px; height: 16px; }
+  .form { display: flex; flex-direction: column; gap: 10px; }
+  .form .sigline { position: relative; }
+  .form .sigline::before { content: 'Sign here ✕'; position: absolute; left: 2px; top: -16px; font-family: var(--hand); font-size: 17px; color: var(--rust); }
+  .form input[type=email] { width: 100%; height: 52px; border: 0; border-bottom: 2px solid var(--navy); background: transparent; padding: 0 4px; font-family: var(--hand); font-size: 26px; color: var(--pen); outline: none; border-radius: 0; }
+  .form input[type=email]::placeholder { color: rgba(31,58,104,.35); }
+  .form input[type=email]:focus { border-bottom-color: var(--rust); }
+  .form .ok { display: none; font-family: var(--hand); font-size: 24px; color: var(--pen); }
+  .perk { display: flex; gap: 10px; align-items: center; font-size: 14px; color: var(--muted); margin: 4px 0 18px; }
+  .perk .tag { background: var(--navy); color: #fff; font-family: var(--mono); font-weight: 700; font-size: 10.5px; letter-spacing: .08em; padding: 5px 9px; border-radius: 6px; white-space: nowrap; }
+  .consent { display: flex; gap: 9px; align-items: flex-start; font-size: 12.5px; line-height: 1.45; color: var(--muted); cursor: pointer; }
+  .consent input { margin: 2px 0 0; width: 18px; height: 18px; flex: none; accent-color: var(--rust); }
+  .consent a { color: var(--navy); }
+
+  /* ---------- mistakes: stamps ---------- */
+  .stamps { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 10px; margin-top: 8px; }
+  .st { text-align: center; }
+  .st .stamp { font-size: 15px; min-height: 84px; width: 100%; }
+  .st .stamp big { font-size: 30px; letter-spacing: 0; display: block; }
+  .st p { margin: 10px 0 0; font-size: 13.5px; color: #3d3a35; line-height: 1.4; }
+  .st .pen { font-size: 21px; display: block; margin-top: 2px; color: var(--rust); }
+
+  /* ---------- the letter ---------- */
+  .letter p { margin: 0 0 14px; color: #3d3a35; line-height: 28px; }
+  .letter p em { color: var(--pen); font-family: var(--hand); font-size: 21px; font-style: normal; }
+  .letter .big { font-family: var(--hand); font-size: 34px; line-height: 1.05; color: var(--pen); margin: 0 0 18px; font-weight: 700; }
+  .letter .big span { color: var(--rust); }
+  .polaroid { background: #fff; padding: 9px 9px 36px; box-shadow: 0 20px 34px -20px rgba(0,0,0,.45); position: relative; width: 62%; margin: 4px 0 20px auto; transform: rotate(4deg) translateY(-40px); opacity: 0; transition: transform 1s cubic-bezier(.2,1.4,.4,1), opacity .6s; }
+  .polaroid.in { transform: rotate(4deg); opacity: 1; }
+  .polaroid figcaption { position: absolute; bottom: 6px; left: 0; right: 0; text-align: center; font-family: var(--hand); font-size: 21px; color: var(--pen); }
+  .tape { position: absolute; top: -12px; left: 50%; width: 90px; height: 24px; margin-left: -45px; transform: rotate(-4deg); background: rgba(233,201,184,.85); }
+  .letter .sign { font-family: var(--hand); font-size: 40px; color: var(--rust); line-height: 1; }
+
+  /* ---------- peek: paper-clipped pages + sticky note ---------- */
+  .vault { position: relative; padding-top: 10px; }
+  .pages { display: flex; gap: 10px; position: relative; }
+  .page { flex: 1; border: 0; padding: 0; background: none; cursor: zoom-in; }
+  .page img { border-radius: 2px; box-shadow: 0 18px 30px -18px rgba(0,0,0,.45); transition: filter 1s; }
+  .page:nth-child(1) { transform: rotate(-2deg); } .page:nth-child(2) { transform: rotate(2.5deg) translateY(8px); }
+  .vault:not(.open) .page { pointer-events: none; }
+  .vault:not(.open) .page img { filter: blur(5px) saturate(.6); }
+  .note { position: relative; z-index: 3; margin: -150px auto 0; width: 92%; background: #FFE680; padding: 22px 18px 18px; transform: rotate(-1.5deg); box-shadow: 0 22px 30px -16px rgba(0,0,0,.4);
+    transition: transform .8s cubic-bezier(.5,-0.2,.6,1), opacity .6s .2s; }
+  .note::before { content: ''; position: absolute; top: -10px; left: 50%; width: 80px; height: 20px; margin-left: -40px; background: rgba(255,255,255,.55); transform: rotate(2deg); }
+  .note h3 { font-family: var(--hand); font-weight: 700; font-size: 30px; line-height: 1; color: var(--pen); margin-bottom: 6px; }
+  .note p { margin: 0 0 18px; font-size: 14px; color: #5b5133; }
+  .note .form input[type=email] { border-bottom-color: var(--pen); }
+  .vault.open .note { transform: translate(40px, -30px) rotate(14deg); opacity: 0; pointer-events: none; }
+  .vault.gone .note { display: none; }
+  .approved { position: absolute; left: 50%; top: 40%; z-index: 4; --r: -10deg; font-size: 26px; padding: 10px 16px; margin-left: -110px; width: 220px; pointer-events: none; }
+  .lightbox { position: fixed; inset: 0; background: rgba(13,29,55,.9); display: none; align-items: center; justify-content: center; z-index: 200; padding: 16px; }
+  .lightbox.on { display: flex; } .lightbox img { max-height: 92vh; width: auto; }
+
+  /* ---------- who: index cards ---------- */
+  .cards { display: grid; gap: 14px; }
+  .icard { background: #fff; border-radius: 4px; padding: 16px 16px 16px; position: relative; box-shadow: 0 14px 24px -18px rgba(0,0,0,.4);
+    background-image: linear-gradient(transparent 38px, rgba(200,71,30,.35) 38px 39.5px, transparent 39.5px), repeating-linear-gradient(transparent 0 23px, var(--rule) 23px 24px);
+    opacity: 0; transform: translateX(-30px) rotate(-2deg); transition: opacity .6s, transform .7s cubic-bezier(.2,1.3,.4,1); }
+  .icard:nth-child(even) { transform: translateX(30px) rotate(2deg); }
+  .icard.in { opacity: 1; transform: rotate(-.8deg); } .icard:nth-child(even).in { transform: rotate(.8deg); }
+  .icard h3 { font-family: var(--hand); font-weight: 700; font-size: 27px; line-height: 1; color: var(--rust); height: 34px; }
+  .icard p { margin: 8px 0 0; font-size: 14.5px; line-height: 24px; color: #3d3a35; }
+  .icard .role { position: absolute; right: 12px; top: 12px; font-family: var(--mono); font-size: 10px; letter-spacing: .1em; color: var(--muted); border: 1px solid var(--line); padding: 3px 7px; border-radius: 5px; }
+
+  /* ---------- contents as logbook rows ---------- */
+  .tbl { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+  .tbl th { font-family: var(--mono); font-size: 9.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); text-align: left; border-bottom: 1.5px solid var(--navy); padding: 4px 6px 6px 0; }
+  .tbl td { border-bottom: 1px solid var(--rule); padding: 5px 6px 5px 0; vertical-align: top; line-height: 1.35; }
+  .tbl tr.part td { padding-top: 14px; font-family: var(--serif); font-size: 19px; color: var(--navy); border-bottom: 1.5px solid rgba(19,40,74,.3); }
+  .tbl tr.part td:first-child { font-family: var(--mono); font-size: 12px; color: var(--rust); font-weight: 800; }
+  .tbl td:first-child { width: 44px; font-family: var(--mono); color: var(--muted); font-size: 12px; }
+  .tbl .pen { font-size: 18px; color: var(--rust); display: block; line-height: 1.15; }
+  .tbl tr { opacity: 0; transform: translateY(6px); transition: opacity .4s, transform .4s; }
+  .tbl.in tr { opacity: 1; transform: none; }
+
+  /* ---------- milestones: my actual logbook ---------- */
+  .entries { display: flex; flex-direction: column; }
+  .entry { display: grid; grid-template-columns: 34px 1fr; gap: 10px; padding: 12px 0; border-bottom: 1px solid var(--rule); position: relative; }
+  .entry .n { font-family: var(--mono); font-weight: 800; font-size: 13px; color: var(--muted); padding-top: 2px; }
+  .entry h3 { font-family: var(--sans); font-weight: 900; font-size: 15.5px; color: var(--navy); line-height: 1.3; }
+  .entry .w { font-family: var(--hand); font-size: 20px; line-height: 1.2; color: var(--pen); margin-top: 4px; }
+  .entry .m { font-size: 12.5px; color: var(--muted); margin-top: 4px; }
+  .entry.big { padding: 38px 0 18px; }
+  .entry.big h3 { font-family: var(--serif); font-weight: 400; font-size: 22px; }
+  .entry .stamp { position: absolute; left: 44px; top: 8px; font-size: 11px; padding: 5px 8px; border-width: 2.5px; background: transparent; }
+  .entry { opacity: 0; transition: opacity .5s; } .entry.in { opacity: 1; }
+
+  /* ---------- faq ---------- */
+  details { border-bottom: 1px solid var(--rule); padding: 12px 0; }
+  summary { cursor: pointer; list-style: none; font-family: var(--serif); font-size: 19px; color: var(--navy); display: flex; justify-content: space-between; gap: 14px; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: '+'; color: var(--rust); font-family: var(--sans); font-size: 26px; line-height: .8; transition: transform .2s; }
+  details[open] summary::after { transform: rotate(45deg); }
+  details .a { margin-top: 8px; font-size: 15px; color: #3d3a35; }
+
+  /* ---------- final: your logbook starts here ---------- */
+  .final .compare { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 6px 0 20px; }
+  .final .tot { border: 1.5px solid var(--navy); border-radius: 8px; padding: 10px 12px; }
+  .final .tot small { display: block; font-family: var(--mono); font-size: 9.5px; letter-spacing: .12em; color: var(--muted); text-transform: uppercase; }
+  .final .tot b { font-family: var(--mono); font-size: 26px; color: var(--navy); }
+  .final .tot.yours b { color: var(--rust); }
+  .licence { position: fixed; left: 50%; top: 40%; z-index: 80; width: 280px; margin-left: -140px; --r: -12deg; font-size: 24px; padding: 14px 16px; pointer-events: none; background: rgba(251,248,241,.6); }
+  footer { color: var(--muted); padding: 10px 0 30px; font-size: 12px; line-height: 1.7; }
+  footer .k { font-family: var(--mono); font-size: 10px; letter-spacing: .16em; text-transform: uppercase; margin-bottom: 6px; }
+  .rv { opacity: 0; transform: translateY(26px); transition: opacity .8s ease, transform .8s cubic-bezier(.2,.7,.3,1); }
+  .rv.in { opacity: 1; transform: none; }
+  .confetti { position: fixed; top: 0; left: 0; width: 9px; height: 13px; z-index: 300; pointer-events: none; border-radius: 2px; }
+  @media (min-width: 760px) { .sheet { padding: 40px 36px 40px 60px; } .sheet h2 { font-size: 44px; } .desk { height: 520px; } .desk .cover { width: 300px; margin-left: -150px; } }
+  @media (prefers-reduced-motion: reduce) {
+    .rv, .entry, .icard, .tbl tr, .polaroid, .stamp, .write { opacity: 1 !important; transform: none !important; clip-path: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<!-- totals carried forward, fixed at the bottom -->
+<div class="totals" aria-hidden="true">
+  <div class="h"><small>Total hours</small><b id="hrs">000.0</b></div>
+  <div><small>Total spent</small><b id="gbp">£0</b></div>
+  <div class="badge" id="badge">Student</div>
+  <div class="bar"><i></i></div>
+</div>
+
+<!-- 1. THE BOOK ON THE DESK -->
+<section class="hero">
+  <div class="wrap">
+    <div class="top"><a class="brand" href="https://aviari.co"><svg viewBox="0 0 414 410" fill="currentColor" aria-label="Aviari">
+          <path d="M207.535 38.9175C208.463 39.7732 209.266 46.444 209.569 48.0867C212.259 61.7795 213.571 75.5782 214.853 89.4327C216.221 104.228 216.942 118.601 216.672 133.472C216.519 141.852 216.263 149.591 218.584 157.727C223.945 176.516 241.279 187.269 258.925 192.773C267.965 195.641 276.975 196.637 285.935 199.656C298.815 203.88 311.842 209.585 322.267 218.501C347.567 241.469 355.37 280.85 357.64 313.522C358.048 319.395 357.438 325.41 357.82 331.407C356.353 329.43 351.57 320.127 350.015 317.287C337.64 294.685 324.885 274.202 299.253 265.237C282.93 259.595 261.673 259.13 246.069 266.908C225.495 277.16 213.693 299.355 209.52 321.147C209.051 323.597 208.725 327.03 207.876 329.295C207.722 329.132 207.568 328.97 207.415 328.807C204.338 304.052 192.297 278.135 168.945 266.647C153.231 258.915 131.99 259.883 115.712 265.48C93.9575 272.96 79.759 291.282 69.2673 310.87C65.4988 317.905 61.4675 324.527 58.021 331.785C57.6325 327.825 57.7918 323.035 57.9335 319.03C58.6638 298.412 61.7378 275.225 69.2315 255.96C78.2088 232.883 88.1363 218.581 110.283 207.405C118.234 203.462 126.557 200.313 135.128 198.007C140.151 196.648 145.264 195.768 150.299 194.527C156.314 193.046 162.181 191.014 167.823 188.456C174.54 185.423 180.66 181.211 185.893 176.021C199.045 162.747 199.109 150.42 199.05 133.217C199.024 125.694 199.103 118.17 199.287 110.649C199.424 106.613 199.811 102.581 200.074 98.552C200.861 85.0895 202.276 71.6712 204.316 58.341L206.113 46.5802C206.406 44.6257 206.823 40.6117 207.535 38.9175Z"/>
+        </svg>Aviari</a><span class="by">A memoir, of sorts</span></div>
+    <div class="desk">
+      <img class="cover" src="img/cover.jpg" alt="The cover of How I Became a Pilot While Working a 9 to 5, by Zahra Alubudi" width="1405" height="1988"/>
+      <div class="sticky">about 50 pages, written every evening for 6 months</div>
+      <div class="stamp navy" style="--r:-14deg">PDF · coming soon</div>
+    </div>
+    <p class="lead">10-hour workdays, 3 changes of flight school, 9 or 10 instructors and a licence that cost nearly double my budget. Everything I learned, so yours costs less. <b>A book for highly ambitious people who have a delusional mindset.</b> <span class="pen" style="color:var(--rust);font-size:21px">(not just for pilots)</span></p>
+    <div class="perk"><span class="tag">FIRST 100</span>get it 48 hours early, plus a live Q&amp;A with me.</div>
+    <form class="form" data-wl><input type="text" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0" aria-hidden="true"/>
+      <div class="sigline" style="margin-top:14px"><input type="email" name="email" placeholder="you@example.com" required aria-label="Email address"/></div>
+      <button type="submit" class="btn">Join the waitlist <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M4 10h12M11 5l5 5-5 5"/></svg></button>
+      <span class="ok"></span>
+    </form>
+  </div>
+</section>
+
+<!-- 2. THE MISTAKES: STAMPED -->
+<section style="margin-top:40px">
+  <div class="wrap">
+    <div class="sheet tilt-l rv">
+      <span class="holes"></span>
+      <div class="head"><span>Entry 001</span><b>The mistakes</b></div>
+      <h2>I made every mistake there is. <i>Here's what they cost.</i></h2>
+      <p class="pen write" style="font-size:21px;line-height:1.25;margin:0 0 16px">This isn't a guide from someone who passed in minimum hours. It's the opposite, and that's exactly why it's useful.</p>
+      <div class="stamps">
+        <div class="st"><div class="stamp" style="--r:-7deg"><big>116</big>hours</div><p>to my PPL. The UK minimum is 45, the average about 80.</p><span class="pen">oops</span></div>
+        <div class="st"><div class="stamp" style="--r:6deg"><big>£25k+</big>over budget</div><p>I budgeted £15,000. It ended up closer to £25,000 to £30,000.</p><span class="pen">ouch</span></div>
+        <div class="st"><div class="stamp navy" style="--r:5deg"><big>3</big>schools</div><p>times I changed flight school.</p><span class="pen">don't do this</span></div>
+        <div class="st"><div class="stamp navy" style="--r:-6deg"><big>9-10</big>instructors</div><p>different instructors along the way.</p><span class="pen">oops, again</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. THE LETTER -->
+<section>
+  <div class="wrap">
+    <div class="sheet tilt-r letter rv">
+      <span class="holes"></span>
+      <div class="head"><span>Entry 002</span><b>Why I wrote this</b></div>
+      <p class="big write">I wish I could sit down with every one of you and tell you my story. <span>So I wrote it down instead.</span></p>
+      <figure class="polaroid"><span class="tape"></span><img src="img/zahra-wave.jpg" alt="Zahra waving next to a training aircraft" loading="lazy"/><figcaption>hi, I'm Zahra!</figcaption></figure>
+      <p>For the last year, I've been sharing my journey to becoming a private pilot online, and over 14,000 of you have followed along.</p>
+      <p>Every week I get hundreds of DMs. <em>"I'm really interested in this, but could I ever actually do it?" "How do I afford it?" "Where did you even start?"</em></p>
+      <p>I wish I could answer every one of you properly. But there are only 24 hours in a day, there's one of me, and there are over 14,000 of you.</p>
+      <p>So every evening for the last six months, I've been writing it all down: everything I learned, the mistakes I made, and the things I wish I'd done differently.</p>
+      <p>One of the best things I did was spend time with people who had done it before. But I only ever got an hour or two with each of them, which is never enough to hear someone's whole story. So I still made plenty of mistakes.</p>
+      <p>This book is my whole story. Whether you're curious about aviation, thinking about flying as a hobby one day, or a student pilot with questions, I hope it helps you.</p>
+      <div class="sign write">Zahra</div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. PEEK -->
+<section id="peek">
+  <div class="wrap">
+    <div class="sheet tilt-l rv" style="padding-bottom:26px">
+      <span class="holes"></span>
+      <div class="head"><span>Entry 003</span><b>Sneak peek</b></div>
+      <h2>Read the first <i>two pages.</i></h2>
+      <div class="vault" id="vault">
+        <div class="pages">
+          <button class="page" data-full="img/page-1.jpg" aria-label="Open page 1"><img src="img/page-1.jpg" alt="Page 1: Introduction" loading="lazy" width="1240" height="1754"/></button>
+          <button class="page" data-full="img/page-2.jpg" aria-label="Open page 2"><img src="img/page-2.jpg" alt="Page 2: Why I decided I wanted to become a pilot" loading="lazy" width="1240" height="1754"/></button>
+        </div>
+        <div class="note">
+          <h3>Sign the logbook to read these</h3>
+          <p>Join the waitlist and the first two pages unlock straight away. The first 100 also get early access and a live Q&amp;A with me.</p>
+          <form class="form" data-wl><input type="text" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0" aria-hidden="true"/>
+            <div class="sigline" style="margin-top:14px"><input type="email" name="email" placeholder="you@example.com" required aria-label="Email address"/></div>
+            <label class="consent"><input type="checkbox" name="newsletter" value="1" required/><span>I agree to join the Aviari newsletter and get emails about the guide and Aviari. Unsubscribe anytime. <a href="https://aviari.co/privacy" target="_blank" rel="noopener">Privacy policy</a></span></label>
+            <button type="submit" class="btn">Sign &amp; read <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M4 10h12M11 5l5 5-5 5"/></svg></button>
+            <span class="ok"></span>
+          </form>
+        </div>
+        <div class="stamp approved" id="approved">Approved ✓</div>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="lightbox" id="lb"><img alt=""/></div>
+
+<!-- 5. WHO IT'S FOR -->
+<section>
+  <div class="wrap">
+    <div class="sheet tilt-r rv">
+      <span class="holes"></span>
+      <div class="head"><span>Entry 004</span><b>Who it's for</b></div>
+      <h2>Written for anyone who has ever <i>looked up at a plane.</i></h2>
+      <div class="cards">
+        <div class="icard"><span class="role">PASSENGER</span><h3>Just curious</h3><p>You love aviation and want to know what it's really like to go through a pilot licence. This is the inside story, start to finish.</p></div>
+        <div class="icard"><span class="role">ONE DAY</span><h3>Maybe one day...</h3><p>You think you might want to fly one day. You'll know what it takes, what it costs, and where to start.</p></div>
+        <div class="icard"><span class="role">STUDENT</span><h3>Student pilots</h3><p>You're in the middle of it right now. Get the honest version of every stage, and the mistakes you can skip.</p></div>
+        <div class="icard"><span class="role">CAPTAIN</span><h3>Already flying</h3><p>You did your PPL years ago, maybe you fly commercially now. Look back and relive it: the first solo, the nerves, the skills test.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6. CONTENTS -->
+<section>
+  <div class="wrap">
+    <div class="sheet tilt-l rv">
+      <span class="holes"></span>
+      <div class="head"><span>Entry 005</span><b>Contents</b></div>
+      <h2>Four parts, <i>twelve chapters.</i></h2>
+      <table class="tbl" id="toc">
+        <thead><tr><th>No.</th><th>Chapter</th></tr></thead>
+        <tbody>
+          <tr class="part"><td>✦</td><td>Introduction</td></tr>
+          <tr><td></td><td>Why I wrote this</td></tr><tr><td></td><td>Why I decided I wanted to become a pilot</td></tr><tr><td></td><td>The turning point</td></tr>
+          <tr class="part"><td>01</td><td>Before You Start</td></tr>
+          <tr><td>1</td><td>Do You Actually Want This?</td></tr><tr><td>2</td><td>Your First Two Steps</td></tr><tr><td>3</td><td>Choosing Your Flight School</td></tr><tr><td>4</td><td>Paying for It</td></tr>
+          <tr class="part"><td>02</td><td>The Exams</td></tr>
+          <tr><td>5</td><td>The Theory Exams</td></tr><tr><td>6</td><td>The Radio Exam</td></tr><tr><td>7</td><td>Studying With a Full-Time Job</td></tr><tr><td>8</td><td>Your 12-Week Study Plan</td></tr>
+          <tr class="part"><td>03</td><td>Learning to Fly</td></tr>
+          <tr><td>9</td><td>Getting the Most Out of Every Flight</td></tr><tr><td>10</td><td>Flying Around a 9-5</td></tr><tr><td>11</td><td>From First Lesson to Skills Test<span class="pen">first solo, first solo nav, qualifying cross-country and landaways, mock tests and the skills test</span></td></tr>
+          <tr class="part"><td>04</td><td>The Finish Line</td></tr>
+          <tr><td>12</td><td>Waiting for Your Licence</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- 7. MY LOGBOOK: THE MILESTONES -->
+<section>
+  <div class="wrap">
+    <div class="sheet tilt-r rv">
+      <span class="holes"></span>
+      <div class="head"><span>Entry 006</span><b>Chapter 11</b></div>
+      <h2>Every milestone,<br/><i>exactly how it went.</i></h2>
+      <div class="entries">
+        <div class="entry" data-h="8"><span class="n">01</span><div><h3>Handling the plane</h3></div></div>
+        <div class="entry" data-h="14"><span class="n">02</span><div><h3>Slow flight and stalls</h3></div></div>
+        <div class="entry" data-h="24"><span class="n">03</span><div><h3>Circuits</h3></div></div>
+        <div class="entry big" data-h="31" data-badge="Solo"><span class="n">04</span><div><h3>My first solo</h3><div class="w">"It was the first time in the whole process that I actually felt like a pilot."</div><div class="m">Headcorn · Cessna 152 G-FLIP · August</div></div><span class="stamp" style="--r:9deg">First solo</span></div>
+        <div class="entry" data-h="40"><span class="n">05</span><div><h3>Emergencies and unusual attitudes</h3></div></div>
+        <div class="entry" data-h="52"><span class="n">06</span><div><h3>Navigation</h3></div></div>
+        <div class="entry big" data-h="64"><span class="n">07</span><div><h3>The flight that nearly made me quit</h3><div class="w">"After my first solo navigation, I was about to quit flying."</div><div class="m">The part most pilots don't talk about.</div></div><span class="stamp navy" style="--r:-8deg">Solo nav</span></div>
+        <div class="entry big" data-h="80"><span class="n">08</span><div><h3>Qualifying cross-country and first landaways</h3><div class="w">"I was not scared. I was ready."</div><div class="m">Lydd · Shoreham · Lee-on-Solent · Lydd</div></div><span class="stamp" style="--r:7deg">150 nm</span></div>
+        <div class="entry big" data-h="104"><span class="n">09</span><div><h3>My mock tests</h3><div class="w">"My PLOG had no headings on it at all. I only noticed at the hold point."</div><div class="m">Straight from my notes.</div></div><span class="stamp navy" style="--r:-6deg">Mock x2</span></div>
+        <div class="entry big" data-h="116" data-badge="Pilot"><span class="n">10</span><div><h3>My skills test</h3><div class="w">"Probably the longest flight you've had in one go during your entire PPL."</div><div class="m">What the examiner actually tests, section by section.</div></div><span class="stamp" style="--r:10deg">Passed</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 8. QUESTIONS -->
+<section>
+  <div class="wrap">
+    <div class="sheet tilt-l rv">
+      <span class="holes"></span>
+      <div class="head"><span>Entry 007</span><b>Questions</b></div>
+      <h2>Good to know.</h2>
+      <details><summary>What do the first 100 get?</summary><div class="a">The first 100 people on the waitlist get the guide <b>48 hours before everyone else</b>, plus a place on a <b>live Q&amp;A call with me</b>, where you can ask me anything about my journey.</div></details>
+      <details><summary>When does it come out?</summary><div class="a">Very soon. Everyone on the waitlist hears by email first, before anyone else.</div></details>
+      <details><summary>How much is it?</summary><div class="a">You'll see the price on launch day. Joining the waitlist is free and you don't have to buy.</div></details>
+      <details><summary>What format is it?</summary><div class="a">A PDF of about 50 pages. It opens on any phone, tablet or laptop.</div></details>
+      <details><summary>I didn't train in the UK. Is it still for me?</summary><div class="a">Yes. I did my licence in the UK, but this guide isn't about UK rules. It's about the mindset and the practical things you can follow wherever you are in the world.</div></details>
+      <details><summary>Is this the same as the Aviari course?</summary><div class="a">No. The Aviari course teaches the theory for your nine exams. This guide is my story and the whole journey, flying and theory, around a full-time job.</div></details>
+    </div>
+  </div>
+</section>
+
+<!-- 9. YOUR LOGBOOK STARTS HERE -->
+<section id="join" class="final">
+  <div class="wrap">
+    <div class="sheet tilt-r rv">
+      <span class="holes"></span>
+      <div class="head"><span>Entry 008</span><b>Your turn</b></div>
+      <h2>Mine says 116 hours. <i>Yours starts here.</i></h2>
+      <div class="compare">
+        <div class="tot"><small>Zahra's total</small><b>116.0</b></div>
+        <div class="tot yours"><small>Your total</small><b>000.0</b></div>
+      </div>
+      <div class="perk"><span class="tag">FIRST 100</span>48 hours early + a live Q&amp;A</div>
+      <form class="form" data-wl><input type="text" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0" aria-hidden="true"/>
+      <div class="sigline" style="margin-top:14px"><input type="email" name="email" placeholder="you@example.com" required aria-label="Email address"/></div>
+      <button type="submit" class="btn">Join the waitlist <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M4 10h12M11 5l5 5-5 5"/></svg></button>
+      <span class="ok"></span>
+    </form>
+    </div>
+    <footer>
+      <div class="k">Disclaimer</div>
+      <p style="margin:0 0 12px">This website is operated by Truffle Consultancy Ltd, trading as Aviari, a company registered in England and Wales (no. 14556226), registered office: Acumen, 37th Floor, 1 Canada Square, London E14 5DY. The guide is educational and informational only and describes one person's experience. Aviari is not a flight school, not an approved training organisation, and not affiliated with or endorsed by the UK CAA or EASA. We make no guarantee that you will pass your exams or complete your licence in any given time or budget. Nothing here substitutes for professional flight instruction.</p>
+      <div>© 2026 Truffle Consultancy Ltd, trading as Aviari · Company no. 14556226</div>
+    </footer>
+  </div>
+</section>
+<div class="stamp licence" id="licence">Licence issued ✈</div>
+
+<script>
+(() => {
+  const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // ---------- reveals ----------
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    const el = e.target; el.classList.add('in'); io.unobserve(el);
+    el.querySelectorAll('.stamp:not(.approved)').forEach((s, i) => setTimeout(() => s.classList.add('in'), 250 + i * 260));
+    el.querySelectorAll('.write').forEach(w => setTimeout(() => w.classList.add('in'), 200));
+    el.querySelectorAll('.icard').forEach((c, i) => setTimeout(() => c.classList.add('in'), 150 + i * 160));
+  }), { threshold: 0, rootMargin: '0px 0px -80px 0px' });
+  $$('.rv').forEach(el => io.observe(el));
+  const io2 = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    const el = e.target; el.classList.add('in'); io2.unobserve(el);
+    el.querySelectorAll('.stamp').forEach(s => setTimeout(() => s.classList.add('in'), 450));
+  }), { threshold: 0, rootMargin: '0px 0px -25% 0px' });
+  $$('.entry, .polaroid, .tbl, .write, .desk .stamp').forEach(el => io2.observe(el));
+
+  // ---------- totals carried forward ----------
+  // Hours follow the milestones: each logbook entry carries a running total (data-h),
+  // and between entries the total grows with the scroll. Money follows the hours.
+  const hrs = $('#hrs'), gbp = $('#gbp'), badge = $('#badge'), bar = $('.totals .bar i');
+  const entries = $$('.entry');
+  const licence = $('#licence'); let issued = false;
+  function frame() {
+    const vh = innerHeight, y = scrollY, H = document.documentElement.scrollHeight - vh;
+    bar.style.width = (Math.min(1, y / Math.max(1, H)) * 100).toFixed(1) + '%';
+    // before the logbook entries: hours creep up to the first entry's value
+    const first = entries[0].getBoundingClientRect().top + y;
+    let h;
+    if (y + vh * .7 < first) h = 8 * Math.max(0, (y) / Math.max(1, first - vh * .7));
+    else {
+      h = 8; let lab = 'Student';
+      for (let i = 0; i < entries.length; i++) {
+        const top = entries[i].getBoundingClientRect().top;
+        const v = +entries[i].dataset.h, prev = i ? +entries[i - 1].dataset.h : 0;
+        if (top < vh * .7) { h = v; if (entries[i].dataset.badge) lab = entries[i].dataset.badge; }
+        else { const k = Math.max(0, Math.min(1, 1 - (top - vh * .7) / (vh * .5))); h = Math.max(h, prev + (v - prev) * k); break; }
+      }
+      badge.textContent = lab; badge.classList.toggle('on', lab !== 'Student');
+    }
+    hrs.textContent = h.toFixed(1).padStart(5, '0');
+    const money = h >= 116 ? '£25,000+' : '£' + (Math.round(h / 116 * 25000 / 50) * 50).toLocaleString('en-GB');
+    gbp.textContent = money;
+    // licence issued when the last entry is logged
+    const last = entries[entries.length - 1].getBoundingClientRect().top;
+    if (!issued && last < vh * .55 && !reduce) {
+      issued = true; licence.classList.add('in');
+      setTimeout(() => { licence.style.transition = 'opacity 1s'; licence.style.opacity = 0; }, 1600);
+    }
+  }
+  let tick = false;
+  addEventListener('scroll', () => { if (!tick) { tick = true; requestAnimationFrame(() => { frame(); tick = false; }); } }, { passive: true });
+  addEventListener('resize', frame); frame();
+
+  // ---------- unlock ----------
+  const vault = $('#vault'), approved = $('#approved'), KEY = 'aviari-guide-unlocked';
+  function unlock(animate) {
+    if (vault.classList.contains('open')) return;
+    try { localStorage.setItem(KEY, '1'); } catch (e) {}
+    vault.classList.add('open');
+    if (animate) {
+      setTimeout(() => approved.classList.add('in'), 350);
+      setTimeout(() => { approved.style.transition = 'opacity .8s'; approved.style.opacity = 0; vault.classList.add('gone'); }, 1700);
+    } else vault.classList.add('gone');
+  }
+  try { if (localStorage.getItem(KEY)) unlock(false); } catch (e) {}
+  const lb = $('#lb');
+  $$('.page').forEach(b => b.addEventListener('click', () => { lb.querySelector('img').src = b.dataset.full; lb.classList.add('on'); }));
+  lb.addEventListener('click', () => lb.classList.remove('on'));
+
+  // ---------- forms (preview: nothing is saved) ----------
+  const PRACTICE = true;
+  $$('[data-wl]').forEach(form => form.addEventListener('submit', async e => {
+    e.preventDefault();
+    const btn = form.querySelector('button'), ok = form.querySelector('.ok');
+    btn.disabled = true; btn.style.opacity = .6;
+    await new Promise(r => setTimeout(r, 600));
+    form.querySelectorAll('.sigline, button, .consent').forEach(el => el.style.display = 'none');
+    ok.style.display = 'block';
+    ok.textContent = vault.contains(form) ? "Signed. Enjoy the read!" : "You're on the list! Your first two pages are unlocked.";
+    unlock(vault.contains(form));
+  }));
+})();
+</script>
+</body>
+</html>

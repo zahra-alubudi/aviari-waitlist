@@ -1,0 +1,708 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8"/>
+<meta name="robots" content="noindex, nofollow"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="theme-color" content="#F6D9C2"/>
+<title>How I Became a Pilot While Working a 9 to 5 · Zahra Alubudi</title>
+<meta name="description" content="A memoir, of sorts. How I got my private pilot licence while working full time, the mistakes that cost me, and everything I'd do differently."/>
+<meta property="og:title" content="How I Became a Pilot While Working a 9 to 5"/>
+<meta property="og:description" content="A memoir, of sorts. For highly ambitious people who have a delusional mindset (not just for pilots)."/>
+<meta property="og:image" content="https://waitlist.aviari.co/guide-v-flight/img/og.jpg"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Caveat:wght@500;600;700&family=Lato:wght@400;700;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --paper: #F4F0E8; --paper-2: #EDE6D9; --ink: #1B1B1B; --navy: #13284A; --navy-2: #0D1D37;
+    --rust: #C8471E; --peach: #F7B79A; --muted: #6B6459; --line: rgba(27,27,27,.12);
+    --serif: 'DM Serif Display', Georgia, serif; --sans: 'Lato', system-ui, sans-serif;
+    --hand: 'Caveat', cursive; --mono: 'JetBrains Mono', ui-monospace, monospace;
+    --sky-top: #F3C9A9; --sky-bot: #F8E6D6; --stars: 0; --cloud-o: .9;
+  }
+  * { box-sizing: border-box; }
+  html, body { overflow-x: clip; max-width: 100%; }
+  body { margin: 0; font-family: var(--sans); color: var(--ink); font-size: 16.5px; line-height: 1.6; -webkit-font-smoothing: antialiased; background: var(--sky-bot); }
+  img { max-width: 100%; height: auto; display: block; }
+  h1, h2, h3 { font-family: var(--serif); font-weight: 400; margin: 0; letter-spacing: -.01em; }
+  .wrap { width: min(600px, 100%); margin: 0 auto; padding: 0 18px; position: relative; z-index: 2; }
+
+  /* ---------- the sky: fixed, repainted by scroll ---------- */
+  #sky { position: fixed; inset: 0; z-index: -3; background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-bot) 100%); }
+  #stars { position: fixed; inset: 0; z-index: -2; opacity: var(--stars); pointer-events: none;
+    background-image: radial-gradient(1.4px 1.4px at 12% 18%, #fff 50%, transparent 51%), radial-gradient(1px 1px at 72% 8%, #fff 50%, transparent 51%),
+      radial-gradient(1.2px 1.2px at 40% 30%, #fff 50%, transparent 51%), radial-gradient(1px 1px at 88% 40%, #fff 50%, transparent 51%),
+      radial-gradient(1.6px 1.6px at 25% 55%, #fff 50%, transparent 51%), radial-gradient(1px 1px at 60% 62%, #fff 50%, transparent 51%),
+      radial-gradient(1.2px 1.2px at 8% 80%, #fff 50%, transparent 51%), radial-gradient(1px 1px at 80% 78%, #fff 50%, transparent 51%),
+      radial-gradient(1.3px 1.3px at 52% 12%, #fff 50%, transparent 51%), radial-gradient(1px 1px at 33% 88%, #fff 50%, transparent 51%); }
+  #clouds { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; opacity: var(--cloud-o); }
+  .cloud { position: absolute; left: 0; top: 0; width: 220px; height: 70px; will-change: transform; }
+  .cloud::before, .cloud::after, .cloud span { content: ''; position: absolute; background: #fff; border-radius: 50%; }
+  .cloud::before { width: 46%; height: 100%; left: 18%; bottom: 0; }
+  .cloud::after { width: 38%; height: 80%; left: 48%; bottom: 0; }
+  .cloud span { width: 100%; height: 50%; left: 0; bottom: 0; border-radius: 40px; }
+  .cloud { filter: blur(.4px); }
+
+  /* ---------- HUD ---------- */
+  .hud { position: fixed; top: max(10px, env(safe-area-inset-top)); left: 50%; transform: translateX(-50%); z-index: 50; width: min(560px, calc(100% - 20px));
+    display: flex; align-items: center; gap: 10px; padding: 8px 12px 8px 10px; border-radius: 14px;
+    background: rgba(13,29,55,.78); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); color: #fff; box-shadow: 0 10px 30px -12px rgba(0,0,0,.45); }
+  .hud .brand { display: flex; align-items: center; gap: 6px; text-decoration: none; color: #fff; font-weight: 900; font-size: 14px; }
+  .hud .brand svg { width: 20px; height: 20px; }
+  .hud .read { margin-left: auto; display: flex; gap: 12px; font-family: var(--mono); font-size: 10.5px; letter-spacing: .06em; }
+  .hud .read b { display: block; font-size: 13px; color: var(--peach); font-weight: 700; letter-spacing: 0; }
+  .hud .read span { color: rgba(255,255,255,.55); }
+  .hud .phase { min-width: 78px; text-align: right; }
+  .hud .track { position: absolute; left: 12px; right: 12px; bottom: 3px; height: 2px; background: rgba(255,255,255,.12); border-radius: 2px; }
+  .hud .track i { position: absolute; left: 0; top: 0; bottom: 0; width: var(--p, 0%); background: var(--peach); border-radius: 2px; }
+
+  /* ---------- shared bits ---------- */
+  .kicker { font-family: var(--mono); font-weight: 700; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--rust); }
+  .card { background: var(--paper); border-radius: 24px; padding: 30px 22px; box-shadow: 0 30px 60px -30px rgba(13,29,55,.45); position: relative; }
+  .card h2 { font-size: 34px; line-height: 1.04; color: var(--navy); margin: 10px 0 16px; }
+  .card h2 i { color: var(--rust); }
+  .atc { display: inline-flex; align-items: center; gap: 8px; font-family: var(--mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--navy);
+    background: rgba(255,255,255,.7); border: 1px solid rgba(19,40,74,.12); padding: 6px 10px; border-radius: 999px; }
+  .atc::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: #3DBE6B; box-shadow: 0 0 0 3px rgba(61,190,107,.2); animation: blink 1.6s infinite; }
+  @keyframes blink { 50% { opacity: .35; } }
+  section { position: relative; }
+  .gap { height: 34vh; }
+  .rv { opacity: 0; transform: translateY(24px); transition: opacity .8s ease, transform .8s cubic-bezier(.2,.7,.3,1); }
+  .rv.in { opacity: 1; transform: none; }
+
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; width: 100%; height: 54px; border: 0; border-radius: 999px; cursor: pointer;
+    background: var(--rust); color: #fff; font-family: var(--sans); font-weight: 900; font-size: 16px; box-shadow: 0 12px 26px -12px rgba(200,71,30,.8); text-decoration: none; }
+  .btn svg { width: 16px; height: 16px; }
+  .form { display: flex; flex-direction: column; gap: 10px; }
+  .form input[type=email] { height: 54px; border-radius: 999px; border: 1.5px solid rgba(19,40,74,.18); background: #fff; padding: 0 22px; font: inherit; font-size: 16px; outline: none; }
+  .form input[type=email]:focus { border-color: var(--rust); }
+  .form .ok { display: none; font-weight: 700; color: var(--navy); }
+  .perk { display: flex; gap: 10px; align-items: center; font-size: 14px; color: var(--muted); margin: 0 0 12px; }
+  .perk .tag { background: var(--navy); color: #fff; font-family: var(--mono); font-weight: 700; font-size: 10.5px; letter-spacing: .08em; padding: 5px 9px; border-radius: 6px; white-space: nowrap; }
+  .consent { display: flex; gap: 9px; align-items: flex-start; font-size: 12.5px; line-height: 1.45; color: var(--muted); cursor: pointer; text-align: left; }
+  .consent input { margin: 2px 0 0; width: 18px; height: 18px; flex: none; accent-color: var(--rust); }
+  .consent a { color: var(--navy); }
+
+  /* ---------- 1. gate: the hero ---------- */
+  .hero { padding: calc(86px + env(safe-area-inset-top)) 0 30px; text-align: center; }
+  .hero .atc { margin-bottom: 18px; }
+  .hero .cover { width: min(260px, 68%); margin: 0 auto; border-radius: 4px 9px 9px 4px; transform: rotate(-3deg);
+    box-shadow: 0 30px 50px -20px rgba(13,29,55,.55); animation: bob 6s ease-in-out infinite; }
+  @keyframes bob { 50% { transform: rotate(-2deg) translateY(-6px); } }
+  .hero .sub { font-size: 17px; color: #3d3a35; margin: 26px 0 18px; text-align: left; }
+  .hero .sub b { color: var(--ink); }
+  .hero .hand { font-family: var(--hand); color: var(--rust); font-size: 21px; }
+  .hero .card { text-align: left; margin-top: 24px; padding: 22px 18px; }
+  .scrollcue { margin: 26px auto 0; font-family: var(--mono); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--navy); opacity: .7; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+  .scrollcue i { width: 2px; height: 28px; background: linear-gradient(var(--navy), transparent); animation: cue 1.6s infinite; }
+  @keyframes cue { 0% { transform: scaleY(0); transform-origin: top; } 50% { transform: scaleY(1); transform-origin: top; } 51% { transform-origin: bottom; } 100% { transform: scaleY(0); transform-origin: bottom; } }
+
+  /* ---------- 2. take-off: sticky scene ---------- */
+  .takeoff { height: 260vh; }
+  .stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
+  .rw { position: absolute; inset: 0; width: 100%; height: 100%; opacity: var(--rw-o, 1); transform: translateY(var(--rw-y, 0%)); }
+  .runway { display: none; position: absolute; left: 50%; bottom: -12%; width: 150vw; max-width: 1300px; height: 120%; transform: translateX(-50%) perspective(380px) rotateX(62deg); transform-origin: 50% 100%;
+    background: #3b3f46; border-left: 6px solid #e9e4da; border-right: 6px solid #e9e4da; opacity: var(--rw-o, 1); }
+  .runway::before { content: ''; position: absolute; left: 50%; top: 0; bottom: 0; width: 10px; transform: translateX(-50%);
+    background: repeating-linear-gradient(to bottom, #f1ece2 0 60px, transparent 60px 130px); background-position: 0 var(--dash, 0px); }
+  .runway::after { content: '27'; position: absolute; left: 50%; bottom: 4%; transform: translateX(-50%); font-family: var(--mono); font-weight: 700; font-size: 140px; color: rgba(241,236,226,.9); letter-spacing: .1em; }
+  .grass { position: absolute; left: 0; right: 0; bottom: 0; height: 50%; background: linear-gradient(180deg, #9db58a, #6f8f5c); opacity: var(--rw-o, 1); }
+  .plane { position: absolute; left: 50%; bottom: 16%; width: 120px; height: 120px; transform: translate(-50%, 0) scale(var(--ps, 1)); transform-origin: 50% 60%; z-index: 3; color: #fff;
+    filter: drop-shadow(0 2px 1px rgba(0,0,0,.25)); }
+  .plane svg { width: 100%; height: 100%; }
+  .shadow { position: absolute; left: 50%; bottom: 16%; width: 120px; height: 120px; transform: translate(calc(-50% + var(--sx, 0px)), var(--sy, 0px)) scale(var(--ss, 1)); color: rgba(0,0,0,.35); filter: blur(var(--sb, 1px)); opacity: var(--so, 1); z-index: 2; }
+  .shadow svg { width: 100%; height: 100%; }
+  .calls { position: absolute; left: 0; right: 0; top: 22%; text-align: center; z-index: 4; }
+  .call { position: absolute; left: 0; right: 0; font-family: var(--serif); font-size: clamp(40px, 12vw, 76px); color: var(--navy); opacity: 0; transform: translateY(12px); transition: opacity .35s, transform .35s; text-shadow: 0 2px 30px rgba(255,255,255,.6); }
+  .call small { display: block; font-family: var(--mono); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--rust); margin-bottom: 6px; text-shadow: none; }
+  .call.on { opacity: 1; transform: none; }
+  .speed { position: absolute; left: 50%; bottom: 5%; transform: translateX(-50%); z-index: 4; font-family: var(--mono); font-size: 12px; color: #fff; background: rgba(13,29,55,.7); padding: 6px 12px; border-radius: 999px; opacity: var(--rw-o, 1); }
+
+  /* ---------- 3. instruments ---------- */
+  .panel { background: linear-gradient(180deg, #1a2f52, #0d1d37); color: #fff; border-radius: 24px; padding: 28px 18px 22px; box-shadow: 0 30px 60px -24px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,255,255,.08); }
+  .panel h2 { color: #fff; font-size: 32px; line-height: 1.05; margin: 10px 0 10px; }
+  .panel h2 i { color: var(--peach); }
+  .panel > p { color: rgba(255,255,255,.7); margin: 0 0 20px; font-size: 15px; }
+  .panel .kicker { color: var(--peach); }
+  .gauges { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .gauge { background: radial-gradient(circle at 50% 35%, #22385e, #0a1729 70%); border-radius: 18px; padding: 12px 10px 14px; text-align: center; border: 1px solid rgba(255,255,255,.08); }
+  .gauge svg { width: 100%; max-width: 150px; margin: 0 auto; display: block; }
+  .gauge .tick { stroke: rgba(255,255,255,.55); stroke-width: 1.5; }
+  .gauge .tick.major { stroke: #fff; stroke-width: 2.2; }
+  .gauge .needle { transform-origin: 60px 60px; transition: transform 2.2s cubic-bezier(.25,1.4,.4,1); }
+  .gauge .val { font-family: var(--serif); font-size: 30px; line-height: 1; margin-top: -6px; }
+  .gauge .val s { font-size: .5em; color: rgba(255,255,255,.4); margin-right: 4px; }
+  .gauge .lbl { font-size: 12px; color: rgba(255,255,255,.7); line-height: 1.35; margin-top: 6px; }
+  .gauge .note { font-family: var(--hand); color: var(--peach); font-size: 19px; line-height: 1; margin-top: 4px; }
+  .gauge text { font-family: var(--mono); font-size: 7px; fill: rgba(255,255,255,.6); }
+  .digits { font-family: var(--mono); font-size: 40px; font-weight: 700; color: #fff; background: #050d19; border-radius: 10px; padding: 18px 0 14px; margin: 4px 6px 0; letter-spacing: .04em; box-shadow: inset 0 2px 8px rgba(0,0,0,.6); }
+
+  /* ---------- 4. captain's announcement ---------- */
+  .pa { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+  .pa .chime { width: 38px; height: 38px; border-radius: 50%; background: var(--navy); color: #fff; display: flex; align-items: center; justify-content: center; flex: none; }
+  .pa .chime svg { width: 18px; height: 18px; }
+  .pa span { font-family: var(--mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+  .story .big { font-family: var(--serif); font-size: 27px; line-height: 1.18; color: var(--navy); margin: 0 0 18px; }
+  .story .big i { color: var(--rust); }
+  .story p { margin: 0 0 14px; color: #3d3a35; }
+  .story p em { color: var(--navy); }
+  .story .line { opacity: .12; transition: opacity .6s ease; }
+  .story .line.lit { opacity: 1; }
+  .story .sig { font-family: var(--hand); font-size: 32px; color: var(--rust); }
+  .story .photo { width: 62%; margin: 6px 0 18px auto; transform: rotate(3deg); background: #fff; padding: 8px 8px 30px; box-shadow: 0 20px 34px -20px rgba(0,0,0,.4); position: relative; }
+  .story .photo figcaption { position: absolute; bottom: 4px; left: 0; right: 0; text-align: center; font-family: var(--hand); font-size: 19px; color: var(--navy); }
+
+  /* ---------- 5. boarding pass + pages ---------- */
+  .pass { background: #fff; border-radius: 20px; overflow: hidden; box-shadow: 0 30px 60px -28px rgba(13,29,55,.55); position: relative; transition: transform .7s cubic-bezier(.5,-0.3,.6,1), opacity .5s .2s; }
+  .pass .top { background: var(--navy); color: #fff; padding: 14px 18px; display: flex; justify-content: space-between; align-items: center; font-family: var(--mono); font-size: 11px; letter-spacing: .1em; }
+  .pass .top b { color: var(--peach); }
+  .pass .route { display: flex; align-items: center; justify-content: space-between; padding: 18px 18px 6px; }
+  .pass .route div { font-family: var(--serif); font-size: 26px; color: var(--navy); line-height: 1; }
+  .pass .route small { display: block; font-family: var(--mono); font-size: 9.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
+  .pass .route .r { text-align: right; }
+  .pass .route svg { width: 34px; color: var(--rust); flex: none; transform: rotate(90deg); }
+  .pass .meta { display: grid; grid-template-columns: repeat(3, 1fr); padding: 10px 18px 16px; font-family: var(--mono); font-size: 9.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+  .pass .meta b { display: block; font-size: 15px; color: var(--ink); letter-spacing: 0; }
+  .pass .perf { height: 0; border-top: 2px dashed rgba(19,40,74,.2); margin: 0 14px; position: relative; }
+  .pass .perf::before, .pass .perf::after { content: ''; position: absolute; top: -12px; width: 22px; height: 22px; border-radius: 50%; background: var(--sky-bot); }
+  .pass .perf::before { left: -26px; } .pass .perf::after { right: -26px; }
+  .pass .stub { padding: 16px 18px 18px; }
+  .pass .stub p { margin: 0 0 12px; font-size: 14.5px; color: var(--muted); }
+  .pass .barcode { height: 34px; margin-top: 14px; background: repeating-linear-gradient(90deg, var(--ink) 0 2px, transparent 2px 4px, var(--ink) 4px 5px, transparent 5px 8px, var(--ink) 8px 11px, transparent 11px 12px); opacity: .8; border-radius: 2px; }
+  .vault.open .pass { transform: translateY(-30px) rotate(-6deg) scale(.9); opacity: 0; pointer-events: none; }
+  .vault.gone .pass { display: none; }
+  .pages { display: flex; gap: 10px; margin-top: 16px; }
+  .page { flex: 1; border: 0; padding: 0; background: none; cursor: zoom-in; transition: transform .8s cubic-bezier(.2,.7,.3,1); }
+  .page img { border-radius: 3px; box-shadow: 0 20px 34px -20px rgba(0,0,0,.45); transition: filter 1s ease; }
+  .page:nth-child(1) { transform: rotate(-2deg); } .page:nth-child(2) { transform: rotate(2deg) translateY(6px); }
+  .vault:not(.open) .page { pointer-events: none; }
+  .vault:not(.open) .page img { filter: blur(5px) saturate(.6); }
+  .vault.open .page:nth-child(1) { animation: pop 1s ease; }
+  @keyframes pop { 40% { transform: rotate(-4deg) translateY(-16px) scale(1.04); } }
+  .lightbox { position: fixed; inset: 0; background: rgba(13,29,55,.9); display: none; align-items: center; justify-content: center; z-index: 200; padding: 16px; }
+  .lightbox.on { display: flex; }
+  .lightbox img { max-height: 92vh; width: auto; border-radius: 4px; }
+  .confetti { position: fixed; top: 0; left: 0; width: 9px; height: 13px; z-index: 300; pointer-events: none; border-radius: 2px; }
+
+  /* ---------- 6. manifest ---------- */
+  .manifest .row { display: grid; grid-template-columns: 46px 1fr; gap: 12px; padding: 14px 0; border-top: 1px dashed rgba(19,40,74,.2); }
+  .manifest .row:last-child { border-bottom: 1px dashed rgba(19,40,74,.2); }
+  .manifest .seat { font-family: var(--mono); font-weight: 700; font-size: 13px; color: #fff; background: var(--navy); border-radius: 10px; height: 46px; display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1; }
+  .manifest .seat small { font-size: 7.5px; letter-spacing: .1em; color: rgba(255,255,255,.6); margin-bottom: 3px; }
+  .manifest h3 { font-family: var(--hand); font-size: 25px; color: var(--rust); line-height: 1; margin-bottom: 4px; }
+  .manifest p { margin: 0; font-size: 14.5px; color: #3d3a35; line-height: 1.5; }
+  .manifest .row { opacity: 0; transform: translateX(-16px); transition: opacity .5s, transform .5s; }
+  .manifest.in .row { opacity: 1; transform: none; }
+  .manifest.in .row:nth-child(2) { transition-delay: .12s; } .manifest.in .row:nth-child(3) { transition-delay: .24s; } .manifest.in .row:nth-child(4) { transition-delay: .36s; }
+
+  /* ---------- 7. flight plan ---------- */
+  .plan { position: relative; padding-left: 34px; margin-top: 8px; }
+  .plan::before { content: ''; position: absolute; left: 11px; top: 8px; bottom: 8px; width: 2px; background: repeating-linear-gradient(to bottom, rgba(19,40,74,.2) 0 6px, transparent 6px 12px); }
+  .plan .drawn { position: absolute; left: 11px; top: 8px; width: 2px; height: var(--drawn, 0%); background: var(--rust); transition: height .15s linear; }
+  .plan .jet { position: absolute; left: 0; top: calc(var(--drawn, 0%) - 4px); width: 24px; height: 24px; color: var(--rust); transform: rotate(180deg); transition: top .15s linear; }
+  .wpt { position: relative; padding: 4px 0 16px; }
+  .wpt::before { content: ''; position: absolute; left: -29px; top: 10px; width: 12px; height: 12px; border-radius: 3px; transform: rotate(45deg); background: var(--paper); border: 2px solid var(--navy); }
+  .wpt .code { font-family: var(--mono); font-size: 10.5px; letter-spacing: .12em; color: var(--rust); font-weight: 700; }
+  .wpt h3 { font-size: 21px; color: var(--navy); line-height: 1.15; margin: 2px 0 6px; }
+  .wpt ul { list-style: none; margin: 0; padding: 0; }
+  .wpt li { font-size: 14.5px; color: #3d3a35; padding: 1px 0; }
+  .wpt .note { font-family: var(--hand); font-size: 18px; color: var(--rust); line-height: 1.2; display: block; }
+
+  /* ---------- 8. milestones zigzag ---------- */
+  .zig { display: flex; flex-direction: column; margin-top: 10px; }
+  .zstep { align-self: flex-start; }
+  .zstep.r { align-self: flex-end; }
+  .zstep:not(.big) { display: inline-flex; align-items: center; gap: 10px; background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 7px 16px 7px 7px; font-size: 14.5px; font-weight: 700; color: var(--navy); }
+  .zn { width: 26px; height: 26px; border-radius: 50%; background: var(--paper-2); border: 2px solid rgba(19,40,74,.3); display: inline-flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 900; color: var(--navy); flex: none; }
+  .zstep.big { width: 88%; background: #fff; border-radius: 14px; overflow: hidden; border: 1px solid var(--line); box-shadow: 0 20px 36px -26px rgba(19,40,74,.55); position: relative; }
+  .zstep.big.l { transform: rotate(-1.2deg); } .zstep.big.r { transform: rotate(1.2deg); }
+  .zstep.big .strip { background: var(--navy); color: rgba(255,255,255,.75); font-size: 10px; font-weight: 900; letter-spacing: .18em; text-transform: uppercase; padding: 8px 14px 8px 8px; display: flex; justify-content: space-between; align-items: center; }
+  .zstep.big .strip span { display: inline-flex; align-items: center; gap: 8px; }
+  .zstep.big .strip > b { color: var(--peach); }
+  .zstep.big .strip .zn { background: var(--rust); border-color: var(--rust); color: #fff; width: 24px; height: 24px; letter-spacing: 0; }
+  .zstep.big .body { padding: 14px 16px 16px; }
+  .zstep.big h3 { font-size: 21px; color: var(--navy); line-height: 1.12; margin-bottom: 6px; }
+  .zstep.big .q { font-family: var(--hand); font-size: 19px; line-height: 1.25; color: var(--rust); margin: 0; }
+  .zstep.big .meta { margin-top: 8px; font-size: 12.5px; color: var(--muted); }
+  .zc { width: 100%; height: 38px; display: block; overflow: visible; }
+  .zc path { fill: none; stroke: rgba(19,40,74,.35); stroke-width: 2.5; stroke-dasharray: 6 6; vector-effect: non-scaling-stroke; }
+  .zstep { opacity: 0; transition: opacity .6s, transform .6s; }
+  .zstep.l { transform: translateX(-20px); } .zstep.r { transform: translateX(20px); }
+  .zstep.big.l { transform: translateX(-20px) rotate(-1.2deg); } .zstep.big.r { transform: translateX(20px) rotate(1.2deg); }
+  .zstep.in { opacity: 1; transform: none; }
+  .zstep.big.l.in { transform: rotate(-1.2deg); } .zstep.big.r.in { transform: rotate(1.2deg); }
+
+  /* ---------- 9. briefing (faq) ---------- */
+  details { border-top: 1px solid var(--line); padding: 14px 0; }
+  details:last-child { border-bottom: 1px solid var(--line); }
+  summary { cursor: pointer; list-style: none; font-family: var(--serif); font-size: 19px; color: var(--navy); display: flex; justify-content: space-between; gap: 16px; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: '+'; color: var(--rust); font-family: var(--sans); font-size: 26px; line-height: .8; transition: transform .2s; }
+  details[open] summary::after { transform: rotate(45deg); }
+  details .a { color: #3d3a35; margin-top: 10px; font-size: 15px; }
+
+  /* ---------- 10. landing ---------- */
+  .landing { padding: 30vh 0 0; }
+  .night { background: linear-gradient(180deg, rgba(13,29,55,.0), rgba(13,29,55,.0)); color: #fff; text-align: center; padding-bottom: 0; }
+  .night h2 { color: #fff; font-size: 40px; line-height: 1.02; }
+  .night h2 i { color: var(--peach); }
+  .night .hand { font-family: var(--hand); color: var(--peach); font-size: 24px; }
+  .night p { color: rgba(255,255,255,.75); margin: 14px 0 22px; }
+  .night .perk { color: rgba(255,255,255,.7); justify-content: center; }
+  .night .perk .tag { background: var(--rust); }
+  .night .form input[type=email] { background: rgba(255,255,255,.1); border-color: rgba(255,255,255,.25); color: #fff; }
+  .night .form input::placeholder { color: rgba(255,255,255,.55); }
+  .night .form .ok { color: #fff; }
+  .night .consent { color: rgba(255,255,255,.65); }
+  .night .consent a { color: #fff; }
+  .lights2 { display: block; width: 100%; margin-top: 30px; overflow: visible; }
+  .lights { position: relative; height: 200px; margin-top: 40px; perspective: 300px; overflow: hidden; }
+  .lights .strip { position: absolute; left: 50%; bottom: -20px; width: 230px; height: 560px; transform: translateX(-50%) rotateX(68deg); transform-origin: 50% 100%;
+    background: linear-gradient(#1b2433, #262f40); border-left: 3px solid rgba(255,255,255,.15); border-right: 3px solid rgba(255,255,255,.15); }
+  .lights .row { position: absolute; left: -10px; right: -10px; height: 6px; display: flex; justify-content: space-between; }
+  .lights .row i { width: 8px; height: 8px; border-radius: 50%; background: #fff3c4; box-shadow: 0 0 12px 4px rgba(255,220,140,.7); }
+  .lights .rabbit { position: absolute; left: 50%; width: 10px; height: 10px; margin-left: -5px; border-radius: 50%; background: #fff; box-shadow: 0 0 18px 8px rgba(255,255,255,.8); animation: rabbit 1.4s linear infinite; }
+  @keyframes rabbit { from { top: 0; opacity: 0; } 10% { opacity: 1; } to { top: 100%; opacity: .2; } }
+  .lights .rabbit:nth-child(2) { animation-delay: .47s; } .lights .rabbit:nth-child(3) { animation-delay: .94s; }
+  footer { background: var(--navy-2); color: rgba(255,255,255,.5); padding: 30px 0 40px; font-size: 12px; line-height: 1.7; }
+  footer .k { font-family: var(--mono); font-size: 10px; letter-spacing: .16em; text-transform: uppercase; margin-bottom: 6px; }
+
+  @media (min-width: 760px) {
+    .card { padding: 40px 36px; } .card h2 { font-size: 44px; } .panel { padding: 36px 30px; }
+    .hero .cover { width: 300px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .rv, .zstep, .manifest .row, .story .line { opacity: 1 !important; transform: none !important; transition: none !important; }
+    .cover, .lights .rabbit, .atc::before, .scrollcue i { animation: none !important; }
+    .takeoff { height: auto; } .stage { position: relative; height: 70vh; }
+  }
+</style>
+</head>
+<body>
+<div id="sky"></div><div id="stars"></div><div id="clouds"></div>
+
+<div class="hud" aria-hidden="true">
+  <a class="brand" href="https://aviari.co"><svg viewBox="0 0 414 410" fill="currentColor" aria-label="Aviari">
+          <path d="M207.535 38.9175C208.463 39.7732 209.266 46.444 209.569 48.0867C212.259 61.7795 213.571 75.5782 214.853 89.4327C216.221 104.228 216.942 118.601 216.672 133.472C216.519 141.852 216.263 149.591 218.584 157.727C223.945 176.516 241.279 187.269 258.925 192.773C267.965 195.641 276.975 196.637 285.935 199.656C298.815 203.88 311.842 209.585 322.267 218.501C347.567 241.469 355.37 280.85 357.64 313.522C358.048 319.395 357.438 325.41 357.82 331.407C356.353 329.43 351.57 320.127 350.015 317.287C337.64 294.685 324.885 274.202 299.253 265.237C282.93 259.595 261.673 259.13 246.069 266.908C225.495 277.16 213.693 299.355 209.52 321.147C209.051 323.597 208.725 327.03 207.876 329.295C207.722 329.132 207.568 328.97 207.415 328.807C204.338 304.052 192.297 278.135 168.945 266.647C153.231 258.915 131.99 259.883 115.712 265.48C93.9575 272.96 79.759 291.282 69.2673 310.87C65.4988 317.905 61.4675 324.527 58.021 331.785C57.6325 327.825 57.7918 323.035 57.9335 319.03C58.6638 298.412 61.7378 275.225 69.2315 255.96C78.2088 232.883 88.1363 218.581 110.283 207.405C118.234 203.462 126.557 200.313 135.128 198.007C140.151 196.648 145.264 195.768 150.299 194.527C156.314 193.046 162.181 191.014 167.823 188.456C174.54 185.423 180.66 181.211 185.893 176.021C199.045 162.747 199.109 150.42 199.05 133.217C199.024 125.694 199.103 118.17 199.287 110.649C199.424 106.613 199.811 102.581 200.074 98.552C200.861 85.0895 202.276 71.6712 204.316 58.341L206.113 46.5802C206.406 44.6257 206.823 40.6117 207.535 38.9175Z"/>
+        </svg>Aviari</a>
+  <div class="read">
+    <div><span>ALT</span><b id="alt">0 ft</b></div>
+    <div><span>GS</span><b id="gs">0 kt</b></div>
+    <div class="phase"><span>PHASE</span><b id="phase">GATE</b></div>
+  </div>
+  <div class="track"><i></i></div>
+</div>
+
+<!-- 1. AT THE GATE -->
+<section class="hero">
+  <div class="wrap">
+    <div class="atc">Gate 9 to 5 · Boarding soon</div>
+    <img class="cover" src="img/cover.jpg" alt="The cover of How I Became a Pilot While Working a 9 to 5, by Zahra Alubudi" width="1405" height="1988"/>
+    <p class="sub">10-hour workdays, 3 changes of flight school, 9 or 10 instructors and a licence that cost nearly double my budget. Everything I learned, so yours costs less. <b>A book for highly ambitious people who have a delusional mindset.</b> <span class="hand">(not just for pilots)</span></p>
+    <div class="card">
+      <div class="perk"><span class="tag">FIRST 100</span>get it 48 hours early, plus a live Q&amp;A with me.</div>
+      <form class="form" data-wl><input type="text" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0" aria-hidden="true"/>
+        <input type="email" name="email" placeholder="you@example.com" required aria-label="Email address"/>
+        <button type="submit" class="btn">Join the waitlist <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M4 10h12M11 5l5 5-5 5"/></svg></button>
+        <span class="ok"></span>
+      </form>
+    </div>
+    <div class="scrollcue">Scroll to take off<i></i></div>
+  </div>
+</section>
+
+<!-- 2. TAKE-OFF -->
+<section class="takeoff" id="takeoff">
+  <div class="stage">
+    <svg class="rw" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+      <defs><linearGradient id="gr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b7c99f"/><stop offset="1" stop-color="#6f8f5c"/></linearGradient>
+      <linearGradient id="haze" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
+      <rect x="0" y="52" width="100" height="48" fill="url(#gr)"/>
+      <polygon points="48,52 52,52 92,100 8,100" fill="#3b3f46"/>
+      <polygon points="48,52 48.4,52 9.4,100 8,100" fill="#e9e4da"/><polygon points="51.6,52 52,52 92,100 90.6,100" fill="#e9e4da"/>
+      <path id="dashes" fill="#f1ece2"/>
+      <rect x="0" y="52" width="100" height="6" fill="url(#haze)"/>
+    </svg>
+    <div class="shadow"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/></svg></div>
+    <div class="plane"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/></svg></div>
+    <div class="calls">
+      <div class="call" data-at="0.12"><small>Tower</small>Cleared for take-off.</div>
+      <div class="call" data-at="0.36"><small>60 knots</small>V1.</div>
+      <div class="call" data-at="0.55"><small>65 knots</small>Rotate.</div>
+      <div class="call" data-at="0.75"><small>Climbing</small>Positive climb.</div>
+    </div>
+    <div class="speed" id="spd">IAS 0 KT</div>
+  </div>
+</section>
+
+<!-- 3. INSTRUMENTS -->
+<section>
+  <div class="wrap">
+    <div class="panel rv">
+      <div class="kicker">Instrument check · the mistakes</div>
+      <h2>I made every mistake there is. <i>Here's what they cost.</i></h2>
+      <p>This isn't a guide from someone who passed in minimum hours. It's the opposite, and that's exactly why it's useful.</p>
+      <div class="gauges">
+        <div class="gauge" data-gauge="hours">
+          <svg viewBox="0 0 120 92"><path d="M20.2 83.0 A46 46 0 1 1 99.8 83.0" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="6" stroke-linecap="round"/><path d="M66.4 14.4 A46 46 0 0 1 99.8 83.0" fill="none" stroke="rgba(200,71,30,.75)" stroke-width="6" stroke-linecap="round"/><line class="tick major" x1="23.6" y1="81.0" x2="17.6" y2="84.5"/><line class="tick" x1="17.3" y1="70.6" x2="12.5" y2="71.9"/><line class="tick" x1="16.0" y1="58.5" x2="11.0" y2="58.3"/><line class="tick" x1="18.2" y1="46.4" x2="13.4" y2="44.9"/><line class="tick" x1="23.5" y1="35.4" x2="19.4" y2="32.6"/><line class="tick major" x1="33.0" y1="27.8" x2="28.5" y2="22.5"/><line class="tick" x1="42.1" y1="19.8" x2="40.1" y2="15.2"/><line class="tick" x1="53.9" y1="16.4" x2="53.2" y2="11.5"/><line class="tick" x1="66.1" y1="16.4" x2="66.8" y2="11.5"/><line class="tick" x1="77.9" y1="19.8" x2="79.9" y2="15.2"/><line class="tick major" x1="87.0" y1="27.8" x2="91.5" y2="22.5"/><line class="tick" x1="96.5" y1="35.4" x2="100.6" y2="32.6"/><line class="tick" x1="101.8" y1="46.4" x2="106.6" y2="44.9"/><line class="tick" x1="104.0" y1="58.5" x2="109.0" y2="58.3"/><line class="tick" x1="102.7" y1="70.6" x2="107.5" y2="71.9"/><line class="tick major" x1="96.4" y1="81.0" x2="102.4" y2="84.5"/><text x="31.4" y="79.0" text-anchor="middle">0</text><text x="38.8" y="37.2" text-anchor="middle">50</text><text x="81.2" y="37.2" text-anchor="middle">100</text><text x="88.6" y="79.0" text-anchor="middle">150</text><line x1="31.8" y1="34.6" x2="21.4" y2="25.2" stroke="#5fd38a" stroke-width="2.5"/><text x="16.9" y="23.2" text-anchor="middle" style="fill:#5fd38a">45 MIN</text><g class="needle" data-to="65.6" style="transform:rotate(-120deg)"><line x1="60" y1="66" x2="60" y2="20" stroke="#F7B79A" stroke-width="2.6" stroke-linecap="round"/></g><circle cx="60" cy="60" r="5" fill="#0a1729" stroke="#F7B79A" stroke-width="2"/><text x="60" y="84" text-anchor="middle">HOURS</text></svg>
+          <div class="val"><span data-count="116">0</span></div>
+          <div class="lbl">hours to my PPL. UK minimum 45, average about 80</div>
+          <div class="note">oops</div>
+        </div>
+        <div class="gauge" data-gauge="money">
+          <svg viewBox="0 0 120 92"><path d="M20.2 83.0 A46 46 0 1 1 99.8 83.0" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="6" stroke-linecap="round"/><path d="M60.0 14.0 A46 46 0 0 1 99.8 83.0" fill="none" stroke="rgba(200,71,30,.75)" stroke-width="6" stroke-linecap="round"/><line class="tick major" x1="23.6" y1="81.0" x2="17.6" y2="84.5"/><line class="tick" x1="17.3" y1="70.6" x2="12.5" y2="71.9"/><line class="tick" x1="16.0" y1="58.5" x2="11.0" y2="58.3"/><line class="tick" x1="18.2" y1="46.4" x2="13.4" y2="44.9"/><line class="tick" x1="23.5" y1="35.4" x2="19.4" y2="32.6"/><line class="tick major" x1="33.0" y1="27.8" x2="28.5" y2="22.5"/><line class="tick" x1="42.1" y1="19.8" x2="40.1" y2="15.2"/><line class="tick" x1="53.9" y1="16.4" x2="53.2" y2="11.5"/><line class="tick" x1="66.1" y1="16.4" x2="66.8" y2="11.5"/><line class="tick" x1="77.9" y1="19.8" x2="79.9" y2="15.2"/><line class="tick major" x1="87.0" y1="27.8" x2="91.5" y2="22.5"/><line class="tick" x1="96.5" y1="35.4" x2="100.6" y2="32.6"/><line class="tick" x1="101.8" y1="46.4" x2="106.6" y2="44.9"/><line class="tick" x1="104.0" y1="58.5" x2="109.0" y2="58.3"/><line class="tick" x1="102.7" y1="70.6" x2="107.5" y2="71.9"/><line class="tick major" x1="96.4" y1="81.0" x2="102.4" y2="84.5"/><text x="31.4" y="79.0" text-anchor="middle">0</text><text x="38.8" y="37.2" text-anchor="middle">10</text><text x="81.2" y="37.2" text-anchor="middle">20</text><text x="88.6" y="79.0" text-anchor="middle">30</text><line x1="60.0" y1="22.0" x2="60.0" y2="8.0" stroke="#5fd38a" stroke-width="2.5"/><text x="60.0" y="4.0" text-anchor="middle" style="fill:#5fd38a">BUDGET</text><g class="needle" data-to="88.0" style="transform:rotate(-120deg)"><line x1="60" y1="66" x2="60" y2="20" stroke="#F7B79A" stroke-width="2.6" stroke-linecap="round"/></g><circle cx="60" cy="60" r="5" fill="#0a1729" stroke="#F7B79A" stroke-width="2"/><text x="60" y="84" text-anchor="middle">£ THOUSAND</text></svg>
+          <div class="val"><s>£15k</s>£<span data-count="25">0</span>k+</div>
+          <div class="lbl">I budgeted £15,000. It cost £25,000 to £30,000</div>
+          <div class="note">ouch</div>
+        </div>
+        <div class="gauge">
+          <div class="digits"><span data-count="3">0</span></div>
+          <div class="lbl" style="margin-top:12px">times I changed flight school</div>
+          <div class="note">don't do this</div>
+        </div>
+        <div class="gauge">
+          <div class="digits"><span data-count="9">0</span>-<span data-count="10">0</span></div>
+          <div class="lbl" style="margin-top:12px">different instructors along the way</div>
+          <div class="note">oops, again</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="gap"></div>
+
+<!-- 4. CAPTAIN SPEAKING -->
+<section class="story">
+  <div class="wrap">
+    <div class="card rv">
+      <div class="pa"><div class="chime"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg></div><span>This is your captain speaking</span></div>
+      <p class="big line">I wish I could sit down with every one of you and tell you my story. <i>So I wrote it down instead.</i></p>
+      <figure class="photo"><img src="img/founder.jpg" alt="Zahra holding her skills test certificate in front of a Cessna" loading="lazy"/><figcaption>skills test, passed ✈</figcaption></figure>
+      <p class="line">For the last year, I've been sharing my journey to becoming a private pilot online, and over 14,000 of you have followed along.</p>
+      <p class="line">Every week I get hundreds of DMs. <em>"I'm really interested in this, but could I ever actually do it?" "How do I afford it?" "Where did you even start?"</em></p>
+      <p class="line">I wish I could answer every one of you properly. But there are only 24 hours in a day, there's one of me, and there are over 14,000 of you.</p>
+      <p class="line">So every evening for the last six months, I've been writing it all down: everything I learned, the mistakes I made, and the things I wish I'd done differently.</p>
+      <p class="line">One of the best things I did was spend time with people who had done it before. But I only ever got an hour or two with each of them, which is never enough to hear someone's whole story. So I still made plenty of mistakes.</p>
+      <p class="line">This book is my whole story. Whether you're curious about aviation, thinking about flying as a hobby one day, or a student pilot with questions, I hope it helps you.</p>
+      <div class="sig line">Zahra</div>
+    </div>
+  </div>
+</section>
+<div class="gap"></div>
+
+<!-- 5. BOARDING PASS: UNLOCK THE PAGES -->
+<section id="peek">
+  <div class="wrap">
+    <div class="vault rv" id="vault">
+      <div class="pass">
+        <div class="top"><span>BOARDING PASS</span><b>FLIGHT AV 925</b></div>
+        <div class="route">
+          <div><small>From</small>Your 9 to 5</div>
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/></svg>
+          <div class="r"><small>To</small>Page one</div>
+        </div>
+        <div class="meta"><div>Gate<b>Peek</b></div><div>Seat<b>1A</b></div><div>Pages<b>2</b></div></div>
+        <div class="perf"></div>
+        <div class="stub">
+          <p>Read the first two pages of the book right now. Join the waitlist to board.</p>
+          <form class="form" data-wl><input type="text" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0" aria-hidden="true"/>
+            <input type="email" name="email" placeholder="you@example.com" required aria-label="Email address"/>
+            <label class="consent"><input type="checkbox" name="newsletter" value="1" required/><span>I agree to join the Aviari newsletter and get emails about the guide and Aviari. Unsubscribe anytime. <a href="https://aviari.co/privacy" target="_blank" rel="noopener">Privacy policy</a></span></label>
+            <button type="submit" class="btn">Board now <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M4 10h12M11 5l5 5-5 5"/></svg></button>
+            <span class="ok"></span>
+          </form>
+          <div class="barcode"></div>
+        </div>
+      </div>
+      <div class="pages">
+        <button class="page" data-full="img/page-1.jpg" aria-label="Open page 1"><img src="img/page-1.jpg" alt="Page 1: Introduction" loading="lazy" width="1240" height="1754"/></button>
+        <button class="page" data-full="img/page-2.jpg" aria-label="Open page 2"><img src="img/page-2.jpg" alt="Page 2: Why I decided I wanted to become a pilot" loading="lazy" width="1240" height="1754"/></button>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="lightbox" id="lb"><img alt=""/></div>
+<div class="gap"></div>
+
+<!-- 6. PASSENGER MANIFEST -->
+<section>
+  <div class="wrap">
+    <div class="card">
+      <div class="kicker">Passenger manifest · who it's for</div>
+      <h2>Written for anyone who has ever <i>looked up at a plane.</i></h2>
+      <div class="manifest" id="manifest">
+        <div class="row"><div class="seat"><small>SEAT</small>1A</div><div><h3>Just curious</h3><p>You love aviation and want to know what it's really like to go through a pilot licence. This is the inside story, start to finish.</p></div></div>
+        <div class="row"><div class="seat"><small>SEAT</small>1B</div><div><h3>Maybe one day...</h3><p>You think you might want to fly one day. You'll know what it takes, what it costs, and where to start.</p></div></div>
+        <div class="row"><div class="seat"><small>SEAT</small>2A</div><div><h3>Student pilots</h3><p>You're in the middle of it right now. Get the honest version of every stage, and the mistakes you can skip.</p></div></div>
+        <div class="row"><div class="seat"><small>SEAT</small>2B</div><div><h3>Already flying</h3><p>You did your PPL years ago, maybe you fly commercially now. Look back and relive it: the first solo, the nerves, the skills test.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="gap"></div>
+
+<!-- 7. FLIGHT PLAN (CONTENTS) -->
+<section>
+  <div class="wrap">
+    <div class="card">
+      <div class="kicker">Flight plan · contents</div>
+      <h2>Four legs, <i>twelve chapters.</i></h2>
+      <div class="plan" id="plan">
+        <div class="drawn"></div>
+        <svg class="jet" viewBox="0 0 24 24" fill="currentColor"><path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/></svg>
+        <div class="wpt"><div class="code">DEP</div><h3>Introduction</h3><ul><li>Why I wrote this</li><li>Why I decided I wanted to become a pilot</li><li>The turning point</li></ul></div>
+        <div class="wpt"><div class="code">LEG 01</div><h3>Before You Start</h3><ul><li>1. Do You Actually Want This?</li><li>2. Your First Two Steps</li><li>3. Choosing Your Flight School</li><li>4. Paying for It</li></ul></div>
+        <div class="wpt"><div class="code">LEG 02</div><h3>The Exams</h3><ul><li>5. The Theory Exams</li><li>6. The Radio Exam</li><li>7. Studying With a Full-Time Job</li><li>8. Your 12-Week Study Plan</li></ul></div>
+        <div class="wpt"><div class="code">LEG 03</div><h3>Learning to Fly</h3><ul><li>9. Getting the Most Out of Every Flight</li><li>10. Flying Around a 9-5</li><li>11. From First Lesson to Skills Test<span class="note">first solo, first solo nav, qualifying cross-country and landaways, mock tests and the skills test</span></li></ul></div>
+        <div class="wpt"><div class="code">ARR 04</div><h3>The Finish Line</h3><ul><li>12. Waiting for Your Licence</li></ul></div>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="gap"></div>
+
+<!-- 8. THE ROUTE (MILESTONES) -->
+<section>
+  <div class="wrap">
+    <div class="card">
+      <div class="kicker">Chapter 11 · the route</div>
+      <h2>Every milestone,<br/><i>exactly how it went.</i></h2>
+      <div class="zig">
+<div class="zstep l"><span class="zn">1</span>Handling the plane</div>
+<svg class="zc" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path d="M26 0 C26 24, 74 16, 74 40"/></svg>
+<div class="zstep r"><span class="zn">2</span>Slow flight and stalls</div>
+<svg class="zc" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path d="M74 0 C74 24, 26 16, 26 40"/></svg>
+<div class="zstep l"><span class="zn">3</span>Circuits</div>
+<svg class="zc" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path d="M26 0 C26 24, 74 16, 74 40"/></svg>
+<article class="zstep big r"><div class="strip"><span><b class="zn">4</b>Stage 4</span><b>Headcorn · C152</b></div><div class="body"><h3>My first solo</h3><p class="q">"It was the first time in the whole process that I actually felt like a pilot."</p><div class="meta">August, a good summer's day, in G-FLIP.</div></div></article>
+<svg class="zc" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path d="M74 0 C74 24, 26 16, 26 40"/></svg>
+<div class="zstep l"><span class="zn">5</span>Emergencies</div>
+<svg class="zc" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path d="M26 0 C26 24, 74 16, 74 40"/></svg>
+<div class="zstep r"><span class="zn">6</span>Navigation</div>
+<svg class="zc" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path d="M74 0 C74 24, 26 16, 26 40"/></svg>
+<article class="zstep big l"><div class="strip"><span><b class="zn">7</b>Stage 7</span><b>Solo nav</b></div><div class="body"><h3>The flight that nearly made me quit</h3><p class="q">"After my first solo navigation, I was about to quit flying."</p><div class="meta">The part most pilots don't talk about.</div></div></article>
+<svg class="zc" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path d="M26 0 C26 24, 74 16, 74 40"/></svg>
+<article class="zstep big r"><div class="strip"><span><b class="zn">8</b>Stage 8</span><b>150 nm solo</b></div><div class="body"><h3>Qualifying cross-country and first landaways</h3><p class="q">"I was not scared. I was ready."</p><div class="meta">Lydd, Shoreham, Lee-on-Solent and back.</div></div></article>
+<svg class="zc" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path d="M74 0 C74 24, 26 16, 26 40"/></svg>
+<article class="zstep big l"><div class="strip"><span><b class="zn">9</b>Stage 9</span><b>Two mocks</b></div><div class="body"><h3>My mock tests</h3><p class="q">"My PLOG had no headings on it at all. I only noticed at the hold point."</p><div class="meta">Straight from my notes.</div></div></article>
+<svg class="zc" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path d="M26 0 C26 24, 74 16, 74 40"/></svg>
+<article class="zstep big r"><div class="strip"><span><b class="zn">10</b>Stage 10</span><b>The checkride</b></div><div class="body"><h3>My skills test</h3><p class="q">"Probably the longest flight you've had in one go during your entire PPL."</p><div class="meta">What the examiner actually tests.</div></div></article>
+</div>
+    </div>
+  </div>
+</section>
+<div class="gap"></div>
+
+<!-- 9. BRIEFING (FAQ) -->
+<section>
+  <div class="wrap">
+    <div class="card rv">
+      <div class="kicker">Pre-landing briefing · questions</div>
+      <h2 style="margin-bottom:10px">Good to know.</h2>
+      <details><summary>What do the first 100 get?</summary><div class="a">The first 100 people on the waitlist get the guide <b>48 hours before everyone else</b>, plus a place on a <b>live Q&amp;A call with me</b>, where you can ask me anything about my journey.</div></details>
+      <details><summary>When does it come out?</summary><div class="a">Very soon. Everyone on the waitlist hears by email first, before anyone else.</div></details>
+      <details><summary>How much is it?</summary><div class="a">You'll see the price on launch day. Joining the waitlist is free and you don't have to buy.</div></details>
+      <details><summary>What format is it?</summary><div class="a">A PDF of about 50 pages. It opens on any phone, tablet or laptop.</div></details>
+      <details><summary>I didn't train in the UK. Is it still for me?</summary><div class="a">Yes. I did my licence in the UK, but this guide isn't about UK rules. It's about the mindset and the practical things you can follow wherever you are in the world.</div></details>
+      <details><summary>Is this the same as the Aviari course?</summary><div class="a">No. The Aviari course teaches the theory for your nine exams. This guide is my story and the whole journey, flying and theory, around a full-time job.</div></details>
+    </div>
+  </div>
+</section>
+
+<!-- 10. LANDING -->
+<section class="landing" id="join">
+  <div class="wrap night">
+    <div class="atc" style="background:rgba(255,255,255,.1);color:#fff;border-color:rgba(255,255,255,.2)">Tower · cleared to land</div>
+    <h2 style="margin-top:18px">Welcome to your <i>destination.</i></h2>
+    <p>Your licence fits around your job. I'll show you how. Join the waitlist and you'll hear the day it's out.</p>
+    <div class="perk"><span class="tag">FIRST 100</span>48 hours early + a live Q&amp;A</div>
+    <form class="form" data-wl><input type="text" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0" aria-hidden="true"/>
+        <input type="email" name="email" placeholder="you@example.com" required aria-label="Email address"/>
+        <button type="submit" class="btn">Join the waitlist <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M4 10h12M11 5l5 5-5 5"/></svg></button>
+        <span class="ok"></span>
+      </form>
+    <svg class="lights2" viewBox="0 0 100 64" aria-hidden="true"><defs><radialGradient id="glow"><stop offset="0" stop-color="#fffbe6"/><stop offset=".35" stop-color="#ffd98a" stop-opacity=".9"/><stop offset="1" stop-color="#ffb347" stop-opacity="0"/></radialGradient></defs><polygon points="48.70,6.61 51.30,6.61 80.00,64.00 20.00,64.00" fill="#222b3b"/><circle cx="20.00" cy="64.00" r="2.56" fill="url(#glow)"/><circle cx="80.00" cy="64.00" r="2.56" fill="url(#glow)"/><circle cx="31.31" cy="41.38" r="1.60" fill="url(#glow)"/><circle cx="68.69" cy="41.38" r="1.60" fill="url(#glow)"/><circle cx="36.43" cy="31.15" r="1.16" fill="url(#glow)"/><circle cx="63.57" cy="31.15" r="1.16" fill="url(#glow)"/><circle cx="39.34" cy="25.31" r="0.91" fill="url(#glow)"/><circle cx="60.66" cy="25.31" r="0.91" fill="url(#glow)"/><circle cx="41.23" cy="21.54" r="0.75" fill="url(#glow)"/><circle cx="58.77" cy="21.54" r="0.75" fill="url(#glow)"/><circle cx="42.55" cy="18.91" r="0.64" fill="url(#glow)"/><circle cx="57.45" cy="18.91" r="0.64" fill="url(#glow)"/><circle cx="43.52" cy="16.96" r="0.55" fill="url(#glow)"/><circle cx="56.48" cy="16.96" r="0.55" fill="url(#glow)"/><circle cx="44.27" cy="15.46" r="0.49" fill="url(#glow)"/><circle cx="55.73" cy="15.46" r="0.49" fill="url(#glow)"/><circle cx="44.86" cy="14.27" r="0.44" fill="url(#glow)"/><circle cx="55.14" cy="14.27" r="0.44" fill="url(#glow)"/><circle cx="45.35" cy="13.31" r="0.40" fill="url(#glow)"/><circle cx="54.65" cy="13.31" r="0.40" fill="url(#glow)"/><circle cx="45.74" cy="12.51" r="0.40" fill="url(#glow)"/><circle cx="54.26" cy="12.51" r="0.40" fill="url(#glow)"/><circle cx="46.08" cy="11.84" r="0.40" fill="url(#glow)"/><circle cx="53.92" cy="11.84" r="0.40" fill="url(#glow)"/><circle cx="46.37" cy="11.26" r="0.40" fill="url(#glow)"/><circle cx="53.63" cy="11.26" r="0.40" fill="url(#glow)"/><circle cx="46.62" cy="10.77" r="0.40" fill="url(#glow)"/><circle cx="53.38" cy="10.77" r="0.40" fill="url(#glow)"/><circle cx="46.83" cy="10.34" r="0.40" fill="url(#glow)"/><circle cx="53.17" cy="10.34" r="0.40" fill="url(#glow)"/><circle cx="47.02" cy="9.96" r="0.40" fill="url(#glow)"/><circle cx="52.98" cy="9.96" r="0.40" fill="url(#glow)"/><circle cx="47.19" cy="9.62" r="0.40" fill="url(#glow)"/><circle cx="52.81" cy="9.62" r="0.40" fill="url(#glow)"/><circle cx="47.34" cy="9.32" r="0.40" fill="url(#glow)"/><circle cx="52.66" cy="9.32" r="0.40" fill="url(#glow)"/><circle cx="47.48" cy="9.05" r="0.40" fill="url(#glow)"/><circle cx="52.52" cy="9.05" r="0.40" fill="url(#glow)"/><circle cx="47.60" cy="8.80" r="0.40" fill="url(#glow)"/><circle cx="52.40" cy="8.80" r="0.40" fill="url(#glow)"/><circle cx="47.71" cy="8.58" r="0.40" fill="url(#glow)"/><circle cx="52.29" cy="8.58" r="0.40" fill="url(#glow)"/><circle cx="47.81" cy="8.38" r="0.40" fill="url(#glow)"/><circle cx="52.19" cy="8.38" r="0.40" fill="url(#glow)"/><circle cx="47.90" cy="8.19" r="0.40" fill="url(#glow)"/><circle cx="52.10" cy="8.19" r="0.40" fill="url(#glow)"/><circle cx="47.99" cy="8.02" r="0.40" fill="url(#glow)"/><circle cx="52.01" cy="8.02" r="0.40" fill="url(#glow)"/><circle cx="48.07" cy="7.87" r="0.40" fill="url(#glow)"/><circle cx="51.93" cy="7.87" r="0.40" fill="url(#glow)"/><circle cx="48.14" cy="7.72" r="0.40" fill="url(#glow)"/><circle cx="51.86" cy="7.72" r="0.40" fill="url(#glow)"/><circle cx="48.21" cy="7.59" r="0.40" fill="url(#glow)"/><circle cx="51.79" cy="7.59" r="0.40" fill="url(#glow)"/><circle cx="48.27" cy="7.46" r="0.40" fill="url(#glow)"/><circle cx="51.73" cy="7.46" r="0.40" fill="url(#glow)"/><circle cx="48.33" cy="7.34" r="0.40" fill="url(#glow)"/><circle cx="51.67" cy="7.34" r="0.40" fill="url(#glow)"/><circle cx="48.38" cy="7.24" r="0.40" fill="url(#glow)"/><circle cx="51.62" cy="7.24" r="0.40" fill="url(#glow)"/><circle cx="48.43" cy="7.13" r="0.40" fill="url(#glow)"/><circle cx="51.57" cy="7.13" r="0.40" fill="url(#glow)"/><circle cx="48.48" cy="7.04" r="0.40" fill="url(#glow)"/><circle cx="51.52" cy="7.04" r="0.40" fill="url(#glow)"/><circle cx="48.53" cy="6.95" r="0.40" fill="url(#glow)"/><circle cx="51.47" cy="6.95" r="0.40" fill="url(#glow)"/><circle cx="48.57" cy="6.86" r="0.40" fill="url(#glow)"/><circle cx="51.43" cy="6.86" r="0.40" fill="url(#glow)"/><circle cx="48.61" cy="6.78" r="0.40" fill="url(#glow)"/><circle cx="51.39" cy="6.78" r="0.40" fill="url(#glow)"/><circle cx="48.65" cy="6.71" r="0.40" fill="url(#glow)"/><circle cx="51.35" cy="6.71" r="0.40" fill="url(#glow)"/><circle cx="48.68" cy="6.63" r="0.40" fill="url(#glow)"/><circle cx="51.32" cy="6.63" r="0.40" fill="url(#glow)"/><circle cx="50" fill="url(#glow)"><animate attributeName="cy" values="8.23;15.11;26.64;42.71;64.00" keyTimes="0;.35;.6;.8;1" dur="1.35s" begin="0s" repeatCount="indefinite"/><animate attributeName="r" values="0.30;0.41;0.83;1.42;2.20" keyTimes="0;.35;.6;.8;1" dur="1.35s" begin="0s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;1;.8;0" dur="1.35s" begin="0s" repeatCount="indefinite"/></circle><circle cx="50" fill="url(#glow)"><animate attributeName="cy" values="8.23;15.11;26.64;42.71;64.00" keyTimes="0;.35;.6;.8;1" dur="1.35s" begin="0.45s" repeatCount="indefinite"/><animate attributeName="r" values="0.30;0.41;0.83;1.42;2.20" keyTimes="0;.35;.6;.8;1" dur="1.35s" begin="0.45s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;1;.8;0" dur="1.35s" begin="0.45s" repeatCount="indefinite"/></circle><circle cx="50" fill="url(#glow)"><animate attributeName="cy" values="8.23;15.11;26.64;42.71;64.00" keyTimes="0;.35;.6;.8;1" dur="1.35s" begin="0.9s" repeatCount="indefinite"/><animate attributeName="r" values="0.30;0.41;0.83;1.42;2.20" keyTimes="0;.35;.6;.8;1" dur="1.35s" begin="0.9s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;1;.8;0" dur="1.35s" begin="0.9s" repeatCount="indefinite"/></circle></svg>
+  </div>
+</section>
+<footer>
+  <div class="wrap">
+    <div class="k">Disclaimer</div>
+    <p style="margin:0 0 14px">This website is operated by Truffle Consultancy Ltd, trading as Aviari, a company registered in England and Wales (no. 14556226), registered office: Acumen, 37th Floor, 1 Canada Square, London E14 5DY. The guide is educational and informational only and describes one person's experience. Aviari is not a flight school, not an approved training organisation, and not affiliated with or endorsed by the UK CAA or EASA. We make no guarantee that you will pass your exams or complete your licence in any given time or budget. Nothing here substitutes for professional flight instruction.</p>
+    <div>© 2026 Truffle Consultancy Ltd, trading as Aviari · Company no. 14556226</div>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+  const root = document.documentElement;
+
+  // ---------- clouds ----------
+  const cloudBox = $('#clouds');
+  const clouds = [];
+  for (let i = 0; i < 9; i++) {
+    const c = document.createElement('div'); c.className = 'cloud'; c.innerHTML = '<span></span>';
+    const s = .45 + Math.random() * 1.1;
+    const d = { el: c, x: Math.random() * 110 - 15, y: Math.random() * 100, s, speed: .25 + s * .55 };
+    cloudBox.appendChild(c); clouds.push(d);
+  }
+
+  // ---------- sky colours along the flight ----------
+  const stops = [ // progress, top, bottom
+    [0.00, [243,201,169], [248,230,214]],  // dawn at the gate
+    [0.10, [230,205,190], [246,226,210]],
+    [0.20, [150,196,232], [224,238,248]],  // morning climb
+    [0.42, [ 70,128,190], [176,212,238]],  // cruise, deep blue
+    [0.62, [ 92,140,196], [196,222,240]],
+    [0.76, [233,150,104], [250,214,178]],  // golden hour
+    [0.88, [ 52, 56, 98], [196,110, 90]],  // dusk
+    [0.97, [ 10, 22, 44], [ 22, 40, 72]],  // night landing
+  ];
+  const mix = (a, b, t) => a.map((v, i) => Math.round(v + (b[i] - v) * t));
+  function skyAt(p) {
+    let i = 0; while (i < stops.length - 2 && p > stops[i + 1][0]) i++;
+    const [p0, t0, b0] = stops[i], [p1, t1, b1] = stops[i + 1];
+    const t = Math.min(1, Math.max(0, (p - p0) / (p1 - p0)));
+    return [mix(t0, t1, t), mix(b0, b1, t)];
+  }
+
+  // ---------- take-off scene ----------
+  const to = $('#takeoff'), calls = $$('.call');
+  const alt = $('#alt'), gs = $('#gs'), phase = $('#phase'), spd = $('#spd'), track = $('.hud .track i');
+  const landing = $('#join');
+  let docH = 0, vh = 0, toTop = 0, toLen = 1, landTop = 0;
+  function measure() {
+    vh = innerHeight; docH = document.documentElement.scrollHeight;
+    toTop = to.offsetTop; toLen = Math.max(1, to.offsetHeight - vh);
+    landTop = landing.offsetTop;
+  }
+  const fmt = n => n.toLocaleString('en-GB');
+
+  function frame() {
+    const y = scrollY, P = Math.min(1, y / Math.max(1, docH - vh));
+    const [top, bot] = skyAt(P);
+    root.style.setProperty('--sky-top', `rgb(${top})`); root.style.setProperty('--sky-bot', `rgb(${bot})`);
+    root.style.setProperty('--stars', Math.max(0, (P - .8) / .15).toFixed(2));
+    root.style.setProperty('--cloud-o', (P > .8 ? Math.max(0, .9 - (P - .8) * 7) : .9).toFixed(2));
+    track.style.setProperty('--p', (P * 100).toFixed(1) + '%');
+
+    // take-off progress
+    const t = Math.min(1, Math.max(0, (y - toTop) / toLen));
+    const stage = to.querySelector('.stage');
+    // runway centre line, drawn in perspective: z = distance ahead, 0 at the bottom of the screen
+    const off = (t * t * 38) % 1.2;
+    let dpath = '';
+    for (let k = 0; k < 26; k++) {
+      const z0 = k * 1.2 - off, z1 = z0 + .6;
+      if (z1 <= 0) continue;
+      const a = Math.max(0, z0), sy = z => 52 + 48 / (1 + z * .9), hw = z => .9 / (1 + z * .9);
+      dpath += `M${50 - hw(a)} ${sy(a)}L${50 + hw(a)} ${sy(a)}L${50 + hw(z1)} ${sy(z1)}L${50 - hw(z1)} ${sy(z1)}Z`;
+    }
+    document.getElementById('dashes').setAttribute('d', dpath);
+    stage.style.setProperty('--rw-y', (Math.max(0, (t - .55) / .45) * 40).toFixed(1) + '%');
+    const lift = Math.max(0, (t - .55) / .45);
+    stage.style.setProperty('--ps', (1 + lift * 1.3).toFixed(3));
+    stage.style.setProperty('--sx', (lift * 120).toFixed(0) + 'px');
+    stage.style.setProperty('--sy', (lift * 90).toFixed(0) + 'px');
+    stage.style.setProperty('--ss', (1 - lift * .5).toFixed(3));
+    stage.style.setProperty('--sb', (1 + lift * 8).toFixed(1) + 'px');
+    stage.style.setProperty('--so', (1 - lift).toFixed(2));
+    stage.style.setProperty('--rw-o', (1 - Math.max(0, (t - .7) / .3)).toFixed(2));
+    let on = null; calls.forEach(c => { if (t >= +c.dataset.at) on = c; });
+    calls.forEach(c => c.classList.toggle('on', c === on && t < .97));
+    const ias = Math.round(Math.min(1, t / .55) * 65 + lift * 15);
+    spd.textContent = `IAS ${ias} KT`;
+
+    // HUD: altitude and phase from where you are
+    const climbEnd = toTop + toLen + vh * 1.6;
+    let a = 0, g = 0, ph = 'GATE';
+    if (y < toTop) { ph = 'GATE'; }
+    else if (y < toTop + toLen * .55) { ph = 'TAKE-OFF'; g = ias; }
+    else if (y < climbEnd) { const c = (y - (toTop + toLen * .55)) / (climbEnd - (toTop + toLen * .55)); a = Math.round(c * 4500 / 50) * 50; g = Math.round(70 + c * 25); ph = 'CLIMB'; }
+    else if (y < landTop - vh * 2.2) { a = 4500; g = 105; ph = 'CRUISE'; }
+    else if (y < landTop - vh * .2) { const d = (y - (landTop - vh * 2.2)) / (vh * 2); a = Math.max(0, Math.round((1 - d) * 4500 / 50) * 50); g = Math.round(105 - d * 40); ph = 'DESCENT'; }
+    else { a = 0; g = 0; ph = 'LANDED'; }
+    alt.textContent = fmt(a) + ' ft'; gs.textContent = g + ' kt'; phase.textContent = ph;
+
+    // clouds drift past (faster while climbing, as if you're flying through them)
+    if (!reduce) {
+      const w = innerWidth;
+      clouds.forEach(c => {
+        const yy = ((c.y / 100) * (vh + 200) - y * c.speed * .6) % (vh + 200);
+        const ty = yy < -100 ? yy + vh + 200 : yy;
+        c.el.style.transform = `translate(${(c.x / 100) * w}px, ${ty - 100}px) scale(${c.s})`;
+      });
+    }
+    // contents route draws as you read
+    const plan = $('#plan');
+    if (plan) {
+      const r = plan.getBoundingClientRect();
+      const d = Math.min(1, Math.max(0, (vh * .6 - r.top) / r.height));
+      plan.style.setProperty('--drawn', (d * 100).toFixed(1) + '%');
+    }
+    // captain's lines light up one by one
+    $$('.story .line').forEach(l => { if (l.getBoundingClientRect().top < vh * .8) l.classList.add('lit'); });
+  }
+  let ticking = false;
+  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(() => { frame(); ticking = false; }); } }, { passive: true });
+  addEventListener('resize', () => { measure(); frame(); });
+  addEventListener('load', () => { measure(); frame(); });
+  measure(); frame();
+
+  // ---------- reveals, gauges, counters ----------
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    const el = e.target; el.classList.add('in'); io.unobserve(el);
+    el.querySelectorAll('[data-count]').forEach(n => {
+      const to = +n.dataset.count, t0 = performance.now(), dur = 1600;
+      const step = now => { const k = Math.min(1, (now - t0) / dur); n.textContent = Math.round(to * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(step); };
+      requestAnimationFrame(step);
+    });
+    el.querySelectorAll('.needle').forEach(nd => { nd.style.transform = `rotate(${nd.dataset.to}deg)`; });
+  }), { threshold: 0, rootMargin: '0px 0px -60px 0px' });
+  $$('.rv, .zstep, .manifest, .panel').forEach(el => io.observe(el));
+  if (reduce) $$('.story .line').forEach(l => l.classList.add('lit'));
+
+  // ---------- unlock ----------
+  const vault = $('#vault'), KEY = 'aviari-guide-unlocked';
+  function confetti() {
+    const cs = ['#C8471E', '#13284A', '#F7B79A', '#E9C9B8', '#fff'];
+    const r = vault.getBoundingClientRect();
+    for (let i = 0; i < 80; i++) {
+      const c = document.createElement('div'); c.className = 'confetti'; c.style.background = cs[i % cs.length]; document.body.appendChild(c);
+      const x0 = r.left + r.width / 2, y0 = r.top + 120, a = Math.random() * Math.PI * 2, d = 120 + Math.random() * 260;
+      c.animate([{ transform: `translate(${x0}px,${y0}px)`, opacity: 1 }, { transform: `translate(${x0 + Math.cos(a) * d}px,${y0 + Math.sin(a) * d + 240}px) rotate(${Math.random() * 720}deg)`, opacity: 0 }],
+        { duration: 1300 + Math.random() * 800, easing: 'cubic-bezier(.2,.7,.3,1)' }).onfinish = () => c.remove();
+    }
+  }
+  function unlock(animate) {
+    if (vault.classList.contains('open')) return;
+    try { localStorage.setItem(KEY, '1'); } catch (e) {}
+    vault.classList.add('open');
+    if (animate) { confetti(); setTimeout(() => { vault.classList.add('gone'); measure(); }, 800); } else vault.classList.add('gone');
+  }
+  try { if (localStorage.getItem(KEY)) unlock(false); } catch (e) {}
+  const lb = $('#lb');
+  $$('.page').forEach(b => b.addEventListener('click', () => { lb.querySelector('img').src = b.dataset.full; lb.classList.add('on'); }));
+  lb.addEventListener('click', () => lb.classList.remove('on'));
+
+  // ---------- forms (preview: nothing is saved) ----------
+  const PRACTICE = true;
+  $$('[data-wl]').forEach(form => form.addEventListener('submit', async e => {
+    e.preventDefault();
+    const btn = form.querySelector('button'), ok = form.querySelector('.ok');
+    btn.disabled = true; btn.style.opacity = .6;
+    await new Promise(r => setTimeout(r, 600));
+    form.querySelectorAll('input[type=email], button, .consent').forEach(el => el.style.display = 'none');
+    ok.style.display = 'block';
+    ok.textContent = vault.contains(form) ? "✓ You're on board. Enjoy the read!" : "✓ You're on the list. Your first two pages are unlocked.";
+    unlock(vault.contains(form));
+  }));
+})();
+</script>
+</body>
+</html>
