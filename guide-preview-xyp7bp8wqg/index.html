@@ -272,7 +272,7 @@
   .zc path { fill: none; stroke: rgba(19,40,74,.35); stroke-width: 2.5; stroke-dasharray: 6 6; vector-effect: non-scaling-stroke; }
   .zend { align-self: center; margin-top: 12px; font-family: var(--hand); font-size: 26px; color: var(--rust); }
   .zig { max-width: 720px; margin: 0 auto; }
-  @media (min-width: 601px) { .zstep.big .body { padding: 18px 22px 20px; } .zstep.big h3 { font-size: 25px; } .zstep.big .q { font-size: 22px; } .zstep:not(.big) { font-size: 16px; } .zc { height: 46px; } }
+  @media (min-width: 601px) { .zstep.big .body { padding: 18px 22px 20px; } .zstep.big h3 { font-size: 25px; } .zstep.big .q { font-size: 22px; } .zstep:not(.big) { font-size: 16px; min-width: 270px; } .zc { height: 46px; } }
   /* who it's for */
   .for { padding: 100px 0; background: #fff; }
   .for .head { max-width: 720px; margin-bottom: 46px; }
@@ -331,9 +331,9 @@
   .manifest p { margin: 0; font-size: 15.5px; color: #3d3a35; line-height: 1.55; }
 
   .legs { position: relative; padding-left: 34px; }
-  .legs::before { content: ''; position: absolute; left: 10px; top: 18px; bottom: 18px; width: 2px; background: repeating-linear-gradient(to bottom, rgba(19,40,74,.22) 0 6px, transparent 6px 12px); }
-  .legs .drawn { position: absolute; left: 10px; top: 18px; width: 2px; height: calc((100% - 36px) * var(--p, 0)); background: var(--rust); }
-  .legs .jet { position: absolute; left: -1px; top: calc(6px + (100% - 36px) * var(--p, 0)); width: 24px; height: 24px; color: var(--rust); transform: rotate(180deg); }
+  .legs::before { content: ''; position: absolute; left: 10px; top: 32px; height: var(--len, 0px); width: 2px; background: repeating-linear-gradient(to bottom, rgba(19,40,74,.22) 0 6px, transparent 6px 12px); }
+  .legs .drawn { position: absolute; left: 10px; top: 32px; width: 2px; height: calc(var(--len, 0px) * var(--p, 0)); background: var(--rust); }
+  .legs .jet { position: absolute; left: -1px; top: calc(20px + var(--len, 0px) * var(--p, 0)); width: 24px; height: 24px; color: var(--rust); transform: rotate(180deg); }
   .legs .jet { transition: opacity .4s; }
   .legs.done .jet { opacity: 0; }
   .legs .part { position: relative; }
@@ -360,7 +360,7 @@
     .manifest p { font-size: 14.5px; line-height: 1.5; }
     .legs { padding-left: 30px; }
     .legs .part { grid-template-columns: 46px 1fr; }
-    .legs .part::before { left: -25px; top: 23px; }
+    .legs .part::before { left: -25px; }
   }
   @media (prefers-reduced-motion: reduce) { .manifest .row { opacity: 1; transform: none; transition: none; } }
 
@@ -739,6 +739,7 @@
     function frame() {
       const vh = innerHeight;
       if (legs && legs.offsetParent) {
+        const parts = legs.querySelectorAll('.part'); legs.style.setProperty('--len', (parts[parts.length - 1].offsetTop - parts[0].offsetTop) + 'px');
         const lp = prog(legs, .85); legs.style.setProperty('--p', lp.toFixed(3)); legs.classList.toggle('done', lp >= .99);
         legs.querySelectorAll('.part').forEach(p => p.classList.toggle('on', p.getBoundingClientRect().top + 26 < vh * .85));
       }
