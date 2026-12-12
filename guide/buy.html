@@ -156,13 +156,14 @@
   .toc .wrap { display: grid; grid-template-columns: .8fr 1.2fr; gap: 70px; align-items: start; }
   .toc .left { position: sticky; top: 40px; }
   .toc .left p { color: #3d3a35; max-width: 400px; }
-  .toc .mini { margin-top: 30px; width: 180px; transform: rotate(-4deg); box-shadow: 0 24px 40px -20px rgba(0,0,0,.4); border-radius: 2px 6px 6px 2px; }
+  .toc .polaroid { margin-top: 38px; max-width: 340px; transform: rotate(-3deg); }
+  .toc .polaroid img { aspect-ratio: 4/5; object-position: center 40%; }
   .part { display: grid; grid-template-columns: 70px 1fr; gap: 6px 18px; padding: 26px 0; border-top: 1px solid var(--line); }
   .part:last-child { border-bottom: 1px solid var(--line); }
   .part .num { font-family: var(--serif); font-size: 40px; line-height: 1; color: var(--rust); }
   .part h3 { font-size: 26px; color: var(--navy); line-height: 1.15; }
-  .part ul { grid-column: 2; list-style: none; margin: 10px 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 8px 24px; }
-  .part li { font-size: 15.5px; color: #3d3a35; padding-left: 16px; position: relative; }
+  .part ul { grid-column: 2; list-style: none; margin: 12px 0 0; padding: 0; display: grid; grid-template-columns: 1fr; gap: 10px; }
+  .part li { font-size: 16.5px; color: #3d3a35; padding-left: 16px; position: relative; }
   .part li::before { content: ''; position: absolute; left: 0; top: .72em; width: 7px; height: 2px; background: var(--rust); }
 
   /* who it's for */
@@ -221,7 +222,7 @@
     .stats { grid-template-columns: 1fr 1fr; }
     .stat { border-right: 0; padding-left: 0; border-bottom: 1px solid rgba(255,255,255,.12); padding-bottom: 22px; }
     .toc .left { position: static; }
-    .toc .mini { display: none; }
+    .toc .polaroid { max-width: 280px; margin: 34px auto 0; }
     .part ul { grid-template-columns: 1fr; }
     .notes { grid-template-columns: 1fr; }
     .final .cover-col { display: none; }
@@ -336,7 +337,11 @@
       <div class="rule"></div>
       <h2>Contents</h2>
       <p style="margin-top:22px">Four parts, twelve chapters. From deciding whether you really want this, to the day your licence lands on the doormat.</p>
-      <img class="mini" src="img/cover.jpg" alt="" loading="lazy"/>
+      <figure class="polaroid">
+        <span class="tape"></span>
+        <img src="img/zahra-licence.jpg" alt="Zahra smiling and holding up her pilot licence" loading="lazy" width="620" height="1100"/>
+        <figcaption>the licence finally arrived!</figcaption>
+      </figure>
     </div>
     <div class="rv">
       <div class="part"><div class="num">✦</div><h3>Introduction</h3>
