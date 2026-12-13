@@ -917,7 +917,16 @@
   let launchAt = Date.parse('2026-12-23T00:00:00Z');
   const clockPhase = () => Date.now() < opensAt ? 'soon' : Date.now() < launchAt ? 'preorder' : 'launch';
   // Zahra's prices (12 Dec). The live Stripe prices replace these once guideInfo answers.
-  let info = { phase: PREVIEW || clockPhase(), preorder: { label: '£25' }, full: { label: '£39' } };
+  // Show the visitor's own currency (Zahra, 13 Dec): US time zones see dollars
+  // ($32 then $49), eurozone time zones euros (EUR 29 then 45), everyone else
+  // pounds. Read from the device's time zone, no IP lookup. ?cur=usd|eur|gbp
+  // overrides for testing. The server charges the same amounts.
+  const US_TZ = /^(America\/(New_York|Detroit|Chicago|Denver|Boise|Phoenix|Los_Angeles|Anchorage|Juneau|Sitka|Metlakatla|Yakutat|Nome|Adak|Menominee|Indiana\/\w+|Kentucky\/\w+|North_Dakota\/\w+)|Pacific\/Honolulu)$/;
+  const EUR_TZ = /^(Europe\/(Amsterdam|Berlin|Brussels|Busingen|Paris|Monaco|Luxembourg|Vienna|Rome|Vatican|San_Marino|Madrid|Lisbon|Dublin|Athens|Helsinki|Mariehamn|Tallinn|Riga|Vilnius|Bratislava|Ljubljana|Zagreb|Malta|Andorra|Podgorica)|Atlantic\/(Canary|Madeira|Azores)|Africa\/Ceuta|Asia\/Nicosia|Asia\/Famagusta)$/;
+  let tz = ''; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
+  const CUR = /^(usd|eur|gbp)$/.test(qs.get('cur') || '') ? qs.get('cur') : US_TZ.test(tz) ? 'usd' : EUR_TZ.test(tz) ? 'eur' : 'gbp';
+  const LABELS = { gbp: ['£25', '£39'], usd: ['$32', '$49'], eur: ['€29', '€45'] }[CUR];
+  let info = { phase: PREVIEW || clockPhase(), preorder: { label: LABELS[0] }, full: { label: LABELS[1] } };
   const P = '<span class="todo">[price]</span>';
   const pre = () => info.preorder ? info.preorder.label : P;
   const full = () => info.full ? info.full.label : P;
@@ -964,7 +973,7 @@
   }
   setInterval(tick, 1000);
   render();
-  call('guideInfo', { testMode: TEST, preview: PREVIEW })
+  call('guideInfo', { testMode: TEST, preview: PREVIEW, currency: CUR })
     .then(r => { info = { ...r, preorder: r.preorder || info.preorder, full: r.full || info.full }; launchAt = Date.parse(r.launchAt); opensAt = Date.parse(r.opensAt); render(); })
     .catch(() => {});
 
@@ -982,7 +991,7 @@
       }
       btn.disabled = true; btn.style.opacity = .6;
       try {
-        const r = await call('guideCheckout', { testMode: TEST, preview: PREVIEW, acknowledgedSupply: true, returnUrl: location.href, attribution: utm });
+        const r = await call('guideCheckout', { testMode: TEST, preview: PREVIEW, currency: CUR, acknowledgedSupply: true, returnUrl: location.href, attribution: utm });
         if (window.plausible) plausible(info.phase === 'preorder' ? 'Guide pre-order click' : 'Guide buy click');
         location.href = r.url;
       } catch (e) {
