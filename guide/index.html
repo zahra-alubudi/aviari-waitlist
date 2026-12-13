@@ -910,7 +910,7 @@
   // Unlock form → aviari.co/api/guide-waitlist (Resend segment "Guide 9-to-5
   // waitlist", plus Newsletter when ticked). PRACTICE: saves nothing yet,
   // because that endpoint is not deployed.
-  const PRACTICE = true;
+  const PRACTICE = false; // live since 13 Dec: saves to the Resend list "Guide 9-to-5 waitlist"
   const API = 'https://aviari.co/api/guide-waitlist';
   const pocard = document.getElementById('pocard');
   function showBar() { setTimeout(() => pocard.classList.add('on'), 600); }
