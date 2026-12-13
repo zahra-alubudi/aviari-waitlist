@@ -106,7 +106,7 @@
   .book3d .cover { width: 100%; transform: none; transition: box-shadow .45s ease; }
   .cover-stage:hover .book3d { transform: rotate(1deg) translateY(-8px); }
   .cover-stage .spine { position: absolute; inset: 0; border-radius: 4px 10px 10px 4px; background: linear-gradient(90deg, rgba(0,0,0,.14), rgba(255,255,255,.18) 2.2%, transparent 5%); pointer-events: none; }
-  .sticker { position: absolute; right: -6px; bottom: 70px; width: 128px; height: 128px; border-radius: 50%; background: var(--navy); color: #fff;
+  .sticker { position: absolute; right: -28px; bottom: 21%; width: 128px; height: 128px; border-radius: 50%; background: var(--navy); color: #fff;
     display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; transform: rotate(12deg); z-index: 2;
     box-shadow: 0 16px 30px -12px rgba(13,29,55,.6); font-weight: 900; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; line-height: 1.25; }
   .sticker b { font-family: var(--serif); font-weight: 400; font-size: 40px; letter-spacing: 0; line-height: 1; text-transform: none; color: #F7B79A; }
@@ -412,7 +412,7 @@
     .cover-stage { order: -1; }
     .book3d { width: min(300px, 78%); }
     .final .cover { width: min(300px, 78%); }
-    .sticker { width: 100px; height: 100px; right: 4%; font-size: 10px; }
+    .sticker { width: 100px; height: 100px; right: -6%; font-size: 10px; }
     .sticker b { font-size: 32px; }
     .note-50 { display: none; }
     .stats { grid-template-columns: 1fr 1fr; }
@@ -436,6 +436,11 @@
     .hero .sub { order: 3; font-size: 17px; margin: 0 0 18px; }
     .hero .perk { order: 4; margin: 0 0 12px; font-size: 14px; }
     .hero .form { order: 5; }
+    /* condensed so the Pre-order button shows on the first screen (13 Dec) */
+    .hero { padding-top: 78px; }
+    .cover-stage { padding: 8px 0 22px; }
+    .hero .book3d { width: min(230px, 62%); }
+    .hero .sub { font-size: 16px; margin-bottom: 14px; }
     .numbers .head { margin-bottom: 26px; }
     .stat { display: grid; grid-template-columns: 118px 1fr; column-gap: 16px; align-items: center; padding: 16px 0 !important; }
     .stat .n { grid-row: span 2; font-size: 42px !important; white-space: nowrap; }
@@ -494,7 +499,6 @@
 <section class="hero">
   <div class="wrap">
     <div class="hero-copy">
-      <div class="kicker"><span data-kicker-state>Pre-order on 17 December</span></div>
       <h1>
         How I became<br/>a pilot
         <span class="l2">while working a</span>
@@ -727,7 +731,7 @@
     <details><summary>Do I need to be a pilot to read it?</summary><div class="a">Not at all. It's for anyone, anywhere in the world, who loves aviation, dreams of flying one day, or is chasing a big goal around a busy life. No flying experience needed.</div></details>
     <details><summary>When do I get it?</summary><div class="a" data-faq-when></div></details>
     <details><summary>How much is it?</summary><div class="a" data-faq-price></div></details>
-    <details><summary>What format is it?</summary><div class="a">A PDF of about 50 pages. It opens on any phone, tablet or laptop, and it's yours to keep. Your copy has your name in it, so please don't share it.</div></details>
+    <details><summary>What format is it?</summary><div class="a">A 60-page PDF. It opens on any phone, tablet or laptop, and it's yours to keep. Your copy has your name in it, so please don't share it.</div></details>
     <details><summary>I'm not in the UK. Is it still for me?</summary><div class="a">Yes. I trained in the UK, so that's where my story happens, but the book isn't a UK rulebook. It's about the mindset, the money, finding the time and the lessons I learned the hard way, which apply wherever you are in the world.</div></details>
     <details><summary>Is this the same as the Aviari course?</summary><div class="a">No. The Aviari course teaches the theory for your nine exams. This guide is my story and the whole journey, flying and theory, around a full-time job.</div></details>
   </div>
@@ -914,8 +918,8 @@
     if (!r.ok || j.error) throw new Error((j.error && j.error.message) || 'Something went wrong. Please try again in a minute.');
     return j.result;
   }
-  // 00:00 UK (GMT in December): pre-orders open 17 Dec, launch 23 Dec.
-  let opensAt = Date.parse('2026-12-17T00:00:00Z');
+  // 00:00 UK (GMT in December): pre-orders open 13 Dec (today, per Zahra), launch 23 Dec.
+  let opensAt = Date.parse('2026-12-13T00:00:00Z');
   let launchAt = Date.parse('2026-12-23T00:00:00Z');
   const clockPhase = () => Date.now() < opensAt ? 'soon' : Date.now() < launchAt ? 'preorder' : 'launch';
   // Zahra's prices (12 Dec). The live Stripe prices replace these once guideInfo answers.
@@ -928,13 +932,13 @@
   function render() {
     const ph = info.phase, preorder = ph === 'preorder', soon = ph === 'soon', launch = ph === 'launch';
     document.documentElement.dataset.phase = ph;
-    set('[data-kicker-state]', soon ? 'Pre-order on 17 December' : preorder ? 'Pre-order now · out 23 December' : 'Out now');
+    set('[data-kicker-state]', soon ? 'Pre-orders open soon' : preorder ? 'Pre-order now · out 23 December' : 'Out now');
     set('[data-sticker]', launch ? '<b>Out</b>now' : '<b>23</b>December<br/>launch');
     set('[data-price-now]', launch ? full() : pre());
-    set('[data-price-then]', launch ? 'one payment, yours to keep' : `pre-order price, then ${full()} from 23 December`);
+    set('[data-price-then]', launch ? '60-page PDF. One payment, yours to keep' : `60-page PDF. Then ${full()} from 23 December`);
     $all('[data-countdown]').forEach(el => el.style.display = launch ? 'none' : '');
     $all('[data-countdown]').forEach(el => el.firstChild.textContent = soon ? 'Pre-orders open in ' : 'Pre-order price ends in ');
-    set('[data-btn-l1]', soon ? 'Pre-orders open 17 December' : preorder ? 'Pre-order now' : 'Get the guide');
+    set('[data-btn-l1]', soon ? 'Pre-orders open soon' : preorder ? 'Pre-order now' : 'Get the guide');
     set('[data-btn-l2]', preorder ? 'Lands in your inbox on 23 December' : '');
     $all('[data-buybtn]').forEach(b => { b.disabled = soon; b.style.opacity = soon ? .55 : 1; });
     $all('.buy .supply').forEach(l => l.style.display = soon ? 'none' : '');
@@ -943,14 +947,14 @@
       : "I'd like my guide delivered on 23 December, and I understand the 14-day cancellation period ends once it's ready to download.");
     set('[data-faq-when]', launch
       ? 'Straight away. Your download link appears as soon as you pay, and we email it to you too.'
-      : 'On 23 December. Pre-orders open on 17 December, and every pre-order lands in your inbox at midnight (UK time) as the guide goes live. From 23 December, it arrives as soon as you buy.');
+      : 'On 23 December. Every pre-order lands in your inbox at midnight (UK time) as the guide goes live. From 23 December, it arrives as soon as you buy.');
     set('[data-faq-price]', launch
       ? `${full()}, one payment. Yours to keep.`
-      : `${pre()} if you pre-order between 17 and 22 December. From 23 December it's ${full()}. One payment, yours to keep.`);
-    set('[data-bar-sub]', soon ? 'Pre-orders open 17 December' : preorder ? `${pre()} until 22 December` : `${full()}, download straight away`);
+      : `${pre()} if you pre-order before 23 December. From 23 December it's ${full()}. One payment, yours to keep.`);
+    set('[data-bar-sub]', soon ? 'Pre-orders open soon' : preorder ? `${pre()} until 22 December` : `${full()}, download straight away`);
     set('[data-bar-btn]', soon ? 'See details' : preorder ? 'Pre-order' : 'Get it');
     set('[data-final-p]', soon
-      ? 'Pre-orders open on 17 December at the pre-order price, and it lands in your inbox on 23 December.'
+      ? 'Pre-orders open soon at the pre-order price, and it lands in your inbox on 23 December.'
       : preorder ? 'Pre-order now at the pre-order price, and it lands in your inbox on 23 December.'
       : 'Get it now and start reading in a minute.');
     tick();
