@@ -98,6 +98,31 @@
   .hero .sub b { color: var(--ink); }
 
   .cover-stage { position: relative; display: flex; justify-content: center; padding: 20px 0; }
+  /* soft peach panel behind the book so the cream cover stands out (13 Dec, matches the email hero) */
+  .cover-stage { isolation: isolate; padding: 44px 28px; }
+  /* short phones (iPhone SE): smaller book so the Pre-order button stays on the first screen */
+  @media (max-width: 480px) and (max-height: 720px) {
+    body .hero .cover-stage .book3d { width: min(176px, 50%); }
+    body .hero .wrap .cover-stage { padding: 16px 0 18px; margin: 0 0 16px; }
+    body .hero .cover-stage .sticker { width: 80px; height: 80px; font-size: 8.5px; }
+    body .hero .cover-stage .sticker b { font-size: 25px; }
+    body .hero .wrap .sub { font-size: 15px; margin-bottom: 10px; }
+  }
+  /* laptop: the navy panel runs exactly from the top of the title to the bottom of the
+     Pre-order button (Zahra, 13 Dec); JS measures both and sizes the book to fit */
+  @media (min-width: 961px) {
+    .hero .wrap { align-items: stretch; }
+    .hero .cover-stage { align-self: stretch; align-items: center; padding: 0 28px; }
+    .hero .cover-stage::before { top: var(--panel-top, 0px); bottom: var(--panel-bottom, 0px); }
+    .hero .book3d { width: var(--book-w, min(350px, 100%)); }
+  }
+  .cover-stage::before { content: ""; position: absolute; inset: 0 0 0 -24px; z-index: -1; border-radius: 30px;
+    background: radial-gradient(rgba(255,255,255,.06) 1.2px, transparent 1.5px) 0 0 / 22px 22px,
+      radial-gradient(110% 100% at 30% 0%, #1F3A66 0%, #13284A 55%, #0D1D37 100%); }
+  /* on the navy panel the sticker turns rust so it still reads */
+  .cover-stage .sticker { background: var(--rust); box-shadow: 0 14px 28px -10px rgba(0,0,0,.55); }
+  .cover-stage .sticker b { color: #fff; }
+  .cover-stage .book3d .cover { box-shadow: 0 40px 70px -28px rgba(0,0,0,.75), 0 16px 28px -12px rgba(0,0,0,.45); }
   .cover { width: min(400px, 100%); border-radius: 4px 10px 10px 4px; transform: rotate(3deg);
     box-shadow: -2px 0 0 rgba(0,0,0,.05) inset, 0 2px 4px rgba(0,0,0,.08), 0 40px 70px -24px rgba(19,40,74,.55), 0 18px 30px -18px rgba(0,0,0,.35);
     transition: transform .4s ease; position: relative; }
@@ -379,6 +404,11 @@
   .buy .supply { display: flex; gap: 10px; align-items: flex-start; margin: 0 0 12px; font-size: 12px; line-height: 1.5; color: var(--muted); cursor: pointer; }
   .buy .supply input { width: 18px; height: 18px; margin: 1px 0 0; flex: none; accent-color: var(--rust); }
   .buy .supply.nudge { animation: nudge .4s; }
+  /* the tick only appears after the first tap on the button (13 Dec, less clutter) */
+  .buy:not(.armed) .supply { display: none; }
+  .buy.armed .supply { animation: tickIn .35s ease both; }
+  @keyframes tickIn { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+  .buy .then s { opacity: .8; }
   @keyframes nudge { 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
   .buy .err { display: none; margin-top: 8px; font-size: 13.5px; font-weight: 700; color: #d9461f; }
   .buy .todo { color: #d9261f; }
@@ -386,7 +416,13 @@
   .final .buy .then, .final .buy .supply { color: rgba(255,255,255,.65); }
   .final .buy .countdown { color: #F7B79A; }
   .final .buy .err { color: #F7B79A; }
-  @media (max-width: 600px) { .hero .buy { order: 4; max-width: none; } .buy .now { font-size: 36px; } }
+  @media (max-width: 600px) { .hero .buy { order: 4; max-width: none; } .buy .now { font-size: 36px; }
+    /* phone: one buy card instead of loose lines */
+    .hero .sub-lead { display: none; }
+    .hero .buy { background: #fff; border-radius: 20px; padding: 16px 16px 16px; box-shadow: 0 18px 40px -24px rgba(13,29,55,.4); border: 1px solid rgba(13,29,55,.06); }
+    .hero .buy .price { margin-bottom: 2px; }
+    .hero .buy .countdown { font-size: 13px; margin-bottom: 12px; }
+  }
   .vault .pages { cursor: zoom-in; }
 
 
@@ -410,6 +446,7 @@
     .hero { padding: 100px 0 60px; }
     .hero .wrap, .story .wrap, .toc .wrap, .final .wrap { grid-template-columns: 1fr; gap: 44px; }
     .cover-stage { order: -1; }
+    .cover-stage::before { inset: 0; }
     .book3d { width: min(300px, 78%); }
     .final .cover { width: min(300px, 78%); }
     .sticker { width: 100px; height: 100px; right: 2%; font-size: 10px; }
@@ -438,7 +475,8 @@
     .hero .form { order: 5; }
     /* condensed so the Pre-order button shows on the first screen (13 Dec) */
     .hero { padding-top: 78px; }
-    .cover-stage { padding: 8px 0 22px; }
+    .cover-stage { padding: 30px 0 34px; margin: 6px 0 24px; }
+    .cover-stage::before { border-radius: 24px; inset: 0; }
     .hero .book3d { width: min(230px, 62%); }
     .hero .sub { font-size: 16px; margin-bottom: 14px; }
     .numbers .head { margin-bottom: 26px; }
@@ -504,12 +542,12 @@
         <span class="l2">while working a</span>
         <span class="big">9 to 5</span>
       </h1>
-      <p class="sub">For anyone with a dream that feels out of reach. I got my pilot licence while working full time, and I'll show you exactly how, <b>mistakes included.</b></p>
+      <p class="sub"><span class="sub-lead">For anyone with a dream that feels out of reach. </span>I got my pilot licence while working full time. Here's exactly how, <b>mistakes included.</b></p>
 <div class="buy" data-buy id="top-buy">
         <div class="price"><span class="now" data-price-now>&nbsp;</span><span class="then" data-price-then></span></div>
         <div class="countdown" data-countdown>Pre-order price ends in <b data-cd>&nbsp;</b></div>
         <label class="supply"><input type="checkbox" data-ack/><span data-ack-text></span></label>
-        <button type="button" class="btn buybtn" data-buybtn><span class="l1" data-btn-l1>Pre-order now</span><span class="l2" data-btn-l2>Lands in your inbox on 21 December</span></button>
+        <button type="button" class="btn buybtn" data-buybtn><span class="l1" data-btn-l1>Pre-order now</span><span class="l2" data-btn-l2>Arrives 21 December</span></button>
         <span class="err" role="alert"></span>
       </div>
     </div>
@@ -550,11 +588,11 @@
     <div class="rv">
       <div class="kicker">Why I wrote this</div>
       <div class="rule"></div>
-      <p class="quote">I wish I could sit down with every one of you and share my learnings. <i>So instead, I wrote it down.</i></p>
+      <p class="quote">Everything I wish <i>someone had told me.</i></p>
       <p>For the last year, I've been sharing my journey to becoming a private pilot online, and over 14,000 of you have followed along.</p>
-      <p>Every week I get hundreds of DMs. <em>"I'm really interested in this, but could I ever actually do it?"</em> <em>"How do I afford it?"</em> <em>"Where did you even start?"</em> There's only one of me, and I can't answer every one of you properly.</p>
-      <p>So every evening for the last six months, I've been writing it all down: everything I learned, the mistakes I made, and what I'd do differently.</p>
-      <p>The best thing I did was learn from people who had done it before. But an hour or two with someone is never enough to hear their whole story. This book is mine, start to finish. I hope it helps you.</p>
+      <p>Every week I get hundreds of DMs. <em>"Could I ever actually do this?"</em> <em>"How do I afford it?"</em> <em>"Where do I even start?"</em> There's only one of me, and I can't answer every one of you properly.</p>
+      <p>I wish I could sit down with each of you and share everything I've learned. So instead, I wrote it down. Every evening for six months: what worked, the mistakes I made, and what I'd do differently.</p>
+      <p>The best thing I did was learn from people who'd done it before. But an hour or two with someone is never enough to hear their whole story. This book is mine, start to finish. I hope it helps you.</p>
       <div class="sig">Zahra</div>
     </div>
   </div>
@@ -593,7 +631,7 @@
       <div class="buy" data-buy>
         <div class="countdown" data-countdown>Pre-order price ends in <b data-cd>&nbsp;</b></div>
         <label class="supply"><input type="checkbox" data-ack/><span data-ack-text></span></label>
-        <button type="button" class="btn buybtn" data-buybtn><span class="l1" data-btn-l1>Pre-order now</span><span class="l2" data-btn-l2>Lands in your inbox on 21 December</span></button>
+        <button type="button" class="btn buybtn" data-buybtn><span class="l1" data-btn-l1>Pre-order now</span><span class="l2" data-btn-l2>Arrives 21 December</span></button>
         <span class="err" role="alert"></span>
       </div>
     </div>
@@ -757,7 +795,7 @@
         <div class="price"><span class="now" data-price-now>&nbsp;</span><span class="then" data-price-then></span></div>
         <div class="countdown" data-countdown>Pre-order price ends in <b data-cd>&nbsp;</b></div>
         <label class="supply"><input type="checkbox" data-ack/><span data-ack-text></span></label>
-        <button type="button" class="btn buybtn" data-buybtn><span class="l1" data-btn-l1>Pre-order now</span><span class="l2" data-btn-l2>Lands in your inbox on 21 December</span></button>
+        <button type="button" class="btn buybtn" data-buybtn><span class="l1" data-btn-l1>Pre-order now</span><span class="l2" data-btn-l2>Arrives 21 December</span></button>
         <span class="err" role="alert"></span>
       </div>
     </div>
@@ -938,16 +976,18 @@
     set('[data-kicker-state]', soon ? 'Pre-orders open soon' : preorder ? 'Pre-order now · out 21 December' : 'Out now');
     set('[data-sticker]', launch ? '<b>Out</b>now' : '<b>21</b>December<br/>launch');
     set('[data-price-now]', launch ? full() : pre());
-    set('[data-price-then]', launch ? '60-page PDF. One payment, yours to keep' : `60-page PDF. Then ${full()} from 21 December`);
+    set('[data-price-then]', launch ? '60-page PDF · yours to keep' : `<s>${full()}</s> · 60-page PDF`);
     $all('[data-countdown]').forEach(el => el.style.display = launch ? 'none' : '');
     $all('[data-countdown]').forEach(el => el.firstChild.textContent = soon ? 'Pre-orders open in ' : 'Pre-order price ends in ');
     set('[data-btn-l1]', soon ? 'Pre-orders open soon' : preorder ? 'Pre-order now' : 'Get the guide');
-    set('[data-btn-l2]', preorder ? 'Lands in your inbox on 21 December' : '');
+    set('[data-btn-l2]', preorder ? 'Arrives 21 December' : '');
     $all('[data-buybtn]').forEach(b => { b.disabled = soon; b.style.opacity = soon ? .55 : 1; });
     $all('.buy .supply').forEach(l => l.style.display = soon ? 'none' : '');
     set('[data-ack-text]', launch
-      ? "I'd like my download straight away, and I understand the 14-day cancellation period doesn't apply once it's ready."
-      : "I'd like my guide delivered on 21 December, and I understand the 14-day cancellation period ends once it's ready to download.");
+      ? "Send it straight away. I understand the 14-day cancellation period doesn't apply once it's ready."
+      : "Deliver it on 21 December. I understand the 14-day cancellation period ends once it's ready to download.");
+    // a box whose Pre-order was tapped shows the tick and asks to continue
+    $all('[data-buy].armed [data-btn-l1]').forEach(el => { if (!soon) el.textContent = 'Continue to payment'; });
     set('[data-faq-when]', launch
       ? 'Straight away. Your download link appears as soon as you pay, and we email it to you too.'
       : 'On 21 December. Every pre-order lands in your inbox at midnight (UK time) as the guide goes live. From 21 December, it arrives as soon as you buy.');
@@ -984,6 +1024,13 @@
     btn.addEventListener('click', async () => {
       err.style.display = 'none';
       if (info.phase === 'soon') return;
+      if (!box.classList.contains('armed') && !ack.checked) {
+        // first tap: open the tick box (it must be ticked before paying, CCR 2013)
+        box.classList.add('armed');
+        box.querySelector('[data-btn-l1]').textContent = 'Continue to payment';
+        if (window.plausible) plausible('Guide buy tap');
+        return;
+      }
       if (!ack.checked) {
         const l = box.querySelector('.supply'); l.classList.remove('nudge'); void l.offsetWidth; l.classList.add('nudge');
         err.textContent = 'Please tick the box first.'; err.style.display = 'block';
@@ -1000,6 +1047,28 @@
       }
     });
   });
+</script>
+<script>
+(() => {
+  const stage = document.querySelector('.hero .cover-stage');
+  const h1 = document.querySelector('.hero h1');
+  const btn = document.querySelector('#top-buy [data-buybtn]');
+  if (!stage || !h1 || !btn) return;
+  function fit() {
+    if (innerWidth < 961) { ['--panel-top','--panel-bottom','--book-w'].forEach(v => stage.style.removeProperty(v)); return; }
+    const st = stage.getBoundingClientRect();
+    const top = h1.getBoundingClientRect().top - st.top;
+    const bottom = st.bottom - btn.getBoundingClientRect().bottom;
+    stage.style.setProperty('--panel-top', top + 'px');
+    stage.style.setProperty('--panel-bottom', bottom + 'px');
+    const panelH = st.height - top - bottom;
+    // cover is 794 x 1123; leave room for the tilt and breathing space
+    const w = Math.max(220, Math.min(st.width - 120, (panelH - 110) / 1.414, 400));
+    stage.style.setProperty('--book-w', w + 'px');
+  }
+  fit(); addEventListener('resize', fit); addEventListener('load', fit);
+  if (document.fonts) document.fonts.ready.then(fit);
+})();
 </script>
 </body>
 </html>
