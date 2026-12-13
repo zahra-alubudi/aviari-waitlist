@@ -22,7 +22,10 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2"/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Caveat:wght@500;600;700&family=Lato:wght@400;700;900&display=swap" rel="stylesheet"/>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Caveat:wght@500;600;700&family=Lato:wght@400;700;900&display=swap"/>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Caveat:wght@500;600;700&family=Lato:wght@400;700;900&display=swap" media="print" onload="this.media='all'"/>
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Caveat:wght@500;600;700&family=Lato:wght@400;700;900&display=swap"/></noscript>
+<link rel="preload" as="image" href="img/cover-480.webp" imagesrcset="img/cover-480.webp 480w, img/cover-800.webp 800w" imagesizes="(max-width: 600px) 240px, 400px" fetchpriority="high"/>
 <script async src="https://plausible.io/js/pa-zaWJjR7W3w_GFTTVy_LaS.js"></script>
 <script>
   window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
@@ -554,7 +557,7 @@
     <div class="cover-stage">
       <div class="sticker" data-sticker><b>21</b>December<br/>launch</div>
       <div class="book3d">
-        <img class="cover" src="img/cover.jpg" alt="The cover of How I Became a Pilot While Working a 9 to 5, by Zahra Alubudi" width="1405" height="1988"/>
+        <img class="cover" src="img/cover-800.webp" srcset="img/cover-480.webp 480w, img/cover-800.webp 800w" sizes="(max-width: 600px) 240px, 400px" fetchpriority="high" decoding="async" alt="The cover of How I Became a Pilot While Working a 9 to 5, by Zahra Alubudi" width="1405" height="1988"/>
         <div class="spine"></div>
       </div>
     </div>
@@ -582,7 +585,7 @@
   <div class="wrap">
     <figure class="polaroid rv">
       <span class="tape"></span>
-      <img src="../waitlist/photos/founder.jpg" alt="Zahra after passing her skills test, holding the certificate in front of a Cessna"/>
+      <img src="img/founder-800.webp" loading="lazy" decoding="async" width="800" height="600" alt="Zahra after passing her skills test, holding the certificate in front of a Cessna"/>
       <figcaption>skills test, passed ✈</figcaption>
     </figure>
     <div class="rv">
@@ -622,12 +625,12 @@
       <span class="hand">no spam, pinky promise</span>
     </div>
     <div class="pages">
-      <button class="page" data-full="img/page-1.jpg" aria-label="Open page 1"><img src="img/page-1.jpg" alt="Page 1 of the guide: Introduction" loading="lazy" width="1240" height="1754"/></button>
-      <button class="page" data-full="img/page-2.jpg" aria-label="Open page 2"><img src="img/page-2.jpg" alt="Page 2 of the guide: Why I decided I wanted to become a pilot" loading="lazy" width="1240" height="1754"/></button>
+      <button class="page" data-full="img/page-1.webp" aria-label="Open page 1"><img src="img/page-1-640.webp" decoding="async" alt="Page 1 of the guide: Introduction" loading="lazy" width="1240" height="1754"/></button>
+      <button class="page" data-full="img/page-2.webp" aria-label="Open page 2"><img src="img/page-2-640.webp" decoding="async" alt="Page 2 of the guide: Why I decided I wanted to become a pilot" loading="lazy" width="1240" height="1754"/></button>
     </div>
     </div>
     <div class="pocard" id="pocard" role="region" aria-label="Pre-order">
-      <div class="top"><img src="img/cover.jpg" alt=""/><div><b data-bar-title>Enjoyed those pages?</b><span data-bar-sub></span></div></div>
+      <div class="top"><img src="img/cover-160.webp" alt="" loading="lazy" width="46" height="65"/><div><b data-bar-title>Enjoyed those pages?</b><span data-bar-sub></span></div></div>
       <div class="buy" data-buy>
         <div class="countdown" data-countdown>Pre-order price ends in <b data-cd>&nbsp;</b></div>
         <label class="supply"><input type="checkbox" data-ack/><span data-ack-text></span></label>
@@ -667,7 +670,7 @@
       <p style="margin-top:22px">From deciding whether you really want this, to the day your licence lands on the doormat.</p>
       <figure class="polaroid">
         <span class="tape"></span>
-        <img src="img/zahra-licence.jpg" alt="Zahra smiling and holding up her pilot licence" loading="lazy" width="620" height="1100"/>
+        <img src="img/zahra-licence.webp" decoding="async" alt="Zahra smiling and holding up her pilot licence" loading="lazy" width="620" height="1100"/>
         <figcaption>the licence finally arrived!</figcaption>
       </figure>
     </div>
@@ -800,7 +803,7 @@
       </div>
     </div>
     <div class="cover-col">
-      <img class="cover" src="img/cover.jpg" alt="" loading="lazy"/>
+      <img class="cover" src="img/cover-800.webp" srcset="img/cover-480.webp 480w, img/cover-800.webp 800w" sizes="(max-width: 600px) 240px, 400px" alt="" loading="lazy" decoding="async"/>
     </div>
   </div>
 </section>
