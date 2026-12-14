@@ -907,6 +907,9 @@
     }, 450);
   }
   try { if (localStorage.getItem(KEY)) unlock(false); } catch (e) {}
+  // Readers arriving from our own emails are already on the list: the pages
+  // open for them straight away (launch email 3 promises them free).
+  if (new URLSearchParams(location.search).get('utm_medium') === 'email') unlock(false);
   // Unlock form → aviari.co/api/guide-waitlist (Resend segment "Guide 9-to-5
   // waitlist", plus Newsletter when ticked). PRACTICE: saves nothing yet,
   // because that endpoint is not deployed.
